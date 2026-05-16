@@ -224,8 +224,8 @@ export default function AdminBlogPage() {
           <div className="border border-gray-200 rounded-2xl overflow-hidden">
             <div className="flex border-b border-gray-200 bg-gray-50">
               <button type="button" onClick={() => setActiveTab('en')} className={`flex-1 py-3 text-xs font-bold uppercase tracking-widest ${activeTab === 'en' ? 'bg-white text-primary border-b-2 border-primary' : 'text-muted'}`}>English</button>
-              <button type="button" onClick={() => setActiveTab('fr')} className={`flex-1 py-3 text-xs font-bold uppercase tracking-widest ${activeTab === 'fr' ? 'bg-white text-primary border-b-2 border-primary' : 'text-muted'}`}>FranÃ§ais</button>
-              <button type="button" onClick={() => setActiveTab('ar')} className={`flex-1 py-3 text-xs font-bold uppercase tracking-widest ${activeTab === 'ar' ? 'bg-white text-primary border-b-2 border-primary' : 'text-muted'}`}>Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©</button>
+              <button type="button" onClick={() => setActiveTab('fr')} className={`flex-1 py-3 text-xs font-bold uppercase tracking-widest ${activeTab === 'fr' ? 'bg-white text-primary border-b-2 border-primary' : 'text-muted'}`}>Français</button>
+              <button type="button" onClick={() => setActiveTab('ar')} className={`flex-1 py-3 text-xs font-bold uppercase tracking-widest ${activeTab === 'ar' ? 'bg-white text-primary border-b-2 border-primary' : 'text-muted'}`}>العربية</button>
             </div>
             
             <div className="p-6 space-y-4 bg-white">

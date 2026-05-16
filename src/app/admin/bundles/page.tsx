@@ -224,8 +224,8 @@ export default function AdminBundlesPage() {
                { id: 'basic', label: 'Basic Info' },
                { id: 'products', label: 'Products' },
                { id: 'en', label: 'English' },
-               { id: 'fr', label: 'FranÃ§ais' },
-               { id: 'ar', label: 'Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©' }
+               { id: 'fr', label: 'Français' },
+               { id: 'ar', label: 'العربية' }
              ].map(tab => (
                <button
                  key={tab.id}
