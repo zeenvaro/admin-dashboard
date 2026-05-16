@@ -1,35 +1,14 @@
-export interface Product {
-  id: string;
-  slug: string;
-  price: number;
-  comparePrice?: number;
-  tags: string[];
-  image: string;
-}
-
-export const products: Product[] = [
+export const products = [
   {
-    id: 'calma',
-    slug: 'calma',
-    price: 299,
-    comparePrice: 399,
-    tags: ['Relaxation', 'Sleep'],
-    image: '/images/products/calma-jar-1.png'
+    slug: "calma",
+    name: "CALMA",
   },
   {
-    id: 'immuno',
-    slug: 'immuno',
-    price: 349,
-    comparePrice: 449,
-    tags: ['Immunity', 'Natural'],
-    image: '/images/products/immuno-jar.png'
+    slug: "immuno",
+    name: "IMMUNO",
   },
   {
-    id: 'metabo',
-    slug: 'metabo',
-    price: 329,
-    comparePrice: 429,
-    tags: ['Energy', 'Metabolism'],
-    image: '/images/products/metabo-jar.png'
-  }
+    slug: "metabo",
+    name: "METABO",
+  },
 ];
