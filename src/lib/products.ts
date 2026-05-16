@@ -1,4 +1,9 @@
-export const products = [
+export interface Product {
+  slug: string;
+  name: string;
+}
+
+export const products: Product[] = [
   {
     slug: "calma",
     name: "CALMA",
