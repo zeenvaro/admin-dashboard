@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next';
-import { posts } from '@/lib/blog';
-import { products } from '@/lib/products';
+import { posts } from '../lib/blog';
+import { products } from '../lib/products';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://zeenvaro.com';
