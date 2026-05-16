@@ -165,7 +165,7 @@ export default function AdminPaymentsPage() {
                 <h3 className="text-xl font-bold text-dark">No Payment Methods Initialized</h3>
                 <p className="text-muted mt-2 mb-6">Start your fintech integration by adding your first method.</p>
                 <Button 
-                  onClick={async () => {
+                   onClick={async () => {
                     setLoading(true);
                     await initializePaymentMethods();
                     await loadData();
@@ -236,7 +236,7 @@ export default function AdminPaymentsPage() {
 
                   {/* Order Constraints Info */}
                   {(method.min_order || method.max_order) && (
-                    <div className="mt-4 pt-4 border-t border-gray-50 flex items-center gap-4 text-[10px] font-bold text-muted uppercase tracking-wider">
+                    <div className="mt-4 pt-4 border-t border-gray-100 flex items-center gap-4 text-[10px] font-bold text-muted uppercase tracking-wider">
                       {method.min_order && <span>Min: {method.min_order} MAD</span>}
                       {method.max_order && <span>Max: {method.max_order} MAD</span>}
                     </div>
