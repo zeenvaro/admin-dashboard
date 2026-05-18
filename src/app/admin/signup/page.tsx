@@ -1,10 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
-import { Lock, Mail, User, ShieldCheck, ArrowLeft } from 'lucide-react';
+import { Lock, Mail, User, ShieldCheck, ArrowLeft, AlertTriangle, RefreshCw } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { useRouter } from 'next/navigation';
 import { toast } from 'react-hot-toast';
@@ -15,7 +15,39 @@ export default function AdminSignupPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [fullName, setFullName] = useState('');
+  const [tableReady, setTableReady] = useState(true);
+  const [checkingTable, setCheckingTable] = useState(true);
   const router = useRouter();
+
+  const checkDatabaseTable = async () => {
+    setCheckingTable(true);
+    try {
+      const { error } = await supabase
+        .from('admin_profiles')
+        .select('id')
+        .limit(1);
+
+      if (error && (
+        error.code === '42P01' || 
+        error.code === 'PGRST205' || 
+        error.message?.includes('does not exist') || 
+        error.message?.includes('schema cache') || 
+        error.code === 'PGRST116'
+      )) {
+        setTableReady(false);
+      } else {
+        setTableReady(true);
+      }
+    } catch (err) {
+      setTableReady(false);
+    } finally {
+      setCheckingTable(false);
+    }
+  };
+
+  useEffect(() => {
+    checkDatabaseTable();
+  }, []);
 
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -43,8 +75,10 @@ export default function AdminSignupPage() {
         .limit(1);
 
       if (adminCheckError) {
-        // If the table doesn't exist yet, we can proceed as it might be the very first run
         console.warn("Could not check existing admins. Table might be missing.", adminCheckError);
+        toast.error("Setup required: 'admin_profiles' table is missing from Supabase database. Please run the SQL schema first.");
+        setLoading(false);
+        return;
       } else if (existingAdmins && existingAdmins.length > 0) {
         toast.error("Admin signup is closed. Please contact the Super Admin.", { duration: 5000 });
         setLoading(false);
@@ -82,7 +116,7 @@ export default function AdminSignupPage() {
 
         if (profileError) {
           console.error("Profile creation error:", profileError);
-          // Don't block completely if it's just a table missing error, they can retry or init via db.ts
+          toast.error("Failed to create admin profile record. Please check table permissions.");
         }
 
         toast.success('Account created successfully!');
@@ -109,7 +143,7 @@ export default function AdminSignupPage() {
 
   return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
-      <div className="w-full max-w-md space-y-8">
+      <div className="w-full max-w-md space-y-8 animate-fade-in">
         <div className="text-center space-y-2">
           <div className="inline-flex items-center justify-center p-3 bg-primary text-accent rounded-2xl shadow-xl shadow-primary/20 mb-2">
             <ShieldCheck size={32} />
@@ -119,74 +153,113 @@ export default function AdminSignupPage() {
         </div>
 
         <Card className="p-10 border-none shadow-2xl bg-white rounded-[40px] space-y-8">
-          <div className="space-y-2 text-center">
-            <h2 className="text-xl font-bold text-primary">Create Admin Account</h2>
-            <p className="text-sm text-muted">Initialize your administrative access.</p>
-          </div>
-
-          <form onSubmit={handleSignup} className="space-y-6">
-            <div className="space-y-2">
-              <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted ml-1">Full Name</label>
-              <div className="relative">
-                <User size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted/50" />
-                <Input 
-                  type="text"
-                  value={fullName}
-                  onChange={e => setFullName(e.target.value)}
-                  className="pl-12 h-14 bg-gray-50 border-gray-100 rounded-2xl focus:ring-primary/10" 
-                  placeholder="John Doe" 
-                  required 
-                />
-              </div>
+          {checkingTable ? (
+            <div className="flex flex-col items-center justify-center py-12 space-y-4">
+              <RefreshCw className="w-8 h-8 text-primary animate-spin" />
+              <p className="text-xs text-muted font-bold uppercase tracking-widest animate-pulse">Verifying database schema...</p>
             </div>
-
-            <div className="space-y-2">
-              <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted ml-1">Email Address</label>
-              <div className="relative">
-                <Mail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted/50" />
-                <Input 
-                  type="email"
-                  value={email}
-                  onChange={e => setEmail(e.target.value)}
-                  className="pl-12 h-14 bg-gray-50 border-gray-100 rounded-2xl focus:ring-primary/10" 
-                  placeholder="admin@zeenvaro.com" 
-                  required 
-                />
+          ) : !tableReady ? (
+            <div className="space-y-6">
+              <div className="space-y-2 text-center">
+                <div className="inline-flex items-center justify-center p-2.5 bg-amber-50 rounded-2xl text-amber-600 mb-1 border border-amber-100">
+                  <AlertTriangle size={24} />
+                </div>
+                <h2 className="text-xl font-bold text-amber-800">Database Setup Required</h2>
+                <p className="text-xs text-amber-700 leading-relaxed font-medium">
+                  The <code className="bg-amber-100 px-1 py-0.5 rounded font-mono text-amber-800 font-bold">admin_profiles</code> table is missing from your Supabase schema.
+                </p>
               </div>
-            </div>
 
-            <div className="space-y-2">
-              <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted ml-1">Create Password</label>
-              <div className="relative">
-                <Lock size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted/50" />
-                <Input 
-                  type="password"
-                  value={password}
-                  onChange={e => setPassword(e.target.value)}
-                  className="pl-12 h-14 bg-gray-50 border-gray-100 rounded-2xl focus:ring-primary/10" 
-                  placeholder="••••••••" 
-                  required 
-                />
+              <div className="p-5 bg-amber-50/50 border border-amber-100/50 rounded-2xl space-y-3">
+                <p className="text-[10px] font-black uppercase tracking-widest text-amber-700">How to Fix (كيفاش تحلها):</p>
+                <ol className="text-xs text-amber-800 space-y-2 list-decimal ml-4 font-medium">
+                  <li>Go to your <strong>Supabase Dashboard</strong>.</li>
+                  <li>Click on <strong>SQL Editor</strong> in the sidebar.</li>
+                  <li>Click <strong>New Query</strong>.</li>
+                  <li>Copy the SQL script contents from the file <code className="bg-amber-100/80 px-1 py-0.5 rounded font-mono text-amber-800 font-bold">supabase_schema.sql</code> in your project root, paste it there, and click <strong>Run</strong>.</li>
+                  <li>After running, click <strong>Retry Connection</strong> below.</li>
+                </ol>
               </div>
-            </div>
-            
-            <Button 
-              type="submit" 
-              className="w-full h-14 bg-primary text-white hover:bg-primary/90 rounded-2xl font-bold uppercase tracking-widest text-xs shadow-xl shadow-primary/20 transition-all hover:scale-[1.02]" 
-              disabled={loading}
-            >
-              {loading ? 'Creating Account...' : 'Initialize Access'}
-            </Button>
-          </form>
 
-          <div className="pt-4 text-center">
-            <Link 
-              href="/admin/login" 
-              className="text-[10px] text-primary hover:underline font-bold uppercase tracking-widest flex items-center justify-center gap-2"
-            >
-              <ArrowLeft size={12} /> Already have an account? Sign In
-            </Link>
-          </div>
+              <Button
+                onClick={checkDatabaseTable}
+                className="w-full h-14 bg-amber-600 text-white hover:bg-amber-700 rounded-2xl font-bold uppercase tracking-widest text-xs shadow-xl shadow-amber-600/20 transition-all hover:scale-[1.02] flex items-center justify-center gap-2"
+              >
+                <RefreshCw size={14} /> Retry Connection (إعادة المحاولة)
+              </Button>
+            </div>
+          ) : (
+            <>
+              <div className="space-y-2 text-center">
+                <h2 className="text-xl font-bold text-primary">Create Admin Account</h2>
+                <p className="text-sm text-muted">Initialize your administrative access.</p>
+              </div>
+
+              <form onSubmit={handleSignup} className="space-y-6">
+                <div className="space-y-2">
+                  <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted ml-1">Full Name</label>
+                  <div className="relative">
+                    <User size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted/50" />
+                    <Input 
+                      type="text"
+                      value={fullName}
+                      onChange={e => setFullName(e.target.value)}
+                      className="pl-12 h-14 bg-gray-50 border-gray-100 rounded-2xl focus:ring-primary/10" 
+                      placeholder="John Doe" 
+                      required 
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted ml-1">Email Address</label>
+                  <div className="relative">
+                    <Mail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted/50" />
+                    <Input 
+                      type="email"
+                      value={email}
+                      onChange={e => setEmail(e.target.value)}
+                      className="pl-12 h-14 bg-gray-50 border-gray-100 rounded-2xl focus:ring-primary/10" 
+                      placeholder="admin@zeenvaro.com" 
+                      required 
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted ml-1">Create Password</label>
+                  <div className="relative">
+                    <Lock size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted/50" />
+                    <Input 
+                      type="password"
+                      value={password}
+                      onChange={e => setPassword(e.target.value)}
+                      className="pl-12 h-14 bg-gray-50 border-gray-100 rounded-2xl focus:ring-primary/10" 
+                      placeholder="••••••••" 
+                      required 
+                    />
+                  </div>
+                </div>
+                
+                <Button 
+                  type="submit" 
+                  className="w-full h-14 bg-primary text-white hover:bg-primary/90 rounded-2xl font-bold uppercase tracking-widest text-xs shadow-xl shadow-primary/20 transition-all hover:scale-[1.02]" 
+                  disabled={loading}
+                >
+                  {loading ? 'Creating Account...' : 'Initialize Access'}
+                </Button>
+              </form>
+
+              <div className="pt-4 text-center">
+                <Link 
+                  href="/admin/login" 
+                  className="text-[10px] text-primary hover:underline font-bold uppercase tracking-widest flex items-center justify-center gap-2"
+                >
+                  <ArrowLeft size={12} /> Already have an account? Sign In
+                </Link>
+              </div>
+            </>
+          )}
         </Card>
       </div>
     </div>

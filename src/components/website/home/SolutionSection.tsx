@@ -78,10 +78,10 @@ export default function SolutionSection() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 0.3, duration: 0.8 }}
-              className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl shadow-black/30"
+              className="relative aspect-[3/2] md:aspect-video rounded-3xl overflow-hidden shadow-2xl shadow-black/30"
             >
               <Image
-                src="/images/lifestyle/system.jpg"
+                src="/images/lifestyle/before-after.jpg"
                 alt={t('title')}
                 fill
                 sizes="(max-width: 1024px) 100vw, 41vw"
