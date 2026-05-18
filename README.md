@@ -1,49 +1,52 @@
-# ZEENVARO Premium E-Commerce Platform
+# ZEENVARO E-Commerce Ecosystem
 
-Premium multilingual wellness e-commerce website with admin dashboard, Supabase, and Vercel deployment.
+Premium, multilingual (AR/FR/EN) wellness e-commerce platform built with Next.js 15, TypeScript, and Supabase.
 
-## Project Overview
-ZEENVARO is a modern e-commerce platform focused on "Daily Rituals". It features a storefront supporting Arabic, French, and English, along with a full governance portal (Admin Dashboard) to manage products, orders, users, and content.
+## Features
+
+- **Multilingual Support**: Arabic (RTL), French, and English.
+- **Admin Dashboard**: Full product, order, and customer management.
+- **E-commerce Engine**: Persistent cart, multi-step checkout, and localized payment methods.
+- **SEO Optimized**: Dynamic sitemaps, robots.txt, and JSON-LD structured data.
+- **Conversion Focused**: Upsell offers, order bumps, and sticky mobile CTAs.
 
 ## Tech Stack
+
 - **Framework**: Next.js 15 (App Router)
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS & Framer Motion
-- **Database & Auth**: Supabase (PostgreSQL)
+- **Styling**: Tailwind CSS v4
+- **Database**: Supabase
 - **Internationalization**: next-intl
+- **Animations**: Framer Motion
 
-## Environment Variables
-Create a `.env.local` file based on `.env.example`:
-```
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
-NEXT_PUBLIC_META_PIXEL_ID=your_meta_pixel_id
-NEXT_PUBLIC_GA_ID=your_ga_id
-```
+## Supabase Integration
 
-## Local Setup
-1. Clone the repository
-2. Run `npm install` to install dependencies
-3. Set up the `.env.local` file
-4. Run `npm run dev` to start the local development server
+The project is connected to Supabase using the following table structure:
+- `products`: Inventory management.
+- `orders`: Customer orders and status.
+- `blog_posts`: Content management.
+- `settings`: Global site configuration.
 
-## Supabase Setup
-You need a Supabase project. The necessary database schema handles:
-- E-commerce logic (products, orders, customers)
-- Admin profiles and RBAC (Role-Based Access Control)
-- System logs
+Helpers are located in `src/lib/db.ts` with built-in mock fallbacks to ensure the site never breaks.
+- **Icons**: Lucide React
 
-Ensure the `supabase_admin_schema.sql` script is run in your Supabase SQL Editor.
+## Setup
 
-## Admin Dashboard Notes
-- **Access**: Navigate to `/admin/login`.
-- **First Admin**: The first user to sign up at `/admin/signup` will be granted the `super_admin` role. Once the first super admin is created, public signup is disabled.
-- **Roles**: super_admin, manager, viewer.
-- **Security**: The admin dashboard is protected via Row Level Security (RLS) in Supabase and Next.js middleware.
+1. **Clone and Install**:
+   ```bash
+   npm install
+   ```
 
-## Vercel Deployment
-This project is optimized for deployment on Vercel.
-1. Connect this GitHub repository to Vercel.
-2. Add the environment variables from `.env.local` to Vercel.
-3. Deploy!
+2. **Environment Variables**:
+   Copy `.env.example` to `.env.local` and fill in your Supabase credentials.
+
+3. **Database Schema**:
+   Run the SQL script found in `artifacts/supabase_schema.md` in your Supabase SQL Editor.
+
+4. **Run Locally**:
+   ```bash
+   npm run dev
+   ```
+
+## Deployment
+
+Optimized for Vercel. Connect your repository and add the environment variables to the Vercel dashboard.

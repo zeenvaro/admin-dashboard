@@ -197,7 +197,7 @@ export default function AdminDashboardPage() {
                 stats.recentOrders.map((order: any, i: number) => (
                   <tr key={i} className="group hover:bg-gray-50/50 transition-all duration-300">
                     <td className="py-6 pl-4 first:rounded-l-[24px] last:rounded-r-[24px] bg-gray-50/30 group-hover:bg-gray-50 transition-colors border-y border-transparent group-hover:border-gray-100 border-l border-transparent group-hover:border-l-gray-100">
-                       <span className="font-bold text-dark tracking-tight">#ORD-{order.id.slice(0, 8).toUpperCase()}</span>
+                       <span className="font-bold text-dark tracking-tight">#ORD-{order.id.replace(/^ord-?/i, '').slice(0, 8).toUpperCase()}</span>
                     </td>
                     <td className="py-6 bg-gray-50/30 group-hover:bg-gray-50 transition-colors border-y border-transparent group-hover:border-gray-100">
                       <span className={`px-4 py-2 rounded-xl text-[9px] font-bold uppercase tracking-[0.15em] ${

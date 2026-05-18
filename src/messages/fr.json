@@ -1,0 +1,732 @@
+{
+  "common": {
+    "title": "ZEENVARO",
+    "description": "L'art du rituel quotidien. Des mélanges bien-être premium conçus pour l'équilibre.",
+    "shop": "Collection",
+    "cart": "Panier",
+    "language": "Langue",
+    "home": "Accueil",
+    "bundles": "Coffrets",
+    "refills": "Recharges",
+    "about": "Notre Philosophie",
+    "contact": "Contact",
+    "free_shipping": "Livraison offerte partout au Maroc",
+    "best_sellers": "Meilleures Ventes",
+    "shipping_policy": "Politique de Livraison",
+    "returns": "Retours & Remboursements",
+    "privacy_policy": "Confidentialité",
+    "terms": "Conditions Générales",
+    "data_deletion": "Suppression des Données",
+    "all_rights_reserved": "Tous droits réservés.",
+    "newsletter_title": "Restez Inspiré",
+    "newsletter_desc": "Rejoignez notre communauté pour des conseils bien-être et des privilèges exclusifs.",
+    "newsletter_placeholder": "Votre adresse e-mail",
+    "newsletter_cta": "Rejoindre le Rituel",
+    "newsletter_success": "Bienvenue dans la communauté.",
+    "lab_tested": "Testé en Labo",
+    "natural": "100% Naturel",
+    "halal": "Halal",
+    "currency": "MAD",
+    "out_of_5": "sur 5",
+    "reviews_label": "avis",
+    "add_to_cart": "Ajouter au Panier",
+    "added": "Ajouté !",
+    "brand_tagline": "RITUELS ZEENVARO",
+    "open_menu": "Ouvrir le menu",
+    "morocco": "Maroc",
+    "follow_us": "Suivez-nous",
+    "privacy": "Confidentialité",
+    "terms_short": "Conditions",
+    "shipping": "Livraison",
+    "save_amount": "Économisez {amount} {currency}"
+  },
+  "home": {
+    "hero": {
+      "title": "Votre Sanctuaire d'Équilibre Quotidien.",
+      "subtitle": "Élevez votre bien-être avec des rituels de 30 secondes. Des mélanges botaniques premium conçus pour ancrer votre journée dans le calme et l'énergie durable.",
+      "cta": "Commencer le Rituel",
+      "secondary_cta": "Explorer la Collection",
+      "eyebrow": "La Collection Daily Ritual",
+      "trust_microcopy": "Livraison gratuite au Maroc · Paiement sécurisé · Retours faciles",
+      "stat1_value": "12k+",
+      "stat1_label": "Clients Satisfaits",
+      "stat2_value": "4.9",
+      "stat2_label": "Note Moyenne",
+      "stat3_value": "100%",
+      "stat3_label": "Origine Naturelle",
+      "floating_natural": "100% Naturel",
+      "floating_certified": "Certifié Labo",
+      "overlay_product": "Rituel Quotidien CALMA"
+    },
+    "trust": {
+      "text": "Approuvé par ceux qui privilégient la qualité et la constance",
+      "fast_delivery": "Livraison Rapide et Sécurisée",
+      "premium_blends": "Mélanges Botaniques Naturels d'Élite",
+      "simple_routine": "Intégration Quotidienne Minimaliste",
+      "secure_checkout": "Paiement Premium Crypté"
+    },
+    "problem": {
+      "title": "Le bien-être ne devrait pas être une corvée.",
+      "subtitle": "Les routines de santé modernes sont souvent trop complexes. Nous croyons que la transformation passe par de petites habitudes élégantes.",
+      "point1": "La lutte contre les régimes complexes",
+      "point2": "La fatigue des habitudes inconsistantes",
+      "point3": "La quête d'un véritable équilibre quotidien",
+      "eyebrow": "La Lutte Moderne",
+      "read_more": "Notre Philosophie",
+      "status_quo": "Status Quo",
+      "quote": "Une vie sans équilibre est une vie vécue à moitié."
+    },
+    "solution": {
+      "title": "Le Pouvoir du Rituel de 30 Secondes.",
+      "subtitle": "ZEENVARO est conçu pour votre réalité. Du dynamisme matinal au calme du soir, nous fournissons les outils simples pour vous sentir au mieux.",
+      "cta": "Découvrir les Rituels",
+      "eyebrow": "La Promesse Zeenvaro",
+      "feature1_title": "Pureté Botanique",
+      "feature1_desc": "Extraits marocains de qualité élite, sans additifs synthétiques.",
+      "feature2_title": "Engagement Éthique",
+      "feature2_desc": "Partenariats directs avec les coopératives de l'Atlas.",
+      "feature3_title": "Excellence Dermatologique",
+      "feature3_desc": "Des rituels scientifiques pour une transformation visible et durable."
+    },
+    "products": {
+      "title": "Animez Votre Rythme.",
+      "eyebrow": "Notre Collection",
+      "desc": "Formulés avec des botaniques premium pour une routine quotidienne simple et constante.",
+      "view_all": "Voir Tout",
+      "no_products": "Aucun produit disponible pour le moment.",
+      "low_stock": "Stock Faible",
+      "calma": {
+        "name": "CALMA",
+        "desc": "Un rituel du soir sophistiqué conçu pour vous guider vers des moments de calme profond."
+      },
+      "immuno": {
+        "name": "IMMUNO",
+        "desc": "Un essentiel du matin formulé pour ancrer votre journée et renforcer votre résilience."
+      },
+      "metabo": {
+        "name": "METABO",
+        "desc": "Un mélange d'énergie pure pour une clarté mentale constante sans contre-coup."
+      }
+    },
+    "bundles": {
+      "title": "Conçu pour la Maîtrise."
+    },
+    "how_it_works": {
+      "title": "Trois Étapes Simples",
+      "eyebrow": "La Méthode",
+      "desc": "Conçu pour s'intégrer parfaitement à votre vie — pas de routines compliquées.",
+      "step1": "Choisissez votre mélange",
+      "step1_desc": "Sélectionnez le mélange rituel adapté à vos besoins — calme, énergie ou immunité.",
+      "step2": "30 Secondes Seulement",
+      "step2_desc": "Ajoutez-le à votre boisson quotidienne en 30 secondes. Matin ou soir, il s'adapte à vous.",
+      "step3": "Répétez & Profitez",
+      "step3_desc": "Répétez chaque jour pour ressentir la différence naturelle au fil du temps."
+    },
+    "benefits": {
+      "title": "Raffiné pour le rythme de vie moderne.",
+      "point1": "Préparation sans effort en 30 secondes",
+      "point2": "Ingrédients 100% naturels de qualité élite",
+      "point3": "Conçu pour les rythmes du matin et du soir",
+      "point4": "Soutien pour un mode de vie durable",
+      "point5": "Formulé pour une constance sans effort",
+      "point6": "Parfait pour les emplois du temps chargés",
+      "eyebrow": "Pourquoi Zeenvaro",
+      "description": "Chaque formulation repose sur un savoir ancestral et la science moderne — utilisant les meilleurs ingrédients naturels du Maroc.",
+      "lab_tested": "Testé en Labo",
+      "natural": "100% Naturel",
+      "cruelty_free": "Sans Cruauté",
+      "halal": "Halal"
+    },
+    "reviews": {
+      "title": "Approuvé par des Milliers.",
+      "eyebrow": "La Communauté",
+      "summary": "{rating}/5 · Plus de {count} clients",
+      "verified": "Client Vérifié",
+      "join": "Rejoignez {count}+ clients satisfaits"
+    },
+    "faq": {
+      "title": "Votre Rituel, Clarifié.",
+      "q1": "Comment ZEENVARO simplifie le bien-être ?",
+      "a1": "En se concentrant sur la 'Micro-Constance'. Nos mélanges ne prennent que 30 secondes mais offrent des résultats durables.",
+      "eyebrow": "Le Guide du Sanctuaire",
+      "q2": "Combien de temps avant de voir des résultats ?",
+      "a2": "La plupart des clients remarquent une différence significative en 2 à 3 semaines d'utilisation quotidienne.",
+      "q3": "Les ingrédients sont-ils 100% naturels ?",
+      "a3": "Absolument. Tous les mélanges ZEENVARO sont formulés avec des botaniques d'élite, sans agents de remplissage.",
+      "q4": "Offrez-vous la livraison gratuite ?",
+      "a4": "Oui — la livraison est offerte partout au Maroc pour les membres de notre communauté.",
+      "still_questions": "D'autres questions ?",
+      "contact_us": "Notre Concierge est là."
+    },
+    "final_cta": {
+      "title": "Petites habitudes. Impact significatif.",
+      "subtitle": "Votre parcours bien-être ne devrait pas être une lutte. Commencez votre voyage vers une vie plus équilibrée dès aujourd'hui.",
+      "cta": "Sécurisez Votre Rituel",
+      "eyebrow": "Commencez Votre Rituel",
+      "browse": "Explorer la Collection",
+      "free_delivery": "Livraison Gratuite au Maroc",
+      "secure_payment": "Paiement Sécurisé",
+      "easy_returns": "Retours Faciles"
+    }
+  },
+  "products": {
+    "title": "La Collection Rituel",
+    "filter": "Filtrer par besoin",
+    "sort": "Trier la collection",
+    "add_to_cart": "Ajouter au rituel",
+    "out_of_stock": "Actuellement indisponible",
+    "sticky_cta": "Ajouter au rituel — {price}",
+    "save": "Économisez {amount}",
+    "in_stock": "En stock · Prêt à être expédié",
+    "fast_delivery_morocco": "Livraison rapide au Maroc",
+    "before": "Avant ZEENVARO",
+    "after": "L'approche ZEENVARO",
+    "verified_customer": "Client vérifié",
+    "explore_bundles": "Explorer les coffrets",
+    "off": "DE RÉDUCTION",
+    "placeholder": "Image du produit",
+    "best_value": "Meilleur Prix",
+    "sale": "PROMO",
+    "view_bundle": "Voir le Coffret",
+    "quick_add": "Ajout Rapide",
+    "collection_eyebrow": "La Collection",
+    "collection_desc": "Des mélanges bien-être premium formulés avec des botaniques marocaines 100% naturelles.",
+    "all_products": "Tous les Produits",
+    "bundles_and_packs": "Coffrets & Packs",
+    "bundles_desc": "Économisez avec nos packs rituels exclusifs",
+    "individual_rituals": "Rituels Individuels",
+    "count_premium_blends": "{count} mélanges premium",
+    "coming_soon": "Collection disponible prochainement."
+  },
+  "bundle_detail": {
+    "whats_inside": "Inclus dans Votre Coffret",
+    "why_bundle": "L'Avantage Stratégique",
+    "routine_architecture": "Architecture du Rituel",
+    "savings_badge": "Privilège Coffret : Économisez {amount}",
+    "shipping_unlocked": "Livraison VIP Débloquée",
+    "faq_title": "Questions sur le Coffret"
+  },
+  "product_detail": {
+    "benefits_title": "Les Bienfaits",
+    "ingredients_title": "Les Ingrédients",
+    "usage_title": "Le Rituel Quotidien",
+    "related_title": "Rituels Complémentaires",
+    "calma": {
+      "name": "CALMA — Le Sanctuaire du Soir",
+      "subtitle": "Pour un calme profond et des soirées réparatrices",
+      "description": "CALMA est votre invitation au ralentissement. Assemblé avec des botaniques d'élite, ce rituel du soir vous aide à évacuer le stress de la journée pour une transition sereine vers un état de relaxation naturelle et profonde.",
+      "benefits": [
+        "Signale à votre corps qu'il est temps de se détendre",
+        "Favorise une atmosphère de soirée réparatrice",
+        "Préparation instantanée sans effort",
+        "Pureté botanique d'élite"
+      ],
+      "ingredients": "Un sanctuaire d'ingrédients apaisants sélectionnés pour calmer l'esprit et le corps.",
+      "usage": "À intégrer sans effort dans votre thé du soir ou de l'eau tiède.",
+      "intro_title": "Retrouvez votre paix du soir.",
+      "intro_desc": "Le monde moderne exige une attention constante. CALMA est votre frontière élégante. Un rituel premium conçu pour vous déconnecter du bruit et ancrer votre soirée dans l'immobilité.",
+      "why_love": [
+        {
+          "title": "Calme instantané",
+          "desc": "Prêt en seulement 30 secondes."
+        },
+        {
+          "title": "Ancre du soir",
+          "desc": "Signale la fin de votre journée."
+        },
+        {
+          "title": "Usage intuitif",
+          "desc": "Se mélange parfaitement à toute boisson."
+        },
+        {
+          "title": "Pureté garantie",
+          "desc": "Sans agents de remplissage, juste des plantes."
+        }
+      ],
+      "how_to": [
+        {
+          "step": "1",
+          "title": "Pause",
+          "desc": "Laissez le bruit de la journée s'estomper."
+        },
+        {
+          "step": "2",
+          "title": "Mélange",
+          "desc": "Incorporez une mesure de CALMA dans l'eau tiède."
+        },
+        {
+          "step": "3",
+          "title": "Sérénité",
+          "desc": "Savourez lentement tout en déconnectant."
+        }
+      ],
+      "ritual_evening": "Créez votre sanctuaire. Tamisez les lumières, éloignez votre téléphone, et laissez le profil aromatique de CALMA vous guider. Plus qu'une boisson, c'est votre signal quotidien vers la paix.",
+      "ingredients_list": [
+        {
+          "name": "Lavande Premium",
+          "desc": "La référence pour l'apaisement naturel."
+        },
+        {
+          "name": "Camomille Botanique",
+          "desc": "Libère doucement les tensions mentales."
+        },
+        {
+          "name": "Ashwagandha Sélectionnée",
+          "desc": "Plante ancestrale pour l'équilibre moderne."
+        }
+      ],
+      "transformation": {
+        "before": "Pensées agitées, écrans tardifs et soirées inconsidérées.",
+        "after": "Ralentissement intentionnel, calme profond et sanctuaire retrouvé."
+      },
+      "faq": [
+        {
+          "q": "CALMA est-il un sédatif ?",
+          "a": "Non. C'est un mélange botanique conçu pour encourager la relaxation naturelle de votre corps."
+        },
+        {
+          "q": "Quand commencer le rituel ?",
+          "a": "Nous recommandons 30 à 60 minutes avant le repos complet."
+        }
+      ]
+    },
+    "immuno": {
+      "name": "IMMUNO — La Fondation du Matin",
+      "subtitle": "Pour une résilience quotidienne et une intention claire",
+      "description": "Commencez votre journée avec force. IMMUNO est une fondation matinale d'élite conçue pour fortifier votre résilience naturelle et ancrer votre matinée dans une habitude simple à fort impact.",
+      "benefits": [
+        "Établit une fondation résiliente",
+        "Soutient votre rythme matinal",
+        "S'intègre parfaitement à votre réveil",
+        "Pureté botanique d'élite"
+      ],
+      "ingredients": "Un puissant mélange matinal de botaniques sélectionnées pour leurs propriétés d'ancrage et de résilience.",
+      "usage": "À mélanger dans votre eau du matin ou votre smoothie pour un départ ancré.",
+      "intro_title": "Partez d'une place de force.",
+      "intro_desc": "Ne subissez pas votre journée — dirigez-la. IMMUNO est votre ancre quotidienne, un rituel matinal premium qui signale votre engagement envers un bien-être durable et une résilience constante.",
+      "why_love": [
+        {
+          "title": "Focus matinal",
+          "desc": "Lance votre journée avec intention."
+        },
+        {
+          "title": "Résilience quotidienne",
+          "desc": "Soutient votre équilibre naturel."
+        },
+        {
+          "title": "Habitude rapide",
+          "desc": "Prêt en moins d'une minute."
+        },
+        {
+          "title": "Formule saine",
+          "desc": "100% naturelle et efficace."
+        }
+      ],
+      "how_to": [
+        {
+          "step": "1",
+          "title": "Éveil",
+          "desc": "Accueillez le matin avec intention."
+        },
+        {
+          "step": "2",
+          "title": "Mix",
+          "desc": "Mélangez une mesure d'IMMUNO dans l'eau."
+        },
+        {
+          "step": "3",
+          "title": "Fondation",
+          "desc": "Buvez comme premier acte de bien-être."
+        }
+      ],
+      "ritual_morning": "Avant que les notifications ne commencent, prenez cette minute pour vous. Un moment d'ancrage pour une vie exigeante.",
+      "ingredients_list": [
+        {
+          "name": "Curcuma Élite",
+          "desc": "Sourcé pour une pureté maximale."
+        },
+        {
+          "name": "Gingembre Chaleureux",
+          "desc": "Une racine traditionnelle pour la vitalité."
+        },
+        {
+          "name": "Vitamine C Pure",
+          "desc": "Le pilier essentiel de votre résilience."
+        }
+      ],
+      "transformation": {
+        "before": "Départs précipités, manque d'ancrage matinal.",
+        "after": "Une ancre matinale fiable, une résilience constante."
+      },
+      "faq": [
+        {
+          "q": "Puis-je mélanger IMMUNO au café ?",
+          "a": "Oui, il se mélange bien à la plupart des boissons, bien que nous recommandions l'eau pour l'expérience la plus pure."
+        },
+        {
+          "q": "Est-ce adapté à un usage quotidien ?",
+          "a": "Absolument. Il est conçu spécifiquement pour la constance matinale."
+        }
+      ]
+    },
+    "metabo": {
+      "name": "METABO — Le Rituel Momentum",
+      "subtitle": "Pour une énergie stable et une concentration inébranlable",
+      "description": "Maintenez votre apogée. METABO est un mélange sophistiqué élaboré pour fournir un élan soutenu et une clarté mentale, vous aidant à naviguer vos heures les plus exigeantes avec grâce.",
+      "benefits": [
+        "Offre une clarté mentale soutenue",
+        "Soutient un rythme quotidien actif",
+        "Préparation rapide à fort impact",
+        "Énergie saine, sans crash"
+      ],
+      "ingredients": "Une sélection énergisante de botaniques formulée pour les styles de vie actifs.",
+      "usage": "Incorporez dans votre eau ou smoothie dès que vous avez besoin de restaurer votre élan.",
+      "intro_title": "Une énergie à la hauteur de votre ambition.",
+      "intro_desc": "Ne vous contentez pas d'une énergie irrégulière. METABO est votre rituel pour un focus soutenu. Il offre un rythme régulier qui vous garde énergisé sans les hauts et les bas nerveux.",
+      "why_love": [
+        {
+          "title": "Énergie stable",
+          "desc": "Pas de crash, juste de l'élan."
+        },
+        {
+          "title": "Clarté mentale",
+          "desc": "Le focus quand vous en avez besoin."
+        },
+        {
+          "title": "Rituel polyvalent",
+          "desc": "Se mélange parfaitement partout."
+        },
+        {
+          "title": "Qualité premium",
+          "desc": "Conçu pour la performance."
+        }
+      ],
+      "how_to": [
+        {
+          "step": "1",
+          "title": "Pulsation",
+          "desc": "Identifiez votre besoin d'élan."
+        },
+        {
+          "step": "2",
+          "title": "Mix",
+          "desc": "Mélangez une mesure de METABO soigneusement."
+        },
+        {
+          "step": "3",
+          "title": "Élan",
+          "desc": "Retrouvez votre focus et continuez votre journée."
+        }
+      ],
+      "ritual_morning": "Quand la journée en demande plus, METABO est votre ancre. C'est le rituel qui comble l'écart entre effort et accomplissement.",
+      "ingredients_list": [
+        {
+          "name": "Extrait de Thé Vert",
+          "desc": "Une source d'énergie propre et douce."
+        },
+        {
+          "name": "Cannelle Pure",
+          "desc": "Soutient un rythme métabolique naturel."
+        },
+        {
+          "name": "Ginseng Premium",
+          "desc": "Reconnu pour sa capacité à soutenir l'élan actif."
+        }
+      ],
+      "transformation": {
+        "before": "Baisse d'énergie l'après-midi, focus irrégulier.",
+        "after": "Momentum quotidien soutenu, focus clair."
+      },
+      "faq": [
+        {
+          "q": "Cela affectera-t-il mon sommeil ?",
+          "a": "Il offre un léger élan. Nous recommandons de l'utiliser avant 16h pour préserver votre calme du soir."
+        },
+        {
+          "q": "Combien de temps dure l'effet ?",
+          "a": "Il est conçu pour un soutien soutenu tout au long de vos heures actives."
+        }
+      ]
+    },
+    "sections": {
+      "why_love_it": "Pourquoi Vous L'aimerez",
+      "how_to_use": "Le Rituel (Utilisation)",
+      "daily_ritual": "Votre Rituel Quotidien",
+      "ingredients": "Ingrédients Premium",
+      "trust": "L'Exigence ZEENVARO",
+      "transformation": "Transformation",
+      "social_proof": "Histoires de Rituels",
+      "faq": "Questions Fréquentes",
+      "bundles": "Complétez Votre Rituel"
+    },
+    "generic_trust": [
+      {
+        "title": "Ingrédients Premium",
+        "desc": "100% naturels, sourcés avec soin."
+      },
+      {
+        "title": "Production Limitée",
+        "desc": "Conçu pour une qualité maximale."
+      },
+      {
+        "title": "Paiement Sécurisé",
+        "desc": "Transactions cryptées et sûres."
+      },
+      {
+        "title": "Livraison Rapide",
+        "desc": "Expédition express partout au Maroc."
+      }
+    ],
+    "generic_faq": [
+      {
+        "q": "Quand ma commande arrivera-t-elle ?",
+        "a": "Nous offrons une livraison rapide partout au Maroc sous 24 à 48 heures."
+      },
+      {
+        "q": "Comment puis-je payer ?",
+        "a": "Nous proposons le paiement à la livraison (COD) pour votre confort, ainsi qu'un paiement en ligne sécurisé."
+      },
+      {
+        "q": "Est-ce un produit médical ?",
+        "a": "Non, ZEENVARO crée des mélanges bien-être premium conçus pour soutenir votre mode de vie, et non pour traiter des conditions médicales."
+      }
+    ],
+    "generic_bundle_recommendation": {
+      "title": "Complétez Votre Routine",
+      "desc": "Associez ceci avec nos packs pour une constance maximale."
+    }
+  },
+  "bundles_data": {
+    "starter": {
+      "name": "Le Rituel Découverte",
+      "desc": "L'introduction parfaite à une constance simple. Inclut CALMA."
+    },
+    "routine": {
+      "name": "La Routine Équilibre",
+      "desc": "Harmonisez vos jours et vos nuits. Inclut CALMA + IMMUNO."
+    },
+    "full": {
+      "name": "L'Expérience Complète",
+      "desc": "Un soutien total pour ceux dédiés à la constance. Inclut CALMA + IMMUNO + METABO."
+    },
+    "monthly": {
+      "name": "L'Engagement Mensuel",
+      "desc": "Assurez-vous que votre rituel ne s'interrompt jamais. Inclut CALMA + IMMUNO + Recharge."
+    }
+  },
+  "cart": {
+    "title": "Votre Sélection Rituelle",
+    "empty": "Votre rituel n'a pas encore commencé.",
+    "continue_shopping": "Retourner à la Collection",
+    "subtotal": "Sous-total",
+    "shipping": "Livraison",
+    "free_shipping": "Offerte",
+    "free_shipping_left": "Ajoutez {amount} MAD pour la livraison offerte",
+    "free_shipping_unlocked": "Livraison offerte débloquée",
+    "total": "Total",
+    "checkout": "Valider Mon Rituel",
+    "coupon_placeholder": "Code d'invitation",
+    "coupon_apply": "Appliquer",
+    "remove": "Retirer",
+    "empty_subtitle": "Vous n'avez pas encore commencé votre rituel.",
+    "items_count": "{count} articles dans votre rituel",
+    "order_summary": "Résumé de la commande",
+    "each": "chaque",
+    "secure": "Sécurisé",
+    "fast_delivery": "Livraison rapide",
+    "easy_returns": "Retours faciles",
+    "free_shipping_applied": "Livraison gratuite appliquée",
+    "away_from_free_shipping": "Il vous reste {amount} MAD pour profiter de la livraison gratuite",
+    "add_more_for_free_shipping": "Ajoutez quelques articles pour débloquer la livraison gratuite"
+  },
+  "checkout": {
+    "title": "Complétez Votre Rituel",
+    "contact_info": "Coordonnées",
+    "shipping_info": "Adresse de Livraison",
+    "payment_method": "Méthode de Paiement",
+    "delivery_method": "Mode de Livraison",
+    "full_name": "Nom Complet",
+    "phone": "Numéro de Téléphone",
+    "city": "Ville",
+    "address": "Adresse Complète",
+    "place_order": "Confirmer la Commande",
+    "order_summary": "Votre Sélection",
+    "subtotal": "Sous-total",
+    "shipping": "Livraison",
+    "total": "Total",
+    "payment_bank": "Carte Bancaire",
+    "payment_paypal": "PayPal",
+    "payment_cashplus": "Cash Plus",
+    "payment_wafacash": "Wafacash",
+    "payment_baridcash": "Barid Cash",
+    "payment_cod": "Paiement à la Livraison",
+    "success_title": "Votre Rituel Commence Bientôt.",
+    "success_desc": "Nous avons bien reçu votre commande et vous contacterons sous peu pour organiser la livraison.",
+    "processing": "Traitement en cours...",
+    "apply": "Appliquer",
+    "discount": "Remise",
+    "discount_placeholder": "Code promo",
+    "return_home": "Retour au Rituel",
+    "placeholder_name": "ex: Jean Dupont",
+    "placeholder_email": "ex: jean@exemple.com",
+    "placeholder_address": "Quartier, Rue, Appartement...",
+    "error_required": "Cette information est requise",
+    "order_bump_title": "Inclure le Suivi de Constance",
+    "order_bump_text": "Un guide élégant à imprimer, conçu pour vous aider à maintenir votre nouveau rituel sans effort.",
+    "trust_copy": "Paiement sécurisé. Livraison rapide. Expérience fluide.",
+    "email_optional": "E-mail (Optionnel)",
+    "placeholder_phone": "06XXXXXXXX",
+    "placeholder_city": "ex: Casablanca",
+    "coupon_invalid": "Code invalide",
+    "coupon_applied": "Remise appliquée !",
+    "error_generic": "Une erreur est survenue, veuillez réessayer.",
+    "free_shipping_applied": "Livraison gratuite appliquée"
+  },
+  "upsell": {
+    "title": "Enrichissez Votre Routine",
+    "subtitle": "Complétez votre expérience avec un mélange additionnel à -20%.",
+    "cta": "Ajouter à mon rituel",
+    "skip": "Continuer avec ma sélection",
+    "timer": "Offre exclusive valable pour : {time}",
+    "one_time_offer": "Offre Unique",
+    "off": "-20% DE RÉDUCTION",
+    "product_title": "ZEENVARO METABO",
+    "product_desc": "Boostez votre énergie et votre métabolisme naturellement avec notre formule signature METABO.",
+    "benefit1": "Soutien métabolique rapide",
+    "benefit2": "Boost d'énergie naturelle",
+    "benefit3": "Mélange botanique premium"
+  },
+  "thank_you": {
+    "title": "Bienvenue chez ZEENVARO.",
+    "order_confirmed": "Commande Confirmée avec Succès",
+    "order_number": "Référence : #{number}",
+    "whatsapp_confirm": "Confirmer via WhatsApp",
+    "delivery_desc": "Vos mélanges premium arriveront sous 24 à 48 heures.",
+    "social_title": "Rejoignez notre communauté de rituels",
+    "whatsapp_msg": "Bonjour, je vous écris pour confirmer ma commande ZEENVARO.",
+    "whatsapp_instruction": "Afin de garantir une expédition rapide, merci de confirmer votre commande sur WhatsApp.",
+    "desc": "Nous avons bien reçu votre commande et notre équipe prépare votre rituel avec le plus grand soin.",
+    "fast_delivery": "Livraison Rapide",
+    "secure_package": "Emballage Sécurisé",
+    "secure_package_desc": "Un emballage écologique et protecteur pour vos rituels.",
+    "community_title": "Rejoignez la Communauté"
+  },
+  "seo": {
+    "home": {
+      "title": "Mélanges Bien-Être Premium & Rituels Quotidiens",
+      "description": "Découvrez les mélanges naturels premium de ZEENVARO pour votre routine quotidienne. Restaurez le calme, l'équilibre et l'énergie avec des rituels simples de 30 secondes."
+    },
+    "products": {
+      "title": "La Collection Rituel | Mélanges Bien-Être Premium",
+      "description": "Explorez notre collection de mélanges de bien-être naturels. De l'élan matinal au calme du soir, trouvez l'ajout parfait à votre rituel quotidien."
+    },
+    "about": {
+      "title": "Notre Philosophie | L'art du Rituel Quotidien",
+      "description": "Découvrez l'engagement de ZEENVARO envers la simplicité, la constance et les ingrédients naturels premium. Le bien-être n'a pas besoin d'être compliqué."
+    },
+    "blog": {
+      "title": "Journal | Réflexions sur le Bien-Être et les Rituels",
+      "description": "Lisez des histoires, des conseils et des guides sur la façon de cultiver de meilleurs rythmes quotidiens, de trouver l'équilibre et d'adopter des habitudes simples et durables."
+    },
+    "contact": {
+      "title": "Contactez-Nous | Nous Sommes Là Pour Vous",
+      "description": "Vous avez des questions sur nos mélanges ou votre rituel quotidien ? Contactez l'équipe ZEENVARO dès aujourd'hui."
+    }
+  },
+  "about": {
+    "title": "Notre Philosophie",
+    "story": "Zeenvaro est né d'un constat simple : le bien-être moderne est devenu trop compliqué. Nous croyons au pouvoir du rituel quotidien. Une action simple et constante qui vous ancre, restaure l'équilibre et élève votre quotidien.",
+    "mission_title": "Notre Mission",
+    "mission_desc": "Reconnecter les individus au bien-être naturel à travers des rituels quotidiens conscients et des remèdes botaniques premium.",
+    "quality_title": "Notre Qualité",
+    "quality_desc": "Nous collaborons avec des agriculteurs et scientifiques locaux pour garantir une pureté à 100% et une efficacité maximale dans chaque produit."
+  },
+  "contact_info": {
+    "title": "Contactez-nous",
+    "desc": "Une question sur nos rituels ou votre commande ? Nous sommes là pour vous accompagner dans votre parcours de bien-être.",
+    "whatsapp": "WhatsApp",
+    "whatsapp_desc": "Assistance instantanée pour toutes vos demandes.",
+    "chat_now": "Discuter",
+    "email": "Email",
+    "email_val": "support@zeenvaro.com",
+    "email_desc": "Support professionnel pour les commandes.",
+    "address": "Adresse",
+    "address_val": "Casablanca, Maroc",
+    "data_deletion_title": "Demande de Suppression de Données",
+    "data_deletion_desc": "Conformément aux réglementations sur la protection des données, vous avez le droit de demander la suppression de vos données personnelles. Envoyez un email à support@zeenvaro.com avec l'objet 'Demande de Suppression de Données'. Nous traiterons votre demande sous 48 heures."
+  },
+  "blog": {
+    "title": "Le Journal Zeenvaro",
+    "desc": "Découvrez des histoires, des conseils et des guides pour élever vos rituels quotidiens et adopter une vie d'équilibre naturel.",
+    "read_more": "Lire l'Article",
+    "back_to_blog": "Retour au Journal",
+    "newsletter_title": "Rejoignez le Rituel",
+    "newsletter_desc": "Abonnez-vous pour recevoir des conseils bien-être, des offres exclusives et un accès anticipé à nos nouveaux mélanges.",
+    "newsletter_placeholder": "Entrez votre email",
+    "newsletter_btn": "S'abonner",
+    "empty": "Aucun article trouvé."
+  },
+  "legal": {
+    "shipping": {
+      "title": "Politique de Livraison",
+      "content": "Nous préparons et livrons vos rituels avec le plus grand soin. Dès que votre commande est confirmée, notre équipe prépare vos mélanges premium.",
+      "time_title": "Délai de Livraison",
+      "time_desc": "24 à 48 heures ouvrables partout au Maroc.",
+      "free_title": "Livraison Gratuite",
+      "free_desc": "Gratuite pour toute commande supérieure à 249 MAD. Frais standard : 35 MAD."
+    },
+    "returns": {
+      "title": "Politique de Retour",
+      "content": "Votre satisfaction est notre priorité. Si vous n'êtes pas entièrement satisfait de votre achat, nous sommes là pour vous aider.",
+      "eligibility_title": "Conditions",
+      "eligibility_desc": "Les articles doivent être retournés dans les 14 jours suivant la réception, non utilisés et dans leur emballage premium d'origine.",
+      "process_title": "Procédure de Retour",
+      "process_desc": "Contactez notre équipe de support via WhatsApp ou email pour initier un retour."
+    },
+    "privacy": {
+      "title": "Politique de Confidentialité",
+      "content": "Votre confidentialité est aussi importante que votre bien-être. Nous nous engageons à protéger vos données personnelles en toute transparence.",
+      "data_title": "Collecte des Données",
+      "data_desc": "Nous collectons uniquement les informations nécessaires (nom, adresse) pour traiter vos commandes et améliorer votre expérience.",
+      "protection_title": "Protection des Données",
+      "protection_desc": "Nous utilisons des mesures de sécurité conformes aux normes de l'industrie pour garantir la confidentialité de vos données."
+    },
+    "terms": {
+      "title": "Conditions Générales",
+      "content": "En utilisant la plateforme Zeenvaro, vous acceptez ces conditions. Nos produits sont des mélanges bien-être premium et ne sont pas destinés à diagnostiquer, traiter, ou guérir des maladies médicales.",
+      "usage_title": "Utilisation du Produit",
+      "usage_desc": "Veuillez utiliser les produits comme indiqué. Consultez un professionnel de santé en cas de conditions médicales spécifiques.",
+      "liability_title": "Responsabilité",
+      "liability_desc": "Zeenvaro fournit un soutien au bien-être mais n'assume aucune responsabilité en cas de mauvaise utilisation des produits."
+    },
+    "data_deletion": {
+      "title": "Suppression des Données",
+      "content": "Vous avez un contrôle total sur vos données personnelles. Si vous souhaitez supprimer votre compte, veuillez nous contacter.",
+      "instructions_title": "Comment Demander la Suppression",
+      "instructions_desc": "Envoyez un email à support@zeenvaro.com avec 'Suppression des Données' en objet. Nous traiterons votre demande sous 48 heures."
+    }
+  },
+  "topbar": {
+    "home": "Votre rituel bien-être commence ici.",
+    "products": "Découvrez des mélanges premium pour des routines simples.",
+    "product_detail": "Ajoutez votre rituel aujourd’hui — livraison rapide au Maroc.",
+    "cart_away": "Il vous reste {amount} MAD pour la livraison gratuite.",
+    "free_shipping_unlocked": "Livraison gratuite débloquée.",
+    "checkout": "Paiement sécurisé. Confirmation rapide. Livraison simple.",
+    "thank_you": "Confirmez votre commande sur WhatsApp pour accélérer la livraison.",
+    "blog": "Apprenez à créer des rituels bien-être simples.",
+    "rotating": [
+      "Livraison rapide partout au Maroc",
+      "Mélanges wellness premium",
+      "Rituel quotidien simple en 30 secondes",
+      "Paiement sécurisé"
+    ],
+    "cta_shop": "Acheter",
+    "cta_products": "Voir les produits",
+    "cta_checkout": "Commander",
+    "cta_order": "Terminer la commande",
+    "cta_explore": "Explorer les produits",
+    "behavior_leave": "Complétez votre rituel avant de partir.",
+    "behavior_welcome": "Bon retour — continuez votre rituel bien-être."
+  }
+}

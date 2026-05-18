@@ -1,0 +1,732 @@
+{
+  "common": {
+    "title": "ZEENVARO",
+    "description": "Premium wellness rituals for the modern lifestyle. Discover elegant, minimalist botanical blends engineered for profound calm, enduring balance, and sustainable energy.",
+    "shop": "The Collection",
+    "cart": "Your Selection",
+    "language": "Language",
+    "home": "Sanctuary",
+    "bundles": "Curated Sets",
+    "refills": "Sustain & Refill",
+    "about": "Our Philosophy",
+    "contact": "Concierge",
+    "free_shipping": "Complimentary VIP Shipping Across Morocco",
+    "best_sellers": "Signatures",
+    "shipping_policy": "Delivery Experience",
+    "returns": "Satisfaction & Returns",
+    "privacy_policy": "Privacy & Discretion",
+    "terms": "Terms of Engagement",
+    "data_deletion": "Data Sovereignty",
+    "all_rights_reserved": "All rights reserved. Designed for mindful living.",
+    "newsletter_title": "Elevate Your Inbox",
+    "newsletter_desc": "Join our inner circle for exclusive insights on slow living, wellness architecture, and private collection releases.",
+    "newsletter_placeholder": "Enter your email address",
+    "newsletter_cta": "Join the Ritual",
+    "newsletter_success": "Welcome to the ZEENVARO community.",
+    "lab_tested": "Clinically Verified",
+    "natural": "100% Pure Botanical",
+    "halal": "Halal Certified",
+    "currency": "MAD",
+    "out_of_5": "out of 5",
+    "reviews_label": "verified experiences",
+    "add_to_cart": "Add to Ritual",
+    "added": "Added to Selection",
+    "brand_tagline": "THE ART OF THE DAILY RITUAL",
+    "open_menu": "Explore ZEENVARO",
+    "morocco": "Morocco",
+    "follow_us": "Follow the Journey",
+    "privacy": "Privacy",
+    "terms_short": "Terms",
+    "shipping": "Delivery",
+    "save_amount": "Save {amount} {currency}"
+  },
+  "home": {
+    "hero": {
+      "title": "A Life in Balance Starts with a Single Ritual.",
+      "subtitle": "Discover the transformative power of simplicity. Our elite botanical blends turn fleeting moments into grounding daily routines, bringing profound calm and steady energy to the chaos of modern living.",
+      "cta": "Begin Your Ritual",
+      "secondary_cta": "Explore the Philosophy",
+      "eyebrow": "The Premium Wellness Collection",
+      "trust_microcopy": "Complimentary Priority Delivery in Morocco • Bank-Grade Secure Payment • Effortless Returns",
+      "stat1_value": "15k+",
+      "stat1_label": "Lives Balanced",
+      "stat2_value": "4.9",
+      "stat2_label": "Exceptional Rating",
+      "stat3_value": "100%",
+      "stat3_label": "Natural Efficacy",
+      "floating_natural": "Pure Botanicals",
+      "floating_certified": "Lab Certified",
+      "overlay_product": "CALMA Evening Ritual"
+    },
+    "trust": {
+      "text": "The daily foundation for those who refuse to compromise on quality or consistency.",
+      "fast_delivery": "Priority Nationwide Delivery",
+      "premium_blends": "Artisan-Crafted Botanical Extracts",
+      "simple_routine": "Effortless 30-Second Integration",
+      "secure_checkout": "Encrypted Premium Checkout"
+    },
+    "problem": {
+      "title": "The modern world demands everything from you.",
+      "subtitle": "You are constantly connected, yet profoundly disconnected from your own rhythm. Complicated health trends and overwhelming 10-step routines only add to the exhaustion. True healing doesn’t come from adding more tasks to your day—it comes from intentionally slowing down and creating space.",
+      "point1": "The chronic burnout of an always-on, high-stress lifestyle",
+      "point2": "The deep fatigue of erratic sleep and inconsistent energy",
+      "point3": "The failure of complicated, unrealistic health regimens",
+      "eyebrow": "The Modern Struggle",
+      "read_more": "Discover Our Answer",
+      "status_quo": "The Illusion of Busy",
+      "quote": "\"We do not need more information. We need more stillness, more intentionality, and more balance.\""
+    },
+    "solution": {
+      "title": "The Elegance of the 30-Second Ritual.",
+      "subtitle": "ZEENVARO strips away the noise. We have distilled ancient botanical wisdom into effortless, highly potent blends. Whether you are seeking an unbreakable morning anchor or a peaceful evening sanctuary, our rituals fit seamlessly into the reality of your demanding life.",
+      "cta": "Find Your Blend",
+      "eyebrow": "The Zeenvaro Paradigm",
+      "feature1_title": "Uncompromising Purity",
+      "feature1_desc": "We use only 100% pure Moroccan extracts, meticulously cold-processed to preserve their vital life force without synthetic interference.",
+      "feature2_title": "Ethical Cultivation",
+      "feature2_desc": "We partner directly with master farmers in the Atlas Mountains, ensuring peak botanical vitality and supporting sustainable communities.",
+      "feature3_title": "Scientifically Validated",
+      "feature3_desc": "Formulated by experts to deliver consistent, noticeable transformations in your sleep architecture, energy levels, and overall calm."
+    },
+    "products": {
+      "title": "Curate Your Daily Rhythm.",
+      "eyebrow": "The Core Collection",
+      "desc": "Precision-crafted wellness blends designed to anchor your day. Minimal effort, maximum transformation.",
+      "view_all": "View Entire Collection",
+      "no_products": "Our artisans are currently preparing the next batch.",
+      "low_stock": "Limited Reserve",
+      "calma": {
+        "name": "CALMA",
+        "desc": "A sophisticated evening sanctuary. Masterfully blended to quiet a racing mind, release the tension of the day, and guide your body into profound, restorative rest."
+      },
+      "immuno": {
+        "name": "IMMUNO",
+        "desc": "Your daily armor. A potent morning foundation formulated to fortify your immune system, ground your senses, and start your day from a position of unwavering strength."
+      },
+      "metabo": {
+        "name": "METABO",
+        "desc": "The catalyst for sustained momentum. A clean, crash-free energy blend designed to provide mental clarity and metabolic harmony during your most demanding hours."
+      }
+    },
+    "bundles": {
+      "title": "Master Your Consistency."
+    },
+    "how_it_works": {
+      "title": "The Architecture of a Habit",
+      "eyebrow": "The Method",
+      "desc": "We believe consistency is the ultimate luxury. Our system is designed to be impossible to fail.",
+      "step1": "Select Your Intention",
+      "step1_desc": "Choose the ritual that aligns with your current lifestyle needs—whether that is cultivating deep calm, building immunity, or sustaining energy.",
+      "step2": "The 30-Second Pause",
+      "step2_desc": "Seamlessly stir one measure into water, tea, or your favorite smoothie. It takes exactly 30 seconds to reclaim a moment for yourself.",
+      "step3": "Compound The Results",
+      "step3_desc": "Repeat daily. Watch as this single, simple habit ripples outward, transforming your energy, your sleep, and your baseline of calm."
+    },
+    "benefits": {
+      "title": "Refined for the uncompromising modern pace.",
+      "point1": "Effortless 30-second preparation that fits into any schedule",
+      "point2": "Elite-grade, 100% natural ingredients with zero synthetic fillers",
+      "point3": "Designed specifically to anchor morning and evening rhythms",
+      "point4": "Sustainable, eco-conscious packaging that looks beautiful on your counter",
+      "point5": "Formulated for effortless, long-term consistency",
+      "point6": "The perfect antidote to digital fatigue and schedule overload",
+      "eyebrow": "The Zeenvaro Standard",
+      "description": "Every formulation is a bridge between ancestral Moroccan wisdom and cutting-edge wellness science. We refuse to compromise on quality, sourcing only the finest natural ingredients to create a truly premium experience.",
+      "lab_tested": "Clinically Verified",
+      "natural": "100% Pure Botanical",
+      "cruelty_free": "Leaping Bunny Certified",
+      "halal": "Halal Assured"
+    },
+    "reviews": {
+      "title": "A Community of Quiet Transformation.",
+      "eyebrow": "The Proof is in the Peace",
+      "summary": "{rating}/5 exceptional rating · Trusted by {count}+ mindful individuals",
+      "verified": "Verified Experience",
+      "join": "Join {count}+ individuals who have reclaimed their balance"
+    },
+    "faq": {
+      "title": "Clarity for Your Journey.",
+      "q1": "How exactly does ZEENVARO simplify wellness?",
+      "a1": "We focus on 'Micro-Consistency'. The wellness industry overcomplicates health with unrealistic regimens. We provide premium, highly bioavailable blends that require only 30 seconds to prepare, making it incredibly easy to build a habit that actually lasts and delivers compound results over time.",
+      "eyebrow": "The Knowledge Base",
+      "q2": "When will I begin to feel the transformation?",
+      "a2": "Wellness is a cumulative journey. While you may feel an immediate sense of calm or focus after your first cup, true systemic balance—deeper sleep architecture, resilient energy—typically manifests within 14 to 21 days of consistent daily use.",
+      "q3": "Are the ingredients truly 100% natural?",
+      "a3": "Unconditionally. We believe that what you put into your body should be pristine. All ZEENVARO blends are formulated with elite-grade botanicals and are completely free from synthetic fillers, artificial flavors, or chemical preservatives.",
+      "q4": "How does the complimentary VIP delivery work?",
+      "a4": "We cover the cost of premium, expedited delivery across all of Morocco. Your order is processed with priority and dispatched in secure, eco-friendly packaging, ensuring it arrives swiftly and safely within 24 to 48 hours.",
+      "still_questions": "Require further guidance?",
+      "contact_us": "Connect with our Concierge."
+    },
+    "final_cta": {
+      "title": "Small habits create extraordinary lives.",
+      "subtitle": "You don't need a complete life overhaul to feel better. You just need a moment of intention. Start your journey toward a calmer, more consistent life today.",
+      "cta": "Secure Your Ritual",
+      "eyebrow": "Your Invitation",
+      "browse": "Explore the Collection",
+      "free_delivery": "Complimentary VIP Delivery",
+      "secure_payment": "Encrypted Checkout",
+      "easy_returns": "Zero-Friction Returns"
+    }
+  },
+  "products": {
+    "title": "The Ritual Collection",
+    "filter": "Refine by Intention",
+    "sort": "Curate by",
+    "add_to_cart": "Add to Ritual",
+    "out_of_stock": "Reserved & Replenishing",
+    "sticky_cta": "Add to Ritual — {price}",
+    "save": "Privilege: Save {amount}",
+    "in_stock": "Available · Ready for immediate dispatch",
+    "fast_delivery_morocco": "Priority dispatch across Morocco",
+    "before": "The Chaos Before",
+    "after": "The ZEENVARO Way",
+    "verified_customer": "Verified Experience",
+    "explore_bundles": "Discover Complete Sets",
+    "off": "COMPLIMENTARY",
+    "placeholder": "Premium Botanical Blend",
+    "best_value": "The Master Choice",
+    "sale": "EXCLUSIVE",
+    "view_bundle": "Explore Collection",
+    "quick_add": "Instantly Add",
+    "collection_eyebrow": "The Portfolio",
+    "collection_desc": "An elegant curation of premium wellness blends. Each formula is meticulously crafted with 100% natural Moroccan botanicals to serve as the cornerstone of your daily ritual.",
+    "all_products": "Complete Portfolio",
+    "bundles_and_packs": "Curated Sets & Regimens",
+    "bundles_desc": "Comprehensive wellness ecosystems designed for absolute consistency and exceptional value.",
+    "individual_rituals": "Targeted Blends",
+    "count_premium_blends": "{count} masterfully crafted blends",
+    "coming_soon": "The next evolution is being prepared."
+  },
+  "bundle_detail": {
+    "whats_inside": "Included in Your Set",
+    "why_bundle": "The Strategic Advantage",
+    "routine_architecture": "Ritual Architecture",
+    "savings_badge": "Bundle Privilege: Save {amount}",
+    "shipping_unlocked": "VIP Shipping Unlocked",
+    "faq_title": "Set-Specific Inquiries"
+  },
+  "product_detail": {
+    "benefits_title": "The Transformation",
+    "ingredients_title": "The Anatomy of the Blend",
+    "usage_title": "How to Ritualize",
+    "related_title": "Elevate the Experience",
+    "calma": {
+      "name": "CALMA — The Evening Sanctuary Blend",
+      "subtitle": "For profound mental quiet and deeply restorative sleep architecture.",
+      "description": "CALMA is your luxurious invitation to slow down. Masterfully blended with elite, soothing botanicals, this evening ritual acts as a boundary between the chaos of the day and the peace of the night. It gently quiets a racing mind, releases physical tension, and guides your body into a state of deep, natural relaxation without grogginess.",
+      "benefits": [
+        "Acts as a physiological signal to unwind and detach",
+        "Cultivates a calm, restorative evening atmosphere",
+        "Improves the quality and depth of your sleep architecture",
+        "Zero-effort preparation for a tired mind"
+      ],
+      "ingredients": "A highly curated sanctuary of calming botanicals, selected for their proven ability to quiet the nervous system.",
+      "usage": "Incorporate effortlessly into hot water or your favorite caffeine-free tea as your evening draws to a close.",
+      "intro_title": "Reclaim the peace of your evening.",
+      "intro_desc": "The modern world demands your constant, unbroken attention. CALMA is your elegant boundary. It is a premium, sensory ritual designed to help you disconnect from digital noise, release the accumulated stress of the day, and anchor your evening in profound stillness.",
+      "why_love": [
+        {
+          "title": "Instant Atmospheric Shift",
+          "desc": "The aroma alone begins to lower your heart rate."
+        },
+        {
+          "title": "The Perfect Evening Anchor",
+          "desc": "A psychological signal that the workday is officially over."
+        },
+        {
+          "title": "Elegant Simplicity",
+          "desc": "Blends seamlessly, requiring no energy when you have none left."
+        },
+        {
+          "title": "Uncompromising Purity",
+          "desc": "No synthetic sedatives. Just pure, sleep-inducing botanicals."
+        }
+      ],
+      "how_to": [
+        {
+          "step": "1",
+          "title": "Disconnect",
+          "desc": "Dim the lights and step away from your screens."
+        },
+        {
+          "step": "2",
+          "title": "Infuse",
+          "desc": "Stir one elegant measure of CALMA into warm water."
+        },
+        {
+          "step": "3",
+          "title": "Surrender",
+          "desc": "Sip slowly. Feel the physical tension leave your shoulders."
+        }
+      ],
+      "ritual_evening": "Create your evening sanctuary. As the world outside goes dark, let the complex, aromatic profile of CALMA guide you inward. This is more than a beverage; it is a dedicated moment of self-respect. A time to breathe, reflect, and prepare for true rest.",
+      "ingredients_list": [
+        {
+          "name": "Premium High-Altitude Lavender",
+          "desc": "The gold standard of aromatics for naturally soothing the nervous system."
+        },
+        {
+          "name": "Whole-Flower Chamomile",
+          "desc": "A gentle, time-tested botanical that eases mental friction and prepares the spirit."
+        },
+        {
+          "name": "Adaptogenic Ashwagandha",
+          "desc": "An ancient, powerful root that helps the body process and release daily cortisol."
+        }
+      ],
+      "transformation": {
+        "before": "Racing thoughts, endless late-night scrolling, and restless, superficial sleep.",
+        "after": "Intentional wind-downs, a quiet mind, and waking up truly, deeply restored."
+      },
+      "faq": [
+        {
+          "q": "Is CALMA a sedative or a sleeping pill?",
+          "a": "Neither. It is a 100% natural botanical blend designed to encourage your body's own relaxation mechanisms, allowing you to find a natural rhythm without the grogginess of synthetic sleep aids."
+        },
+        {
+          "q": "When is the optimal time to begin my CALMA ritual?",
+          "a": "We recommend preparing your CALMA 30 to 60 minutes before you intend to be fully asleep, allowing the botanicals time to soothe your system."
+        }
+      ]
+    },
+    "immuno": {
+      "name": "IMMUNO — The Morning Foundation Blend",
+      "subtitle": "For unbreakable daily resilience and clear, grounded intention.",
+      "description": "Begin your day from a position of absolute strength. IMMUNO is an elite morning foundation designed to fortify your immune system, protect against environmental stressors, and ground your morning in a simple, high-impact habit that sets the tone for success.",
+      "benefits": [
+        "Establishes a resilient, unbreakable physiological foundation",
+        "Supports and protects your body against daily stressors",
+        "Seamlessly integrates into your most rushed mornings",
+        "Delivers a potent dose of pure, bioavailable antioxidants"
+      ],
+      "ingredients": "A potent, synergistic blend of defensive botanicals selected for their immune-fortifying and grounding properties.",
+      "usage": "Blend effortlessly into your morning glass of water or daily smoothie to create an immediate health anchor.",
+      "intro_title": "Start every day from a place of power.",
+      "intro_desc": "Do not simply react to the demands of your day—lead them. IMMUNO is your daily armor. It is a premium morning ritual that signals a deep commitment to your long-term well-being, ensuring you step out the door protected, grounded, and ready.",
+      "why_love": [
+        {
+          "title": "Intentional Mornings",
+          "desc": "Transform a chaotic morning into a moment of purpose."
+        },
+        {
+          "title": "Cellular Resilience",
+          "desc": "Arm your body with nature's most potent defenders."
+        },
+        {
+          "title": "Frictionless Habit",
+          "desc": "Ready to consume in under 30 seconds."
+        },
+        {
+          "title": "Pristine Formulation",
+          "desc": "No artificial immune boosters, just bioavailable truth."
+        }
+      ],
+      "how_to": [
+        {
+          "step": "1",
+          "title": "Awaken",
+          "desc": "Greet the morning with calm intention before checking your phone."
+        },
+        {
+          "step": "2",
+          "title": "Fortify",
+          "desc": "Mix one precise measure of IMMUNO into cool or room-temperature water."
+        },
+        {
+          "step": "3",
+          "title": "Anchor",
+          "desc": "Drink deeply as your very first act of self-care for the day."
+        }
+      ],
+      "ritual_morning": "Before the emails arrive and the notifications begin, take this one minute entirely for yourself. As you mix your IMMUNO blend, set a clear intention for the hours ahead. It is a small, quiet act of discipline that yields an unshakable foundation for a demanding life.",
+      "ingredients_list": [
+        {
+          "name": "Elite Curcumin Turmeric",
+          "desc": "Sourced for maximum bioavailability, it is nature's ultimate balancer and defender."
+        },
+        {
+          "name": "Warming Atlas Ginger",
+          "desc": "A traditional, powerful root that sparks morning vitality and aids digestion."
+        },
+        {
+          "name": "Pure Vitamin C Complex",
+          "desc": "The non-negotiable pillar for cellular protection and immune resilience."
+        }
+      ],
+      "transformation": {
+        "before": "Hectic, reactive starts, skipped self-care, and feeling vulnerable to burnout.",
+        "after": "A reliable, grounding morning anchor, consistent physical resilience, and focused momentum."
+      },
+      "faq": [
+        {
+          "q": "Can I mix IMMUNO into my morning coffee?",
+          "a": "While it can be mixed with various beverages, the heat and acidity of coffee may alter the delicate botanical profiles. We highly recommend mixing it with water or a fresh juice for the purest, most efficacious experience."
+        },
+        {
+          "q": "Is it safe and beneficial for daily, long-term use?",
+          "a": "Absolutely. IMMUNO is specifically engineered for daily compounding consistency. The true benefits unlock when it becomes a non-negotiable part of your everyday life."
+        }
+      ]
+    },
+    "metabo": {
+      "name": "METABO — The Momentum Ritual",
+      "subtitle": "For sustained, crash-free energy and unwavering mental clarity.",
+      "description": "Master your output. METABO is a highly sophisticated, metabolic-supporting blend crafted to provide sustained momentum. It cuts through brain fog and afternoon fatigue, delivering a clean, steady stream of energy to help you navigate your most demanding hours with grace and sharp focus.",
+      "benefits": [
+        "Provides crystalline mental clarity and sustained focus",
+        "Supports a healthy, active metabolic rhythm",
+        "Replaces jittery energy drinks with a sophisticated botanical lift",
+        "Delivers clean, crash-free momentum exactly when needed"
+      ],
+      "ingredients": "An energizing, precision-crafted selection of botanicals formulated for ambitious lifestyles and sustained output.",
+      "usage": "Incorporate seamlessly into water or a light beverage whenever you need to restore your focus and drive.",
+      "intro_title": "Energy that matches your highest ambitions.",
+      "intro_desc": "Refuse to settle for erratic, caffeine-induced spikes and crashes. METABO is your ritual for sustained excellence. It provides a clean, sophisticated, and steady rhythm that keeps you sharp, focused, and energized throughout the entire day.",
+      "why_love": [
+        {
+          "title": "Sustained Elevation",
+          "desc": "A smooth, continuous lift without the dreaded afternoon crash."
+        },
+        {
+          "title": "Cognitive Clarity",
+          "desc": "Cuts through fog to deliver sharp, accessible focus."
+        },
+        {
+          "title": "Metabolic Harmony",
+          "desc": "Supports your body's natural engine with pure botanicals."
+        },
+        {
+          "title": "Elite Performance",
+          "desc": "Crafted specifically for the demands of high performers."
+        }
+      ],
+      "how_to": [
+        {
+          "step": "1",
+          "title": "Assess",
+          "desc": "Identify your moment of friction or declining focus."
+        },
+        {
+          "step": "2",
+          "title": "Activate",
+          "desc": "Stir one measure of METABO into chilled water or your smoothie."
+        },
+        {
+          "step": "3",
+          "title": "Execute",
+          "desc": "Restore your clarity, reclaim your momentum, and conquer the task at hand."
+        }
+      ],
+      "ritual_morning": "When the day demands more than you feel you have to give, METABO is your strategic advantage. It is the ritual that bridges the gap between intention and execution, ensuring your drive remains unwavering and your mind remains brilliantly clear.",
+      "ingredients_list": [
+        {
+          "name": "Matcha Green Tea Extract",
+          "desc": "A superior source of L-theanine and clean caffeine for a gentle, sustained, and focused lift."
+        },
+        {
+          "name": "Ceylon Cinnamon",
+          "desc": "A premium spice that supports natural blood sugar balance and steady metabolic rhythm."
+        },
+        {
+          "name": "Panax Ginseng",
+          "desc": "An elite, revered adaptogen famous for its ability to sustain endurance and active momentum."
+        }
+      ],
+      "transformation": {
+        "before": "Crushing afternoon slumps, reliance on harsh coffees, and erratic, fading focus.",
+        "after": "Sustained daily momentum, crystalline mental clarity, and elegant, crash-free energy."
+      },
+      "faq": [
+        {
+          "q": "Will METABO interfere with my sleep cycle?",
+          "a": "Because it provides a noticeable lift, we recommend enjoying your METABO ritual before 4 PM to ensure your evening calm and sleep architecture remain entirely untouched."
+        },
+        {
+          "q": "How does the energy differ from a cup of coffee?",
+          "a": "Coffee often causes a rapid spike in cortisol followed by a sharp crash. METABO uses adaptogens and L-theanine to provide a 'smooth' energy—elevating your focus gently and sustaining it over hours without jitters."
+        }
+      ]
+    },
+    "sections": {
+      "why_love_it": "The ZEENVARO Difference",
+      "how_to_use": "Curating Your Ritual",
+      "daily_ritual": "The Lifestyle Integration",
+      "ingredients": "Elite Botanical Anatomy",
+      "trust": "The ZEENVARO Standard",
+      "transformation": "The Lifestyle Evolution",
+      "social_proof": "Voices of the Community",
+      "faq": "Essential Clarifications",
+      "bundles": "Complete Your Architecture"
+    },
+    "generic_trust": [
+      {
+        "title": "Elite Ingredients",
+        "desc": "100% natural, ethically sourced purity with absolutely no compromises."
+      },
+      {
+        "title": "Artisanal Focus",
+        "desc": "Crafted in meticulous small batches to ensure maximum potency and quality control."
+      },
+      {
+        "title": "Encrypted Checkout",
+        "desc": "Bank-grade security for safe, private, and utterly seamless transactions."
+      },
+      {
+        "title": "VIP Delivery",
+        "desc": "Premium, priority nationwide shipping delivered to your door within 24-48 hours."
+      }
+    ],
+    "generic_faq": [
+      {
+        "q": "What is the expected delivery timeframe for my order?",
+        "a": "We prioritize your wellness journey. Expect your beautifully packaged premium delivery across Morocco within 24 to 48 working hours from dispatch."
+      },
+      {
+        "q": "What secure payment options are available?",
+        "a": "For your absolute convenience and peace of mind, we offer Cash on Delivery (COD) as well as fully encrypted online credit card payments."
+      },
+      {
+        "q": "Are these considered medical supplements?",
+        "a": "No. ZEENVARO creates elite, culinary-grade botanical blends designed to holistically support a balanced lifestyle and daily rituals. They are not intended to diagnose, treat, or cure medical conditions."
+      }
+    ],
+    "generic_bundle_recommendation": {
+      "title": "Master Your Routine",
+      "desc": "True transformation requires consistency across the entire day. Enhance your results profoundly by pairing your ritual with our curated, high-value bundles."
+    }
+  },
+  "bundles_data": {
+    "starter": {
+      "name": "The Entry Ritual",
+      "desc": "The perfect, elegant introduction to minimalist consistency. Features our signature CALMA evening blend to immediately improve your rest."
+    },
+    "routine": {
+      "name": "The Balance Routine",
+      "desc": "Harmonize the two most important moments of your day. A complete morning and evening ritual system featuring the power of IMMUNO and the peace of CALMA."
+    },
+    "full": {
+      "name": "The Mastery Experience",
+      "desc": "Total lifestyle architecture for those who refuse to compromise on their well-being. Comprehensive support including CALMA, IMMUNO, and METABO."
+    },
+    "monthly": {
+      "name": "The Consistency Pack",
+      "desc": "Ensure your state of balance is never interrupted. Our most intelligent, value-driven subscription alternative. Includes CALMA, IMMUNO, and a dedicated Refill."
+    }
+  },
+  "cart": {
+    "title": "Your Curated Selection",
+    "empty": "Your ritual journey has not yet begun.",
+    "continue_shopping": "Return to the Collection",
+    "subtotal": "Subtotal",
+    "shipping": "VIP Delivery",
+    "free_shipping": "Complimentary",
+    "free_shipping_left": "Add {amount} MAD to unlock complimentary VIP delivery",
+    "free_shipping_unlocked": "Complimentary VIP delivery unlocked",
+    "total": "Total Investment",
+    "checkout": "Secure Your Ritual",
+    "coupon_placeholder": "Enter VIP invitation code",
+    "coupon_apply": "Apply Privilege",
+    "remove": "Remove",
+    "empty_subtitle": "An elegant, balanced life awaits. Select your first blend to begin.",
+    "items_count": "{count} premium items in your ritual",
+    "order_summary": "Investment Summary",
+    "each": "each",
+    "secure": "Bank-Grade Security",
+    "fast_delivery": "Priority Dispatch",
+    "easy_returns": "Zero-Friction Returns",
+    "free_shipping_applied": "Free shipping applied",
+    "away_from_free_shipping": "You are {amount} MAD away from free shipping",
+    "add_more_for_free_shipping": "Add more items to unlock free shipping"
+  },
+  "checkout": {
+    "title": "Finalize Your Ritual",
+    "contact_info": "Personal Details",
+    "shipping_info": "Delivery Destination",
+    "payment_method": "Payment Preference",
+    "delivery_method": "Delivery Method",
+    "full_name": "Full Name",
+    "phone": "Mobile Number",
+    "city": "City",
+    "address": "Complete Delivery Address",
+    "place_order": "Confirm & Initiate Delivery",
+    "order_summary": "Your Selection",
+    "subtotal": "Subtotal",
+    "shipping": "Priority Shipping",
+    "total": "Total Investment",
+    "payment_bank": "Credit / Debit Card (Secure)",
+    "payment_paypal": "PayPal",
+    "payment_cashplus": "Cash Plus",
+    "payment_wafacash": "Wafacash",
+    "payment_baridcash": "Barid Cash",
+    "payment_cod": "Cash on Delivery (COD)",
+    "success_title": "Your Journey Begins Here.",
+    "success_desc": "Your order has been securely received. Our concierge team is preparing your premium blends and will contact you shortly to coordinate priority delivery.",
+    "processing": "Securing your order...",
+    "apply": "Apply",
+    "discount": "Privilege Applied",
+    "discount_placeholder": "VIP code",
+    "return_home": "Return to Sanctuary",
+    "placeholder_name": "e.g. Sarah M.",
+    "placeholder_email": "e.g. sarah@example.com (Optional)",
+    "placeholder_address": "Street, Apartment, Neighborhood...",
+    "trust_copy": "256-Bit Encrypted Checkout • Swift Priority Delivery • Elite Experience Guaranteed.",
+    "email_optional": "Email Address (Optional)",
+    "placeholder_phone": "06XXXXXXXX",
+    "placeholder_city": "e.g. Casablanca",
+    "coupon_invalid": "This VIP code is not recognized.",
+    "coupon_applied": "Privilege successfully applied.",
+    "error_generic": "A connection interruption occurred. Please attempt again.",
+    "error_required": "This detail is required to ensure perfect delivery.",
+    "order_bump_title": "Complete Your Routine",
+    "order_bump_text": "Add a complementary blend at an exclusive 20% privilege to accelerate your results.",
+    "free_shipping_applied": "Free shipping applied"
+  },
+  "upsell": {
+    "title": "Elevate Your Experience",
+    "subtitle": "True wellness is holistic. Complete your daily architecture by adding this highly synergistic blend at an exclusive, one-time 20% privilege.",
+    "cta": "Upgrade My Ritual",
+    "skip": "No thank you, proceed with my current selection",
+    "timer": "This private privilege expires in: {time}",
+    "one_time_offer": "Private One-Time Invitation",
+    "off": "-20% COMPLIMENTARY",
+    "product_title": "ZEENVARO METABO",
+    "product_desc": "The perfect companion to your current selection. Elevate your cognitive clarity and metabolic health naturally with our signature momentum formula.",
+    "benefit1": "Accelerates metabolic harmony",
+    "benefit2": "Delivers a clean, crash-free cognitive lift",
+    "benefit3": "Synergizes perfectly with your routine"
+  },
+  "thank_you": {
+    "title": "Welcome to the Inner Circle.",
+    "order_confirmed": "Order Secured & Confirmed",
+    "order_number": "Private Reference: #{number}",
+    "whatsapp_confirm": "Confirm Priority Delivery via WhatsApp",
+    "delivery_desc": "Your premium botanical blends are being meticulously packaged and will arrive at your sanctuary within 24-48 hours.",
+    "social_title": "Join a community dedicated to mindful living",
+    "whatsapp_msg": "Hello ZEENVARO Concierge, I am confirming my recent order to ensure priority dispatch.",
+    "whatsapp_instruction": "To guarantee immediate priority dispatch, please click below to confirm your details with our WhatsApp Concierge.",
+    "desc": "We have successfully received your request. Our artisans are preparing your ritual with the utmost care and precision.",
+    "fast_delivery": "Priority Dispatch",
+    "secure_package": "Immaculate Presentation",
+    "secure_package_desc": "Housed in beautiful, eco-conscious, and highly protective packaging.",
+    "community_title": "Embrace the Lifestyle"
+  },
+  "seo": {
+    "home": {
+      "title": "ZEENVARO | Elite Wellness Rituals & Premium Botanical Blends",
+      "description": "Elevate your lifestyle with ZEENVARO's premium botanical blends. Discover elegant, 30-second daily rituals engineered for profound calm, balance, and consistent energy."
+    },
+    "products": {
+      "title": "The Collection | Premium Wellness & Botanical Rituals | ZEENVARO",
+      "description": "Explore our masterfully curated collection of 100% natural wellness blends. Architect your perfect day with targeted rituals for morning strength, sustained energy, and evening peace."
+    },
+    "about": {
+      "title": "Our Philosophy | The Art of the Minimalist Ritual | ZEENVARO",
+      "description": "Discover the ZEENVARO ethos: a commitment to minimalist simplicity, uncompromising elite quality, and the transformative, compounding power of daily consistency."
+    },
+    "blog": {
+      "title": "The Journal | Elegant Insights on Modern Wellness | ZEENVARO",
+      "description": "Read the ZEENVARO Journal. Expert, premium guides and intimate stories on cultivating better daily rhythms, achieving deep balance, and embracing a sustainable wellness lifestyle."
+    },
+    "contact": {
+      "title": "Concierge Contact | Personalized Support for Your Journey | ZEENVARO",
+      "description": "Connect with the ZEENVARO Concierge. Whether you have questions about our premium rituals or your recent order, our dedicated team is here to provide exceptional support."
+    }
+  },
+  "about": {
+    "title": "The Philosophy of Elegant Consistency.",
+    "story": "ZEENVARO was born from a profound realization: the modern wellness industry is exhausted by its own complexity. We believe that true, lasting well-being is not found in an agonizing 10-step regimen or a fleeting, drastic detox. It is found in the small, elegant, and uncompromising rituals we repeat every single day. Our mission is to strip away the noise and provide you with the beautifully minimalist tools required to ground your life in absolute balance.",
+    "mission_title": "Our Singular Intent",
+    "mission_desc": "To reconnect the demanding modern individual with the restorative power of nature, utilizing highly mindful daily rituals and elite, uncompromising botanical purity.",
+    "quality_title": "Uncompromising Purity",
+    "quality_desc": "We represent the intersection of ancestral Moroccan wisdom and modern wellness science. By partnering directly with master cultivators in the Atlas Mountains, we secure only the highest grade, most vibrant botanicals—guaranteeing an efficacy that you can truly feel."
+  },
+  "contact_info": {
+    "title": "The ZEENVARO Concierge",
+    "desc": "How may we assist you in architecting your perfect day? Our dedicated concierge team is at your disposal, committed to ensuring your wellness journey is seamless and exceptional.",
+    "whatsapp": "WhatsApp Concierge",
+    "whatsapp_desc": "Instant, personalized assistance for orders, rituals, and inquiries.",
+    "chat_now": "Initiate Conversation",
+    "email": "Executive Email Support",
+    "email_val": "concierge@zeenvaro.com",
+    "email_desc": "Dedicated professional support for partnerships, press, and detailed inquiries.",
+    "address": "Global Headquarters",
+    "address_val": "Casablanca, Kingdom of Morocco",
+    "data_deletion_title": "Personal Data Sovereignty",
+    "data_deletion_desc": "At ZEENVARO, your privacy is a paramount luxury. You maintain absolute control over your data. To request a complete deletion of your records, please email our concierge with the subject 'Data Deletion'. We guarantee processing and confirmation within 48 hours."
+  },
+  "blog": {
+    "title": "The ZEENVARO Journal",
+    "desc": "An elegant curation of insights, philosophies, and practical guides designed to elevate your daily rituals and help you uncover your natural rhythm.",
+    "read_more": "Explore the Article",
+    "back_to_blog": "Return to the Journal",
+    "newsletter_title": "Join the Inner Circle",
+    "newsletter_desc": "Subscribe to receive exclusive insights on slow living, wellness architecture, and privileged early access to our most limited, small-batch blends.",
+    "newsletter_placeholder": "Your email address",
+    "newsletter_btn": "Subscribe",
+    "empty": "Our editors are currently curating the next volume of insights. Please return shortly."
+  },
+  "legal": {
+    "shipping": {
+      "title": "The Delivery Experience",
+      "content": "We handle every single order with the utmost reverence. Your rituals are meticulously packaged in our premium, eco-conscious materials and dispatched with priority precision to ensure they arrive at your door in immaculate condition.",
+      "time_title": "Delivery Timeframe",
+      "time_desc": "Expect priority nationwide delivery across Morocco within 24 to 48 working hours.",
+      "free_title": "VIP Privilege Shipping",
+      "free_desc": "We extend complimentary VIP shipping for all orders exceeding 249 MAD. Standard priority shipping is 35 MAD."
+    },
+    "returns": {
+      "title": "Satisfaction & Returns",
+      "content": "Your absolute confidence in your ritual is our highest priority. If your experience with ZEENVARO is anything less than exceptional, we are committed to providing an elegant and swift solution.",
+      "eligibility_title": "Return Guidelines",
+      "eligibility_desc": "We accept returns within 14 days of receipt, provided the premium packaging remains entirely unopened, sealed, and in pristine condition.",
+      "process_title": "The Resolution Process",
+      "process_desc": "Simply contact our Concierge via WhatsApp or email. We will orchestrate a priority collection or provide seamless guidance for your return."
+    },
+    "privacy": {
+      "title": "Privacy & Utmost Discretion",
+      "content": "At ZEENVARO, your personal data is treated as sacred. We employ advanced, bank-grade security protocols to ensure your information is fiercely protected, strictly confidential, and never compromised.",
+      "data_title": "Mindful Data Collection",
+      "data_desc": "We request only the absolute essential information required to impeccably fulfill your orders and elevate your personalized VIP experience.",
+      "protection_title": "Encrypted Security",
+      "protection_desc": "All sensitive data is 256-bit encrypted and handled with the highest caliber of professional discretion."
+    },
+    "terms": {
+      "title": "Terms of Engagement",
+      "content": "By entering the ZEENVARO ecosystem, you align with our philosophy and terms. Please note that our elite botanical blends are sophisticated wellness tools designed to support a balanced lifestyle, not to substitute professional medical counsel.",
+      "usage_title": "Intentional Application",
+      "usage_desc": "Please adhere to our curated usage guidelines. Should you have specific health concerns or conditions, we advise consulting a medical professional.",
+      "liability_title": "Personal Responsibility",
+      "liability_desc": "ZEENVARO provides the absolute finest tools; the commitment to maintaining the ritual remains beautifully yours."
+    },
+    "data_deletion": {
+      "title": "Data Sovereignty",
+      "content": "You maintain complete and unyielding control over your digital footprint within our ecosystem. You may request a total erasure at any time without friction.",
+      "instructions_title": "Erasure Instructions",
+      "instructions_desc": "Please email concierge@zeenvaro.com with 'Data Deletion' in the subject line. Our team guarantees processing and confirmation of all requests within 48 hours."
+    }
+  },
+  "topbar": {
+    "home": "Your daily wellness ritual starts here.",
+    "products": "Explore premium blends made for simple daily routines.",
+    "product_detail": "Add your ritual today — fast delivery across Morocco.",
+    "cart_away": "You are {amount} MAD away from free shipping.",
+    "free_shipping_unlocked": "Free shipping unlocked.",
+    "checkout": "Secure checkout. Fast confirmation. Simple delivery.",
+    "thank_you": "Confirm your order on WhatsApp to speed up delivery.",
+    "blog": "Learn how to build simple wellness rituals.",
+    "rotating": [
+      "Fast delivery across Morocco",
+      "Premium wellness blends",
+      "Simple 30-second daily ritual",
+      "Secure checkout"
+    ],
+    "cta_shop": "Shop Now",
+    "cta_products": "View Products",
+    "cta_checkout": "Checkout",
+    "cta_order": "Complete Order",
+    "cta_explore": "Explore Products",
+    "behavior_leave": "Complete your ritual before you leave.",
+    "behavior_welcome": "Welcome back — continue your wellness ritual."
+  }
+}

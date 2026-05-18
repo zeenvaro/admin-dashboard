@@ -100,7 +100,7 @@ const MOCK_BUNDLES = [
     benefits_ar: ['مكتبة زينفارو الكاملة', 'أقصى قيمة علاجية', 'عافية بدون تنازلات'],
     why_bundle_en: 'For the uncompromising individual. The Full Portfolio ensures you have the exact tool needed for any state of mind, from deep focus to profound relaxation.',
     why_bundle_fr: 'Pour l\'individu sans compromis. Le Portfolio Complet garantit que vous disposez de l\'outil exact nécessaire pour n\'importe quel état d\'esprit, du focus profond à la relaxation profonde.',
-    why_bundle_ar: 'للشخص الذي لا يقبل الحلول الوسط. يضمن لك \"باقة الكاملة\" حصولك على الأداة الدقيقة اللازمة لأي حالة ذهنية، من التركيز العميق إلى الاسترخاء التام.',
+    why_bundle_ar: 'للشخص الذي لا يقبل الحلول الوسط. يضمن لك "باقة الكاملة" حصولك على الأداة الدقيقة اللازمة لأي حالة ذهنية، من التركيز العميق إلى الاسترخاء التام.',
     bundle_items: [
       { product_id: 'calma', quantity: 1, products: MOCK_PRODUCTS[0] },
       { product_id: 'immuno', quantity: 1, products: MOCK_PRODUCTS[1] },
@@ -248,19 +248,33 @@ export async function createOrder(orderData: any, items: any[], couponCode?: str
 
 
 
+const DEFAULT_SETTINGS: Record<string, string> = {
+  free_shipping_threshold: '249',
+  default_shipping_fee: '30',
+  shipping_fee: '30',
+  delivery_time_default: '24h-72h',
+  shipping_enabled: 'true',
+  allow_free_shipping: 'true',
+  store_name: 'ZEENVARO',
+  whatsapp_number: '+212600000000',
+  store_email: 'hello@zeenvaro.com',
+};
+
 export async function getSettings() {
   try {
     const { data, error } = await supabase
       .from('settings')
       .select('*');
 
-    if (error) return {};
-    return data.reduce((acc: any, curr: any) => {
+    if (error || !data || data.length === 0) return DEFAULT_SETTINGS;
+    const fromDb = data.reduce((acc: any, curr: any) => {
       acc[curr.key] = curr.value;
       return acc;
     }, {});
+    // Merge with defaults so any missing key is covered
+    return { ...DEFAULT_SETTINGS, ...fromDb };
   } catch (err) {
-    return {};
+    return DEFAULT_SETTINGS;
   }
 }
 
@@ -318,17 +332,22 @@ export async function updateContent(contentData: Record<string, any>) {
   }
 }
 
+const DEFAULT_SHIPPING_ZONES = [
+  { id: 'z1', name_en: 'Zone 1 (Major Cities)', name_fr: 'Zone 1 (Villes Principales)', name_ar: 'المنطقة 1 (المدن الكبرى)', active: true },
+  { id: 'z2', name_en: 'Zone 2 (Secondary Cities)', name_fr: 'Zone 2 (Villes Secondaires)', name_ar: 'المنطقة 2 (المدن الثانوية)', active: true },
+];
+
 export async function getShippingZones() {
   try {
     const { data, error } = await supabase
       .from('shipping_zones')
       .select('*')
       .order('name_en', { ascending: true });
-    if (error) throw error;
-    return data || [];
+    if (error || !data || data.length === 0) return DEFAULT_SHIPPING_ZONES;
+    return data;
   } catch (err) {
     console.error('getShippingZones failed:', err);
-    return [];
+    return DEFAULT_SHIPPING_ZONES;
   }
 }
 
@@ -368,17 +387,37 @@ export async function deleteShippingZone(id: string) {
   }
 }
 
+const DEFAULT_SHIPPING_CITIES = [
+  { id: 'c1', name_en: 'Casablanca', name_fr: 'Casablanca', name_ar: 'الدار البيضاء', delivery_fee: 20, estimated_delivery_time: '24h', active: true },
+  { id: 'c2', name_en: 'Rabat', name_fr: 'Rabat', name_ar: 'الرباط', delivery_fee: 20, estimated_delivery_time: '24h', active: true },
+  { id: 'c3', name_en: 'Marrakech', name_fr: 'Marrakech', name_ar: 'مراكش', delivery_fee: 25, estimated_delivery_time: '24h-48h', active: true },
+  { id: 'c4', name_en: 'Tanger', name_fr: 'Tanger', name_ar: 'طنجة', delivery_fee: 25, estimated_delivery_time: '24h-48h', active: true },
+  { id: 'c5', name_en: 'Agadir', name_fr: 'Agadir', name_ar: 'أكادير', delivery_fee: 30, estimated_delivery_time: '48h', active: true },
+  { id: 'c6', name_en: 'Fès', name_fr: 'Fès', name_ar: 'فاس', delivery_fee: 30, estimated_delivery_time: '48h', active: true },
+  { id: 'c7', name_en: 'Meknès', name_fr: 'Meknès', name_ar: 'مكناس', delivery_fee: 30, estimated_delivery_time: '48h', active: true },
+  { id: 'c8', name_en: 'Oujda', name_fr: 'Oujda', name_ar: 'وجدة', delivery_fee: 35, estimated_delivery_time: '48h-72h', active: true },
+  { id: 'c9', name_en: 'Kénitra', name_fr: 'Kénitra', name_ar: 'القنيطرة', delivery_fee: 25, estimated_delivery_time: '24h-48h', active: true },
+  { id: 'c10', name_en: 'Tétouan', name_fr: 'Tétouan', name_ar: 'تطوان', delivery_fee: 30, estimated_delivery_time: '48h', active: true },
+  { id: 'c11', name_en: 'El Jadida', name_fr: 'El Jadida', name_ar: 'الجديدة', delivery_fee: 25, estimated_delivery_time: '24h-48h', active: true },
+  { id: 'c12', name_en: 'Settat', name_fr: 'Settat', name_ar: 'سطات', delivery_fee: 30, estimated_delivery_time: '48h', active: true },
+  { id: 'c13', name_en: 'Béni Mellal', name_fr: 'Béni Mellal', name_ar: 'بني ملال', delivery_fee: 35, estimated_delivery_time: '48h-72h', active: true },
+  { id: 'c14', name_en: 'Laâyoune', name_fr: 'Laâyoune', name_ar: 'العيون', delivery_fee: 45, estimated_delivery_time: '72h', active: true },
+  { id: 'c15', name_en: 'Nador', name_fr: 'Nador', name_ar: 'الناظور', delivery_fee: 35, estimated_delivery_time: '48h-72h', active: true },
+  { id: 'c16', name_en: 'Safi', name_fr: 'Safi', name_ar: 'آسفي', delivery_fee: 30, estimated_delivery_time: '48h', active: true },
+  { id: 'c17', name_en: 'Essaouira', name_fr: 'Essaouira', name_ar: 'الصويرة', delivery_fee: 35, estimated_delivery_time: '48h-72h', active: true },
+];
+
 export async function getShippingCities() {
   try {
     const { data, error } = await supabase
       .from('shipping_cities')
       .select('*, shipping_zones(name_en, name_fr, name_ar)')
       .order('name_en', { ascending: true });
-    if (error) throw error;
-    return data || [];
+    if (error || !data || data.length === 0) return DEFAULT_SHIPPING_CITIES;
+    return data;
   } catch (err) {
     console.error('getShippingCities failed:', err);
-    return [];
+    return DEFAULT_SHIPPING_CITIES;
   }
 }
 
@@ -481,6 +520,44 @@ export async function initializeShippingData() {
   }
 }
 
+const DEFAULT_PAYMENT_METHODS = [
+  {
+    id: 'cod', slug: 'cod',
+    name_en: 'Cash on Delivery', name_fr: 'Paiement à la Livraison', name_ar: 'الدفع عند الاستلام',
+    description_en: 'Pay with cash when you receive your order.', description_fr: 'Payez en espèces à la livraison.', description_ar: 'ادفع نقداً عند استلام طلبك.',
+    instructions_en: 'Please have the exact amount ready for the delivery person.', instructions_fr: 'Veuillez préparer le montant exact pour le livreur.', instructions_ar: 'يرجى تحضير المبلغ المطلوب عند التسليم.',
+    active: true, display_order: 1, fee: 0
+  },
+  {
+    id: 'cashplus', slug: 'cashplus',
+    name_en: 'Cash Plus', name_fr: 'Cash Plus', name_ar: 'كاش بلوس',
+    description_en: 'Pay at any Cash Plus agency.', description_fr: 'Payez dans une agence Cash Plus.', description_ar: 'ادفع في أي وكالة كاش بلوس.',
+    instructions_en: 'Send the amount to our account and share the receipt on WhatsApp.', instructions_fr: 'Envoyez le montant et partagez le reçu sur WhatsApp.', instructions_ar: 'أرسل المبلغ وشارك الإيصال عبر واتساب.',
+    active: true, display_order: 2, fee: 0
+  },
+  {
+    id: 'wafacash', slug: 'wafacash',
+    name_en: 'Wafacash', name_fr: 'Wafacash', name_ar: 'وفاكاش',
+    description_en: 'Pay at any Wafacash agency.', description_fr: 'Payez dans une agence Wafacash.', description_ar: 'ادفع في أي وكالة وفاكاش.',
+    instructions_en: 'Transfer the amount to our Wafacash account and send us the confirmation on WhatsApp.', instructions_fr: 'Transférez et envoyez-nous la confirmation sur WhatsApp.', instructions_ar: 'قم بالتحويل وأرسل لنا التأكيد عبر واتساب.',
+    active: true, display_order: 3, fee: 0
+  },
+  {
+    id: 'baridcash', slug: 'baridcash',
+    name_en: 'Barid Cash', name_fr: 'Barid Cash', name_ar: 'بريد كاش',
+    description_en: 'Pay at any Barid Cash (La Poste) agency.', description_fr: 'Payez dans une agence Barid Cash.', description_ar: 'ادفع في أي وكالة بريد كاش.',
+    instructions_en: 'Transfer the amount to our Barid Cash account and send confirmation on WhatsApp.', instructions_fr: 'Transférez le montant et confirmez sur WhatsApp.', instructions_ar: 'قم بالتحويل وأرسل التأكيد عبر واتساب.',
+    active: true, display_order: 4, fee: 0
+  },
+  {
+    id: 'card', slug: 'card',
+    name_en: 'Credit / Debit Card', name_fr: 'Carte Bancaire', name_ar: 'بطاقة بنكية',
+    description_en: 'Secure online payment via card.', description_fr: 'Paiement sécurisé par carte.', description_ar: 'دفع آمن عبر البطاقة البنكية.',
+    instructions_en: 'You will be redirected to a secure payment gateway to complete your payment.', instructions_fr: 'Vous serez redirigé vers une passerelle de paiement sécurisée.', instructions_ar: 'سيتم توجيهك إلى بوابة دفع آمنة لإتمام عملية الدفع.',
+    active: true, display_order: 5, fee: 0
+  },
+];
+
 export async function getPaymentMethods() {
   try {
     const { data, error } = await supabase
@@ -488,14 +565,14 @@ export async function getPaymentMethods() {
       .select('*')
       .order('display_order', { ascending: true });
     
-    if (error) {
-      console.warn('Supabase payment_methods fetch failed, using minimal defaults:', error);
-      return [];
+    if (error || !data || data.length === 0) {
+      console.warn('Supabase payment_methods unavailable, using defaults.');
+      return DEFAULT_PAYMENT_METHODS;
     }
-    return data || [];
+    return data;
   } catch (err) {
-    console.error('getPaymentMethods failed:', err);
-    return [];
+    console.error('getPaymentMethods failed, using defaults:', err);
+    return DEFAULT_PAYMENT_METHODS;
   }
 }
 

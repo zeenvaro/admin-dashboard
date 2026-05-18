@@ -266,7 +266,7 @@ export default function AdminProductsPage() {
                 <div className="space-y-2"><label className="text-xs font-bold text-dark uppercase tracking-widest">Benefits</label><textarea value={formData.benefits_en} onChange={e => setFormData({...formData, benefits_en: e.target.value})} className="w-full rounded-xl border border-gray-200 p-4 text-sm min-h-[100px]" /></div>
                 <div className="space-y-2"><label className="text-xs font-bold text-dark uppercase tracking-widest">Ingredients</label><textarea value={formData.ingredients_en} onChange={e => setFormData({...formData, ingredients_en: e.target.value})} className="w-full rounded-xl border border-gray-200 p-4 text-sm min-h-[100px]" /></div>
                 <div className="space-y-2"><label className="text-xs font-bold text-dark uppercase tracking-widest">How to Use</label><textarea value={formData.how_to_use_en} onChange={e => setFormData({...formData, how_to_use_en: e.target.value})} className="w-full rounded-xl border border-gray-200 p-4 text-sm min-h-[100px]" /></div>
-                <div className="space-y-2"><label className="text-xs font-bold text-dark uppercase tracking-widest">FAQ</label><textarea value={formData.faq_en} onChange={e => setFormData({...formData, faq_en: e.target.value})} className="w-full rounded-xl border border-gray-100 p-4 text-sm min-h-[100px]" /></div>
+                <div className="space-y-2"><label className="text-xs font-bold text-dark uppercase tracking-widest">FAQ</label><textarea value={formData.faq_en} onChange={e => setFormData({...formData, faq_en: e.target.value})} className="w-full rounded-xl border border-gray-200 p-4 text-sm min-h-[100px]" /></div>
               </div>
             )}
 

@@ -108,7 +108,7 @@ export default function AdminOrdersPage() {
   const exportToCSV = () => {
     const headers = ['Order ID', 'Customer', 'Phone', 'Email', 'City', 'Total', 'Status', 'Payment', 'Date'];
     const rows = filteredOrders.map(o => [
-      `#ORD-${o.id.slice(0,8)}`,
+      `#ORD-${o.id.replace(/^ord-?/i, '').slice(0,8).toUpperCase()}`,
       o.customer_name,
       o.customer_phone,
       o.customer_email || 'N/A',
@@ -238,7 +238,7 @@ export default function AdminOrdersPage() {
                 filteredOrders.map((order) => (
                   <tr key={order.id} className="group hover:bg-gray-50/50 transition-all duration-300">
                     <td className="px-6 py-5 first:rounded-l-[24px] bg-gray-50/30 group-hover:bg-gray-50 border-y border-l border-transparent group-hover:border-gray-100">
-                      <span className="font-bold text-dark tracking-tight">#ORD-{order.id.slice(0, 8).toUpperCase()}</span>
+                      <span className="font-bold text-dark tracking-tight">#ORD-{order.id.replace(/^ord-?/i, '').slice(0, 8).toUpperCase()}</span>
                     </td>
                     <td className="px-6 py-5 bg-gray-50/30 group-hover:bg-gray-50 border-y border-transparent group-hover:border-gray-100">
                       <div className="space-y-0.5">
@@ -266,7 +266,7 @@ export default function AdminOrdersPage() {
                           <Eye size={18} />
                         </button>
                         <a 
-                          href={`https://wa.me/${order.customer_phone.replace(/\D/g, '')}`} 
+                          href={`https://wa.me/${(order.customer_phone || '').replace(/\D/g, '')}`} 
                           target="_blank" 
                           rel="noopener noreferrer"
                           className="p-3 bg-white hover:bg-emerald-500 hover:text-white text-emerald-500 rounded-xl transition-all shadow-sm border border-gray-100"
@@ -291,7 +291,7 @@ export default function AdminOrdersPage() {
       <Modal 
         isOpen={isDetailsOpen} 
         onClose={() => setIsDetailsOpen(false)} 
-        title={`Ritual Details #ORD-${selectedOrder?.id.slice(0,8).toUpperCase()}`}
+        title={`Ritual Details #ORD-${selectedOrder?.id.replace(/^ord-?/i, '').slice(0,8).toUpperCase()}`}
         className="max-w-4xl rounded-[40px]"
       >
         {selectedOrder && (
