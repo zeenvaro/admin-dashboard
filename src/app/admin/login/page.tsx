@@ -19,6 +19,7 @@ export default function AdminLoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [tableReady, setTableReady] = useState(true);
+  const [dbError, setDbError] = useState<string | null>(null);
   const router = useRouter();
 
   const [errorMsg, setErrorMsg] = useState('');
@@ -28,6 +29,7 @@ export default function AdminLoginPage() {
                           process.env.NEXT_PUBLIC_SUPABASE_URL.includes("placeholder-url-for-build");
     if (isPlaceholder) {
       setTableReady(false);
+      setDbError("Placeholder URL in use. Environment variables are missing.");
       return;
     }
     try {
@@ -36,18 +38,25 @@ export default function AdminLoginPage() {
         .select('id')
         .limit(1);
 
-      if (error && (
-        error.code === '42P01' || 
-        error.code === 'PGRST205' || 
-        error.message?.includes('does not exist') || 
-        error.message?.includes('schema cache') || 
-        error.code === 'PGRST116'
-      )) {
-        setTableReady(false);
+      if (error) {
+        setDbError(`${error.message} (Code: ${error.code || 'UNKNOWN'})`);
+        if (
+          error.code === '42P01' || 
+          error.code === 'PGRST205' || 
+          error.message?.includes('does not exist') || 
+          error.message?.includes('schema cache') || 
+          error.code === 'PGRST116'
+        ) {
+          setTableReady(false);
+        } else {
+          setTableReady(true);
+        }
       } else {
+        setDbError(null);
         setTableReady(true);
       }
-    } catch (err) {
+    } catch (err: any) {
+      setDbError(err?.message || String(err));
       setTableReady(false);
     }
   };
@@ -243,6 +252,11 @@ export default function AdminLoginPage() {
                 <p className="text-xs text-amber-700 leading-relaxed font-medium">
                   The <code className="bg-amber-100 px-1 py-0.5 rounded font-mono text-amber-800 font-bold">admin_profiles</code> table is missing from your Supabase schema.
                 </p>
+                {dbError && (
+                  <p className="text-[10px] text-red-600 bg-red-50 p-2 rounded-lg font-mono border border-red-100 mt-2 break-all text-left">
+                    <strong>Error details:</strong> {dbError}
+                  </p>
+                )}
               </div>
 
               <div className="p-5 bg-amber-50/50 border border-amber-100/50 rounded-2xl space-y-3">
