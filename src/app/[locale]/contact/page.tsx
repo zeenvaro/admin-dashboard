@@ -2,6 +2,7 @@ import { useTranslations } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 import { Mail, MessageCircle, MapPin } from 'lucide-react';
 import { Metadata } from 'next';
+import ContactWhatsAppButton from '@/components/website/ContactWhatsAppButton';
 
 
 
@@ -32,9 +33,7 @@ export default function ContactPage() {
               </div>
               <h3 className="text-xl font-bold font-heading text-[#0F3D2E]">{t('whatsapp')}</h3>
               <p className="text-sm text-[#6B6B6B]">{t('whatsapp_desc')}</p>
-              <button className="w-full bg-[#25D366] text-white py-3 rounded-full font-bold mt-2 shadow-md hover:bg-[#128C7E] transition-colors">
-                 {t('chat_now')}
-              </button>
+              <ContactWhatsAppButton label={t('chat_now')} />
            </div>
 
            <div className="bg-white p-8 rounded-[24px] border border-[#E8E2DC] shadow-sm space-y-4 text-center">

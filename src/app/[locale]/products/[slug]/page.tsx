@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { getProductBySlug, getReviews } from '@/lib/db';
 import StickyAddToCart from '@/components/website/StickyAddToCart';
+import TrackProductView from '@/components/website/TrackProductView';
 import {
   Star, CheckCircle2, Info, Beaker, Zap, AlertCircle, Sparkles,
   Shield, Leaf, Truck, ArrowLeft, Package, Heart, Sun, Moon, ArrowRight, Clock, Award
@@ -137,6 +138,7 @@ export default async function ProductDetailPage({
 
   return (
     <div className="bg-[#FAF8F5] pb-24">
+      <TrackProductView product={product} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}

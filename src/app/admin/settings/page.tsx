@@ -216,6 +216,170 @@ export default function AdminSettingsPage() {
               </div>
             </div>
           </Card>
+
+          {/* Tracking & Pixels Section */}
+          <Card className="p-8 bg-white border-none shadow-sm rounded-[32px] overflow-hidden">
+            <h2 className="text-xl font-bold text-primary flex items-center gap-3 mb-8 border-b border-gray-50 pb-5">
+              <Activity className="text-accent" size={22} />
+              Tracking & Pixels
+            </h2>
+            <div className="space-y-8">
+              {/* Google Analytics */}
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 p-6 bg-gray-50/50 rounded-2xl border border-gray-50">
+                <div className="space-y-1 max-w-md">
+                  <h3 className="text-sm font-bold text-primary">Google Analytics 4</h3>
+                  <p className="text-xs text-muted leading-relaxed">
+                    Track website traffic, user journeys, and e-commerce conversions using Google Analytics 4.
+                  </p>
+                </div>
+                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                  <div className="space-y-1">
+                    <label className="text-[9px] font-black uppercase tracking-wider text-muted">Measurement ID</label>
+                    <Input 
+                      placeholder="G-XXXXXXXXXX"
+                      value={settings.google_analytics_id || ''} 
+                      onChange={e => handleChange('google_analytics_id', e.target.value)}
+                      disabled={settings.google_analytics_enabled !== 'true'}
+                      className="h-10 w-48 bg-white border-gray-100 rounded-xl focus:ring-primary/10 text-xs font-mono"
+                    />
+                  </div>
+                  <label className="relative inline-flex items-center cursor-pointer mt-4 sm:mt-0">
+                    <input 
+                      type="checkbox" 
+                      checked={settings.google_analytics_enabled === 'true'} 
+                      onChange={e => handleChange('google_analytics_enabled', e.target.checked ? 'true' : 'false')}
+                      className="sr-only peer" 
+                    />
+                    <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                  </label>
+                </div>
+              </div>
+
+              {/* Meta Pixel */}
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 p-6 bg-gray-50/50 rounded-2xl border border-gray-50">
+                <div className="space-y-1 max-w-md">
+                  <h3 className="text-sm font-bold text-primary">Meta Pixel</h3>
+                  <p className="text-xs text-muted leading-relaxed">
+                    Track visitor actions, optimize ad campaigns, and build custom audiences for Facebook/Instagram ads.
+                  </p>
+                </div>
+                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                  <div className="space-y-1">
+                    <label className="text-[9px] font-black uppercase tracking-wider text-muted">Pixel ID</label>
+                    <Input 
+                      placeholder="e.g. 1234567890"
+                      value={settings.meta_pixel_id || ''} 
+                      onChange={e => handleChange('meta_pixel_id', e.target.value)}
+                      disabled={settings.meta_pixel_enabled !== 'true'}
+                      className="h-10 w-48 bg-white border-gray-100 rounded-xl focus:ring-primary/10 text-xs font-mono"
+                    />
+                  </div>
+                  <label className="relative inline-flex items-center cursor-pointer mt-4 sm:mt-0">
+                    <input 
+                      type="checkbox" 
+                      checked={settings.meta_pixel_enabled === 'true'} 
+                      onChange={e => handleChange('meta_pixel_enabled', e.target.checked ? 'true' : 'false')}
+                      className="sr-only peer" 
+                    />
+                    <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                  </label>
+                </div>
+              </div>
+
+              {/* TikTok Pixel */}
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 p-6 bg-gray-50/50 rounded-2xl border border-gray-50">
+                <div className="space-y-1 max-w-md">
+                  <h3 className="text-sm font-bold text-primary">TikTok Pixel</h3>
+                  <p className="text-xs text-muted leading-relaxed">
+                    Measure campaign performance, track user actions on your store, and optimize TikTok ad delivery.
+                  </p>
+                </div>
+                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                  <div className="space-y-1">
+                    <label className="text-[9px] font-black uppercase tracking-wider text-muted">Pixel ID</label>
+                    <Input 
+                      placeholder="e.g. ABC123XYZ"
+                      value={settings.tiktok_pixel_id || ''} 
+                      onChange={e => handleChange('tiktok_pixel_id', e.target.value)}
+                      disabled={settings.tiktok_pixel_enabled !== 'true'}
+                      className="h-10 w-48 bg-white border-gray-100 rounded-xl focus:ring-primary/10 text-xs font-mono"
+                    />
+                  </div>
+                  <label className="relative inline-flex items-center cursor-pointer mt-4 sm:mt-0">
+                    <input 
+                      type="checkbox" 
+                      checked={settings.tiktok_pixel_enabled === 'true'} 
+                      onChange={e => handleChange('tiktok_pixel_enabled', e.target.checked ? 'true' : 'false')}
+                      className="sr-only peer" 
+                    />
+                    <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                  </label>
+                </div>
+              </div>
+
+              {/* Microsoft Clarity */}
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 p-6 bg-gray-50/50 rounded-2xl border border-gray-50">
+                <div className="space-y-1 max-w-md">
+                  <h3 className="text-sm font-bold text-primary">Microsoft Clarity</h3>
+                  <p className="text-xs text-muted leading-relaxed">
+                    Record sessions, view heatmaps, and analyze user behavior on your site with Clarity.
+                  </p>
+                </div>
+                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                  <div className="space-y-1">
+                    <label className="text-[9px] font-black uppercase tracking-wider text-muted">Project ID</label>
+                    <Input 
+                      placeholder="e.g. abc123xyz"
+                      value={settings.clarity_id || ''} 
+                      onChange={e => handleChange('clarity_id', e.target.value)}
+                      disabled={settings.clarity_enabled !== 'true'}
+                      className="h-10 w-48 bg-white border-gray-100 rounded-xl focus:ring-primary/10 text-xs font-mono"
+                    />
+                  </div>
+                  <label className="relative inline-flex items-center cursor-pointer mt-4 sm:mt-0">
+                    <input 
+                      type="checkbox" 
+                      checked={settings.clarity_enabled === 'true'} 
+                      onChange={e => handleChange('clarity_enabled', e.target.checked ? 'true' : 'false')}
+                      className="sr-only peer" 
+                    />
+                    <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                  </label>
+                </div>
+              </div>
+
+              {/* Hotjar */}
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 p-6 bg-gray-50/50 rounded-2xl border border-gray-50">
+                <div className="space-y-1 max-w-md">
+                  <h3 className="text-sm font-bold text-primary">Hotjar</h3>
+                  <p className="text-xs text-muted leading-relaxed">
+                    Understand user needs and feedback with heatmaps, session recordings, and surveys.
+                  </p>
+                </div>
+                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                  <div className="space-y-1">
+                    <label className="text-[9px] font-black uppercase tracking-wider text-muted">Site ID</label>
+                    <Input 
+                      placeholder="e.g. 1234567"
+                      value={settings.hotjar_id || ''} 
+                      onChange={e => handleChange('hotjar_id', e.target.value)}
+                      disabled={settings.hotjar_enabled !== 'true'}
+                      className="h-10 w-48 bg-white border-gray-100 rounded-xl focus:ring-primary/10 text-xs font-mono"
+                    />
+                  </div>
+                  <label className="relative inline-flex items-center cursor-pointer mt-4 sm:mt-0">
+                    <input 
+                      type="checkbox" 
+                      checked={settings.hotjar_enabled === 'true'} 
+                      onChange={e => handleChange('hotjar_enabled', e.target.checked ? 'true' : 'false')}
+                      className="sr-only peer" 
+                    />
+                    <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </Card>
         </div>
 
         {/* Sidebar Controls */}

@@ -8,6 +8,7 @@ import { Link } from '@/i18n/routing';
 import { CheckCircle, MessageSquare, Truck, Instagram, ShoppingBag, ArrowRight, Facebook, Youtube } from 'lucide-react';
 import { useAppSettings } from '@/context/SettingsContext';
 import { motion } from 'framer-motion';
+import { trackEvent } from '@/components/Tracking';
 
 export default function ThankYouPage() {
   const t = useTranslations('thank_you');
@@ -17,8 +18,27 @@ export default function ThankYouPage() {
 
   useEffect(() => {
     const savedId = localStorage.getItem('last_order_id');
+    const savedTotal = localStorage.getItem('last_order_total');
+    const savedItems = localStorage.getItem('last_order_items');
+    
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (savedId) setOrderId(savedId);
+
+    if (savedId && savedTotal && savedItems && !sessionStorage.getItem(`purchase_tracked_${savedId}`)) {
+      try {
+        const items = JSON.parse(savedItems);
+        trackEvent('Purchase', {
+          transaction_id: savedId,
+          value: parseFloat(savedTotal),
+          currency: 'MAD',
+          content_ids: items.map((i: any) => i.id),
+          contents: items.map((i: any) => ({ id: i.id, quantity: i.quantity, price: i.price }))
+        });
+        sessionStorage.setItem(`purchase_tracked_${savedId}`, 'true');
+      } catch (e) {
+        console.error('Error tracking purchase', e);
+      }
+    }
   }, []);
   const whatsappNumber = settings.whatsapp_number || '212600000000';
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(t('whatsapp_msg'))}`;

@@ -12,6 +12,7 @@ import { CheckCircle, CreditCard, Wallet, Truck, ShoppingBag, ArrowLeft, Ticket,
 import { createOrder, validateCoupon, getShippingZones, getPaymentMethods, getShippingCities } from '@/lib/db';
 import { useAppSettings } from '@/context/SettingsContext';
 import { useEffect, useRef } from 'react';
+import { trackEvent } from '@/components/Tracking';
 
 export default function CheckoutPage() {
   const t = useTranslations('checkout');
@@ -46,6 +47,19 @@ export default function CheckoutPage() {
   // Cart Recovery Tracking
   const [recoveryToken, setRecoveryToken] = useState<string | null>(null);
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
+  const trackedInitiateCheckout = useRef(false);
+
+  useEffect(() => {
+    if (!trackedInitiateCheckout.current && cart.length > 0) {
+      trackEvent('InitiateCheckout', {
+        value: subtotal,
+        currency: 'MAD',
+        content_ids: cart.map(item => item.id),
+        contents: cart.map(item => ({ id: item.id, quantity: item.quantity, price: item.price }))
+      });
+      trackedInitiateCheckout.current = true;
+    }
+  }, [cart, subtotal]);
 
   useEffect(() => {
     async function load() {
@@ -118,6 +132,12 @@ export default function CheckoutPage() {
         : c.discount_value;
       setDiscountAmount(discount);
       setCouponSuccess(`${t('coupon_applied')} -${discount.toFixed(2)} ${tCommon('currency')}`);
+      
+      trackEvent('CouponApplied', {
+        coupon: couponCode,
+        discount_amount: discount,
+        currency: 'MAD'
+      });
     }
   };
 
@@ -155,6 +175,8 @@ export default function CheckoutPage() {
       
       // Store order info in session/local for thank you page if needed
       localStorage.setItem('last_order_id', result.id || 'order-preview');
+      localStorage.setItem('last_order_total', total.toString());
+      localStorage.setItem('last_order_items', JSON.stringify(cart));
       
       // Clear cart and redirect to thank you page
       clearCart();

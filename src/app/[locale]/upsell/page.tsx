@@ -4,10 +4,11 @@ import { useState, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import { Link } from '@/i18n/routing';
+import { Link, useRouter } from '@/i18n/routing';
 import { motion } from 'framer-motion';
 import { Sparkles, CheckCircle2 } from 'lucide-react';
 import Image from 'next/image';
+import { trackEvent } from '@/components/Tracking';
 
 function CountdownTimer({ initialSeconds }: { initialSeconds: number }) {
   const [secondsLeft, setSecondsLeft] = useState(initialSeconds);
@@ -39,6 +40,41 @@ function CountdownTimer({ initialSeconds }: { initialSeconds: number }) {
 export default function UpsellPage() {
   const t = useTranslations('upsell');
   const tCommon = useTranslations('common');
+  const router = useRouter();
+
+  const handleAcceptUpsell = () => {
+    trackEvent('UpsellAccepted', {
+      value: 263.0,
+      currency: 'MAD',
+      content_name: 'ZEENVARO METABO',
+      content_ids: ['metabo'],
+      content_type: 'product'
+    });
+    
+    const savedTotal = localStorage.getItem('last_order_total');
+    const savedItems = localStorage.getItem('last_order_items');
+    
+    if (savedTotal && savedItems) {
+      try {
+        const currentTotal = parseFloat(savedTotal);
+        localStorage.setItem('last_order_total', String(currentTotal + 263.0));
+        
+        const items = JSON.parse(savedItems);
+        items.push({
+          id: 'metabo',
+          name: 'ZEENVARO METABO',
+          price: 263.0,
+          quantity: 1,
+          image: '/images/products/metabo-jar.png'
+        });
+        localStorage.setItem('last_order_items', JSON.stringify(items));
+      } catch (e) {
+        console.error('Error updating order details for upsell', e);
+      }
+    }
+    
+    router.push('/thank-you');
+  };
 
   return (
     <div className="bg-[#F5EDE4]/30 min-h-screen py-12 md:py-20">
@@ -149,14 +185,13 @@ export default function UpsellPage() {
 
                 {/* CTAs */}
                 <div className="flex flex-col gap-3 pt-2">
-                  <Link href="/thank-you">
-                    <Button
-                      size="lg"
-                      className="w-full h-16 text-base rounded-2xl bg-[#0F3D2E] hover:bg-[#0a2a1f] text-[#C7A86B] font-bold shadow-xl shadow-[#0F3D2E]/20 transition-all duration-300 hover:-translate-y-0.5"
-                    >
-                      {t('cta')}
-                    </Button>
-                  </Link>
+                  <Button
+                    size="lg"
+                    onClick={handleAcceptUpsell}
+                    className="w-full h-16 text-base rounded-2xl bg-[#0F3D2E] hover:bg-[#0a2a1f] text-[#C7A86B] font-bold shadow-xl shadow-[#0F3D2E]/20 transition-all duration-300 hover:-translate-y-0.5"
+                  >
+                    {t('cta')}
+                  </Button>
                   <Link
                     href="/thank-you"
                     className="text-center text-sm text-[#0F3D2E]/35 hover:text-[#0F3D2E]/60 transition-colors py-2"

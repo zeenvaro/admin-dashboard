@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { trackEvent } from '@/components/Tracking';
 
 export interface CartItem {
   id: string;
@@ -50,6 +51,14 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, [cart, isInitialized]);
 
   const addToCart = (item: CartItem) => {
+    trackEvent('AddToCart', {
+      content_name: item.name,
+      content_ids: [item.id],
+      content_type: 'product',
+      value: item.price * item.quantity,
+      currency: 'MAD'
+    });
+    
     setCart((prev) => {
       const existing = prev.find((i) => i.id === item.id);
       if (existing) {

@@ -266,6 +266,16 @@ const DEFAULT_SETTINGS: Record<string, string> = {
   store_name: 'ZEENVARO',
   whatsapp_number: '+212600000000',
   store_email: 'hello@zeenvaro.com',
+  google_analytics_enabled: 'false',
+  google_analytics_id: '',
+  meta_pixel_enabled: 'false',
+  meta_pixel_id: '',
+  tiktok_pixel_enabled: 'false',
+  tiktok_pixel_id: '',
+  clarity_enabled: 'false',
+  clarity_id: '',
+  hotjar_enabled: 'false',
+  hotjar_id: '',
 };
 
 export async function getSettings() {
