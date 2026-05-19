@@ -14,7 +14,9 @@ export default function AdminSignupPage() {
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [fullName, setFullName] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
   const [tableReady, setTableReady] = useState(true);
   const [checkingTable, setCheckingTable] = useState(true);
   const router = useRouter();
@@ -53,18 +55,35 @@ export default function AdminSignupPage() {
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setErrorMsg('');
 
     try {
       const cleanEmail = email.trim().toLowerCase();
       
+      if (!fullName.trim()) {
+        setErrorMsg("Full Name is required.");
+        toast.error("Full Name is required.");
+        setLoading(false);
+        return;
+      }
+
       if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+        setErrorMsg("Email address is invalid.");
         toast.error("Email address is invalid.");
         setLoading(false);
         return;
       }
 
       if (password.length < 8) {
+        setErrorMsg("Password must be at least 8 characters long.");
         toast.error("Password must be at least 8 characters long.");
+        setLoading(false);
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        setErrorMsg("Passwords do not match.");
+        toast.error("Passwords do not match.");
         setLoading(false);
         return;
       }
@@ -73,12 +92,13 @@ export default function AdminSignupPage() {
       const { data: invitedProfile, error: inviteCheckError } = await supabase
         .from('admin_profiles')
         .select('*')
-        .ilike('email', cleanEmail)
+        .eq('email', cleanEmail)
         .maybeSingle();
 
       let isInvited = false;
       if (invitedProfile) {
         if (invitedProfile.auth_user_id) {
+          setErrorMsg("An admin account with this email already exists.");
           toast.error("An admin account with this email already exists.");
           setLoading(false);
           return;
@@ -95,10 +115,12 @@ export default function AdminSignupPage() {
 
         if (adminCheckError) {
           console.warn("Could not check existing admins. Table might be missing.", adminCheckError);
+          setErrorMsg("Setup required: 'admin_profiles' table is missing from Supabase database.");
           toast.error("Setup required: 'admin_profiles' table is missing from Supabase database. Please run the SQL schema first.");
           setLoading(false);
           return;
         } else if (existingAdmins && existingAdmins.length > 0) {
+          setErrorMsg("Admin signup is closed. Please contact the Super Admin.");
           toast.error("Admin signup is closed. Please contact the Super Admin.", { duration: 5000 });
           setLoading(false);
           return;
@@ -117,6 +139,7 @@ export default function AdminSignupPage() {
       });
 
       if (error) {
+        setErrorMsg(error.message);
         toast.error(error.message);
         setLoading(false);
         return;
@@ -155,7 +178,8 @@ export default function AdminSignupPage() {
 
         if (profileError) {
           console.error("Profile creation/update error:", profileError);
-          toast.error("Failed to link admin profile record. Please check table permissions.");
+          setErrorMsg("Failed to create admin profile record. Please check table permissions.");
+          toast.error("Failed to create admin profile record. Please check table permissions.");
         } else {
           toast.success('Account created successfully!');
         }
@@ -165,15 +189,17 @@ export default function AdminSignupPage() {
           toast('Direct access granted.', { icon: '🔑' });
           setTimeout(() => router.push('/admin/dashboard'), 1500);
         } else {
-          toast('Verification required: Please check your email or disable "Confirm Email" in Supabase settings to log in.', { 
+          toast.success('Account created. Please check your email to confirm your account.', { 
             icon: '✉️',
             duration: 8000 
           });
+          setErrorMsg('');
           setTimeout(() => router.push('/admin/login'), 4000);
         }
       }
     } catch (err: any) {
       console.error('Signup error:', err);
+      setErrorMsg('An unexpected error occurred during signup.');
       toast.error('An unexpected error occurred during signup.');
     } finally {
       setLoading(false);
@@ -235,6 +261,12 @@ export default function AdminSignupPage() {
               </div>
 
               <form onSubmit={handleSignup} className="space-y-6">
+                {errorMsg && (
+                  <div className="p-3 bg-red-50 text-red-600 rounded-xl text-xs font-bold uppercase tracking-widest text-center border border-red-100 animate-shake">
+                    {errorMsg}
+                  </div>
+                )}
+
                 <div className="space-y-2">
                   <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted ml-1">Full Name</label>
                   <div className="relative">
@@ -273,6 +305,21 @@ export default function AdminSignupPage() {
                       type="password"
                       value={password}
                       onChange={e => setPassword(e.target.value)}
+                      className="pl-12 h-14 bg-gray-50 border-gray-100 rounded-2xl focus:ring-primary/10" 
+                      placeholder="••••••••" 
+                      required 
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted ml-1">Confirm Password</label>
+                  <div className="relative">
+                    <Lock size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted/50" />
+                    <Input 
+                      type="password"
+                      value={confirmPassword}
+                      onChange={e => setConfirmPassword(e.target.value)}
                       className="pl-12 h-14 bg-gray-50 border-gray-100 rounded-2xl focus:ring-primary/10" 
                       placeholder="••••••••" 
                       required 

@@ -22,16 +22,6 @@ export default function AdminLoginPage() {
   const router = useRouter();
 
   const [errorMsg, setErrorMsg] = useState('');
-  const [showBypass, setShowBypass] = useState(false);
-
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('bypass') === 'zeenvaro') {
-        setShowBypass(true);
-      }
-    }
-  }, []);
 
   const verifyDatabaseState = async () => {
     try {
@@ -309,7 +299,7 @@ export default function AdminLoginPage() {
                   {loading ? 'Checking access...' : 'Unlock Dashboard'}
                 </Button>
 
-                {(process.env.NODE_ENV === 'development' || showBypass) && (
+                {process.env.NODE_ENV === 'development' && (
                   <button 
                     type="button"
                     onClick={debugBypass}
