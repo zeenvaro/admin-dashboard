@@ -11,7 +11,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle, CreditCard, Wallet, Truck, ShoppingBag, ArrowLeft, Ticket, ShieldCheck, LockKeyhole, Send, Building2, Info } from 'lucide-react';
 import { createOrder, validateCoupon, getShippingZones, getPaymentMethods, getShippingCities } from '@/lib/db';
 import { useAppSettings } from '@/context/SettingsContext';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 export default function CheckoutPage() {
   const t = useTranslations('checkout');
@@ -43,6 +43,10 @@ export default function CheckoutPage() {
   const [shippingCities, setShippingCities] = useState<any[]>([]);
   const [paymentMethods, setPaymentMethods] = useState<any[]>([]);
 
+  // Cart Recovery Tracking
+  const [recoveryToken, setRecoveryToken] = useState<string | null>(null);
+  const debounceRef = useRef<NodeJS.Timeout | null>(null);
+
   useEffect(() => {
     async function load() {
       const [zones, cities, methods] = await Promise.all([
@@ -56,6 +60,46 @@ export default function CheckoutPage() {
     }
     load();
   }, []);
+
+  useEffect(() => {
+    if (cart.length === 0) return;
+    if (formData.email.length < 4 && formData.phone.length < 5) return;
+
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+
+    debounceRef.current = setTimeout(async () => {
+      try {
+        const payload = {
+          recovery_token: recoveryToken,
+          customer_name: formData.fullName,
+          customer_email: formData.email,
+          customer_phone: formData.phone,
+          cart_items: cart,
+          total: subtotal,
+          status: 'pending'
+        };
+
+        const res = await fetch('/api/checkout/abandoned', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (res.ok) {
+          const data = await res.json();
+          if (data.recovery_token && !recoveryToken) {
+            setRecoveryToken(data.recovery_token);
+          }
+        }
+      } catch (err) {
+        console.error('Failed to track cart:', err);
+      }
+    }, 1500);
+
+    return () => {
+      if (debounceRef.current) clearTimeout(debounceRef.current);
+    };
+  }, [formData.email, formData.phone, formData.fullName, cart]);
 
 
   const handleApplyCoupon = async () => {

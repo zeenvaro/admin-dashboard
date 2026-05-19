@@ -5,16 +5,52 @@ import { useCart } from '@/context/CartContext';
 import { useAppSettings } from '@/context/SettingsContext';
 import { Trash2, Plus, Minus, ArrowLeft, ShoppingBag, Shield, Truck, Gift, Package, CheckCircle, Info } from 'lucide-react';
 import { Link } from '@/i18n/routing';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { supabase } from '@/lib/supabase';
+import { toast } from 'react-hot-toast';
 import { motion } from 'framer-motion';
 
 export default function CartPage() {
   const t = useTranslations('cart');
   const tCommon = useTranslations('common');
   const locale = useLocale();
-  const { cart, removeFromCart, updateQuantity, subtotal } = useCart();
+  const { cart, removeFromCart, updateQuantity, replaceCart, subtotal } = useCart();
   const settings = useAppSettings();
   const [coupon, setCoupon] = useState('');
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    const recoveryToken = searchParams.get('recover');
+    if (!recoveryToken) return;
+
+    async function recoverCart() {
+      try {
+        const { data, error } = await supabase
+          .from('abandoned_carts')
+          .select('*')
+          .eq('recovery_token', recoveryToken)
+          .single();
+
+        if (error) throw error;
+
+        if (data && data.cart_items && data.cart_items.length > 0) {
+          replaceCart(data.cart_items);
+          toast.success(t('recovered_success') || 'Your cart has been recovered!');
+          
+          // Mark as recovered
+          await supabase
+            .from('abandoned_carts')
+            .update({ status: 'recovered', recovered_at: new Date().toISOString() })
+            .eq('id', data.id);
+        }
+      } catch (err) {
+        console.error('Failed to recover cart:', err);
+      }
+    }
+
+    recoverCart();
+  }, [searchParams, replaceCart, t]);
 
   const FREE_SHIPPING_THRESHOLD = Number(settings?.free_shipping_threshold) || 249;
   const DEFAULT_SHIPPING_FEE = Number(settings?.shipping_fee) || Number(settings?.default_shipping_fee) || 49;

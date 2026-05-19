@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAdmin } from '@/context/AdminContext';
 import { 
-  LayoutDashboard, ShoppingBag, Users, Package, Settings, LogOut, 
+  LayoutDashboard, ShoppingBag, ShoppingCart, Users, Package, Settings, LogOut, 
   FileText, Star, Sparkles, TrendingUp, Layout, 
   Truck, CreditCard, ShieldCheck, Activity
 } from 'lucide-react';
@@ -14,6 +14,7 @@ const menuItems = [
   { icon: LayoutDashboard, label: 'Dashboard', href: '/admin/dashboard', module: 'dashboard' },
   { icon: TrendingUp, label: 'Analytics', href: '/admin/analytics', module: 'analytics' },
   { icon: ShoppingBag, label: 'Orders', href: '/admin/orders', module: 'orders' },
+  { icon: ShoppingCart, label: 'Abandoned Carts', href: '/admin/abandoned-carts', module: 'orders' },
   { icon: Package, label: 'Products', href: '/admin/products', module: 'products' },
   { icon: Sparkles, label: 'Bundles', href: '/admin/bundles', module: 'bundles' },
   { icon: Users, label: 'Customers', href: '/admin/customers', module: 'customers' },
