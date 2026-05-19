@@ -73,7 +73,7 @@ export default function AdminSignupPage() {
       const { data: invitedProfile, error: inviteCheckError } = await supabase
         .from('admin_profiles')
         .select('*')
-        .eq('email', cleanEmail)
+        .ilike('email', cleanEmail)
         .maybeSingle();
 
       let isInvited = false;
