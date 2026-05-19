@@ -55,43 +55,75 @@ ALTER TABLE public.admin_profiles ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.admin_permissions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.admin_activity_logs ENABLE ROW LEVEL SECURITY;
 
+-- 5.5 Helper function to check if a user is a super admin
+-- Uses SECURITY DEFINER to bypass RLS policies on admin_profiles to prevent recursion
+CREATE OR REPLACE FUNCTION public.is_super_admin(user_id uuid)
+RETURNS boolean SECURITY DEFINER AS $$
+BEGIN
+  RETURN EXISTS (
+    SELECT 1 FROM public.admin_profiles
+    WHERE auth_user_id = user_id 
+      AND (role = 'super_admin' OR role = 'Super Admin') 
+      AND status = 'active'
+  );
+END;
+$$ LANGUAGE plpgsql;
+
 -- 6. RLS Policies
--- Allow public select/insert during signup and login for profiles
-CREATE POLICY "Allow read for active auth users" 
+-- Allow read for authenticated users or invited admin profiles (which have no auth_user_id yet)
+CREATE POLICY "Allow read for authenticated users or invited admins" 
 ON public.admin_profiles FOR SELECT 
-USING (true);
+USING (
+  auth.role() = 'authenticated'
+  OR auth_user_id IS NULL
+);
 
-CREATE POLICY "Allow insert during initial admin creation" 
+-- Allow insert ONLY if there are no existing profiles (first-run bootstrap) OR the caller is a super_admin
+CREATE POLICY "Allow insert for bootstrap or super admins" 
 ON public.admin_profiles FOR INSERT 
-WITH CHECK (true);
+WITH CHECK (
+  (NOT EXISTS (SELECT 1 FROM public.admin_profiles)) 
+  OR public.is_super_admin(auth.uid())
+);
 
-CREATE POLICY "Allow update for matching admin profiles" 
+-- Allow update if the caller is updating their own profile, claiming an invited profile, OR is a super_admin
+CREATE POLICY "Allow update for self or super admins" 
 ON public.admin_profiles FOR UPDATE 
-USING (true)
-WITH CHECK (true);
+USING (
+  (auth_user_id::text = auth.uid()::text) 
+  OR (auth_user_id IS NULL AND email = auth.jwt()->>'email')
+  OR public.is_super_admin(auth.uid())
+)
+WITH CHECK (
+  (auth_user_id::text = auth.uid()::text) 
+  OR public.is_super_admin(auth.uid())
+);
 
-CREATE POLICY "Allow deletes for admin profiles" 
+-- Allow delete ONLY for super admins
+CREATE POLICY "Allow deletes for super admins only" 
 ON public.admin_profiles FOR DELETE 
-USING (true);
+USING (public.is_super_admin(auth.uid()));
 
--- Allow reading permissions easily
-CREATE POLICY "Allow reading permissions to authenticated users" 
+-- Only authenticated users can read permissions
+CREATE POLICY "Allow read permissions for authenticated users" 
 ON public.admin_permissions FOR SELECT 
-USING (true);
+USING (auth.role() = 'authenticated');
 
-CREATE POLICY "Allow writing permissions" 
+-- Only super admins can write (INSERT/UPDATE/DELETE) permissions
+CREATE POLICY "Allow write permissions for super admins only" 
 ON public.admin_permissions FOR ALL 
-USING (true)
-WITH CHECK (true);
+USING (public.is_super_admin(auth.uid()))
+WITH CHECK (public.is_super_admin(auth.uid()));
 
--- Allow logging actions easily
-CREATE POLICY "Allow writing activity logs" 
+-- Anyone authenticated can insert a log (e.g. system activity tracking)
+CREATE POLICY "Allow insert activity logs for authenticated users" 
 ON public.admin_activity_logs FOR INSERT 
-WITH CHECK (true);
+WITH CHECK (auth.role() = 'authenticated');
 
-CREATE POLICY "Allow reading activity logs" 
+-- Only super admins can view logs
+CREATE POLICY "Allow read activity logs for super admins only" 
 ON public.admin_activity_logs FOR SELECT 
-USING (true);
+USING (public.is_super_admin(auth.uid()));
 
 -- 7. Pre-populate default permissions for administrative roles
 -- Super Admin: Implicitly bypassed in context, but adding entries for absolute fallback

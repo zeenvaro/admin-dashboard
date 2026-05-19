@@ -432,7 +432,7 @@ export default function AdminCustomersPage() {
                         </Button>
                       </div>
                       <p className="text-xs text-muted bg-gray-50 p-3 rounded-xl italic">
-                        "Dear {selectedCustomer.name}, thank you for choosing ZEENVARO. We hope you are enjoying your premium wellness ritual..."
+                        &quot;Dear {selectedCustomer.name}, thank you for choosing ZEENVARO. We hope you are enjoying your premium wellness ritual...&quot;
                       </p>
                     </div>
 
@@ -452,7 +452,7 @@ export default function AdminCustomersPage() {
                         </Button>
                       </div>
                       <p className="text-xs text-muted bg-gray-50 p-3 rounded-xl italic">
-                        "Bonjour {selectedCustomer.name}, nous espérons que votre rituel de bien-être ZEENVARO vous apporte entière satisfaction..."
+                        &quot;Bonjour {selectedCustomer.name}, nous espérons que votre rituel de bien-être ZEENVARO vous apporte entière satisfaction...&quot;
                       </p>
                     </div>
 
@@ -472,7 +472,7 @@ export default function AdminCustomersPage() {
                         </Button>
                       </div>
                       <p className="text-xs text-muted bg-gray-50 p-3 rounded-xl italic text-right">
-                        "مرحباً {selectedCustomer.name}، نشكرك على اختيارك لـ ZEENVARO. نأمل أن تكون مستمتعاً بتجربتك الفريدة معنا..."
+                        &quot;مرحباً {selectedCustomer.name}، نشكرك على اختيارك لـ ZEENVARO. نأمل أن تكون مستمتعاً بتجربتك الفريدة معنا...&quot;
                       </p>
                     </div>
                   </div>

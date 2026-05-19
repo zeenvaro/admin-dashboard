@@ -53,9 +53,23 @@ export default function AdminLoginPage() {
         await verifyDatabaseState();
         const { data: { session } } = await supabase.auth.getSession();
         if (session) {
-          // If already logged in, sync cookie and go to dashboard
-          document.cookie = `admin_token=true; path=/; max-age=86400; SameSite=Lax`;
-          router.push('/admin/dashboard');
+          // Verify that user actually has an active admin profile
+          const { data: profile } = await supabase
+            .from('admin_profiles')
+            .select('status')
+            .eq('auth_user_id', session.user.id)
+            .single();
+
+          if (profile && profile.status === 'active') {
+            // If already logged in, sync cookie and go to dashboard
+            document.cookie = `admin_token=true; path=/; max-age=86400; SameSite=Lax`;
+            router.push('/admin/dashboard');
+          } else {
+            // Sign out of auth scope since they don't have a valid active admin profile
+            await supabase.auth.signOut();
+            document.cookie = 'admin_token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax';
+            setChecking(false);
+          }
         } else {
           setChecking(false);
         }

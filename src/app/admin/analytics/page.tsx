@@ -26,6 +26,32 @@ import {
   Cell 
 } from 'recharts';
 
+// Custom premium tooltips
+const CustomAreaTooltip = ({ active, payload }: any) => {
+  if (active && payload && payload.length) {
+    return (
+      <div className="bg-white border border-gray-100 p-4 rounded-2xl shadow-xl space-y-1">
+        <p className="text-[10px] text-muted tracking-widest uppercase font-bold">{payload[0].payload.date}</p>
+        <p className="text-sm font-bold text-primary">{payload[0].value.toFixed(0)} MAD</p>
+        {payload[1] && <p className="text-xs text-muted font-medium">{payload[1].value} Orders</p>}
+      </div>
+    );
+  }
+  return null;
+};
+
+const CustomPieTooltip = ({ active, payload }: any) => {
+  if (active && payload && payload.length) {
+    return (
+      <div className="bg-white border border-gray-100 p-4 rounded-2xl shadow-xl">
+        <p className="text-xs font-bold text-dark">{payload[0].name}</p>
+        <p className="text-sm font-bold text-primary mt-1">{payload[0].value} units sold</p>
+      </div>
+    );
+  }
+  return null;
+};
+
 export default function AdminAnalyticsPage() {
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
@@ -47,32 +73,6 @@ export default function AdminAnalyticsPage() {
 
   // Premium harmonized Zeenvaro color palette for product categories
   const PIE_COLORS = ['#0F3D2E', '#1a5c45', '#C7A86B', '#D4B97D', '#D35A38'];
-
-  // Custom premium tooltips
-  const CustomAreaTooltip = ({ active, payload }: any) => {
-    if (active && payload && payload.length) {
-      return (
-        <div className="bg-white border border-gray-100 p-4 rounded-2xl shadow-xl space-y-1">
-          <p className="text-[10px] text-muted tracking-widest uppercase font-bold">{payload[0].payload.date}</p>
-          <p className="text-sm font-bold text-primary">{payload[0].value.toFixed(0)} MAD</p>
-          {payload[1] && <p className="text-xs text-muted font-medium">{payload[1].value} Orders</p>}
-        </div>
-      );
-    }
-    return null;
-  };
-
-  const CustomPieTooltip = ({ active, payload }: any) => {
-    if (active && payload && payload.length) {
-      return (
-        <div className="bg-white border border-gray-100 p-4 rounded-2xl shadow-xl">
-          <p className="text-xs font-bold text-dark">{payload[0].name}</p>
-          <p className="text-sm font-bold text-primary mt-1">{payload[0].value} units sold</p>
-        </div>
-      );
-    }
-    return null;
-  };
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700 pb-12">

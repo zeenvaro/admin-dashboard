@@ -47,3 +47,6 @@ next-env.d.ts
 
 # scratch scripts
 /scratch/
+
+# agent artifacts
+/image/Antigravity.exe

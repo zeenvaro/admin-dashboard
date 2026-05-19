@@ -876,6 +876,11 @@ export async function addProduct(product: any) {
       }
     });
 
+    // Fallback to slug if ID is not provided
+    if (!filteredProduct.id && filteredProduct.slug) {
+      filteredProduct.id = filteredProduct.slug;
+    }
+
     const { data, error } = await supabase
       .from('products')
       .insert([filteredProduct])

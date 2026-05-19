@@ -14,7 +14,7 @@ export default function AbandonedCartsPage() {
     loadCarts();
   }, []);
 
-  const loadCarts = async () => {
+  async function loadCarts() {
     try {
       const { data, error } = await supabase
         .from('abandoned_carts')

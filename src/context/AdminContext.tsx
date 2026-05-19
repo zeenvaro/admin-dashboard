@@ -43,11 +43,17 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
         const p = await getCurrentAdminProfile();
         if (p) {
           setProfile(p);
-          const perm = await getAdminPermissions(p.role);
-          setPermissions(perm || []);
+          if (p.status === 'active') {
+            const perm = await getAdminPermissions(p.role);
+            setPermissions(perm || []);
+          } else {
+            setPermissions([]);
+            document.cookie = 'admin_token=; path=/; expires=Thu, 01 Jan 1970 00:00:01 GMT; SameSite=Lax';
+          }
         } else {
           setProfile(null);
           setPermissions([]);
+          document.cookie = 'admin_token=; path=/; expires=Thu, 01 Jan 1970 00:00:01 GMT; SameSite=Lax';
         }
       } else {
         setProfile(null);

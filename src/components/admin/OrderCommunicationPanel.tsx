@@ -61,12 +61,14 @@ export default function OrderCommunicationPanel({ order, onUpdate }: OrderCommun
 
   useEffect(() => {
     if (order?.id) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       loadData();
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setInternalNotes(order.internal_notes || '');
     }
   }, [order?.id]);
 
-  const loadData = async () => {
+  async function loadData() {
     setLoading(true);
     try {
       const [trackData, timeData, commData] = await Promise.all([
@@ -92,7 +94,7 @@ export default function OrderCommunicationPanel({ order, onUpdate }: OrderCommun
     } finally {
       setLoading(false);
     }
-  };
+  }
 
   const handleSaveTracking = async () => {
     try {

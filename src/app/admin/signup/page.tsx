@@ -46,6 +46,7 @@ export default function AdminSignupPage() {
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     checkDatabaseTable();
   }, []);
 
@@ -68,21 +69,40 @@ export default function AdminSignupPage() {
         return;
       }
 
-      // Check if any admin exists
-      const { data: existingAdmins, error: adminCheckError } = await supabase
+      // Check if this email is already invited (has a profile with no auth_user_id)
+      const { data: invitedProfile, error: inviteCheckError } = await supabase
         .from('admin_profiles')
-        .select('id')
-        .limit(1);
+        .select('*')
+        .eq('email', cleanEmail)
+        .maybeSingle();
 
-      if (adminCheckError) {
-        console.warn("Could not check existing admins. Table might be missing.", adminCheckError);
-        toast.error("Setup required: 'admin_profiles' table is missing from Supabase database. Please run the SQL schema first.");
-        setLoading(false);
-        return;
-      } else if (existingAdmins && existingAdmins.length > 0) {
-        toast.error("Admin signup is closed. Please contact the Super Admin.", { duration: 5000 });
-        setLoading(false);
-        return;
+      let isInvited = false;
+      if (invitedProfile) {
+        if (invitedProfile.auth_user_id) {
+          toast.error("An admin account with this email already exists.");
+          setLoading(false);
+          return;
+        }
+        isInvited = true;
+      }
+
+      // If NOT invited, check if signup is closed (closed if there are any profiles at all)
+      if (!isInvited) {
+        const { data: existingAdmins, error: adminCheckError } = await supabase
+          .from('admin_profiles')
+          .select('id')
+          .limit(1);
+
+        if (adminCheckError) {
+          console.warn("Could not check existing admins. Table might be missing.", adminCheckError);
+          toast.error("Setup required: 'admin_profiles' table is missing from Supabase database. Please run the SQL schema first.");
+          setLoading(false);
+          return;
+        } else if (existingAdmins && existingAdmins.length > 0) {
+          toast.error("Admin signup is closed. Please contact the Super Admin.", { duration: 5000 });
+          setLoading(false);
+          return;
+        }
       }
 
       // 1. Sign up in Supabase Auth
@@ -91,7 +111,7 @@ export default function AdminSignupPage() {
         password,
         options: {
           data: {
-            full_name: fullName,
+            full_name: fullName || (isInvited ? invitedProfile.full_name : ''),
           }
         }
       });
@@ -103,23 +123,42 @@ export default function AdminSignupPage() {
       }
 
       if (data.user) {
-        // Explicitly create the admin profile
-        const { error: profileError } = await supabase.from('admin_profiles').insert([{
-          auth_user_id: data.user.id,
-          full_name: fullName || cleanEmail.split('@')[0],
-          email: cleanEmail,
-          role: "super_admin",
-          status: "active",
-          created_at: new Date().toISOString(),
-          updated_at: new Date().toISOString()
-        }]);
-
-        if (profileError) {
-          console.error("Profile creation error:", profileError);
-          toast.error("Failed to create admin profile record. Please check table permissions.");
+        let profileError;
+        
+        if (isInvited) {
+          // Update the invited profile with the auth user ID and make it active
+          const { error: updateError } = await supabase
+            .from('admin_profiles')
+            .update({
+              auth_user_id: data.user.id,
+              full_name: fullName || invitedProfile.full_name || cleanEmail.split('@')[0],
+              status: "active",
+              updated_at: new Date().toISOString()
+            })
+            .eq('id', invitedProfile.id);
+          profileError = updateError;
+        } else {
+          // Explicitly create the admin profile for the first super admin
+          const { error: insertError } = await supabase
+            .from('admin_profiles')
+            .insert([{
+              auth_user_id: data.user.id,
+              full_name: fullName || cleanEmail.split('@')[0],
+              email: cleanEmail,
+              role: "super_admin",
+              status: "active",
+              created_at: new Date().toISOString(),
+              updated_at: new Date().toISOString()
+            }]);
+          profileError = insertError;
         }
 
-        toast.success('Account created successfully!');
+        if (profileError) {
+          console.error("Profile creation/update error:", profileError);
+          toast.error("Failed to link admin profile record. Please check table permissions.");
+        } else {
+          toast.success('Account created successfully!');
+        }
         
         if (data.session) {
           document.cookie = "admin_token=true; path=/; max-age=86400";

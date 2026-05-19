@@ -423,7 +423,7 @@ export default async function BundleDetailPage({
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0F3D2E]/60 to-transparent"></div>
                 <div className="absolute bottom-10 left-10 right-10">
                    <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20">
-                      <p className="text-xl font-serif italic text-white">&ldquo;The ritual is not just about the products; it's about the transformation they create together.&rdquo;</p>
+                      <p className="text-xl font-serif italic text-white">&ldquo;The ritual is not just about the products; it&apos;s about the transformation they create together.&rdquo;</p>
                    </div>
                 </div>
               </div>

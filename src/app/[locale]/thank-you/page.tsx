@@ -17,6 +17,7 @@ export default function ThankYouPage() {
 
   useEffect(() => {
     const savedId = localStorage.getItem('last_order_id');
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (savedId) setOrderId(savedId);
   }, []);
   const whatsappNumber = settings.whatsapp_number || '212600000000';
