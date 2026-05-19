@@ -27,7 +27,8 @@ export default function AdminProductsPage() {
     benefits_ar: '', benefits_fr: '', benefits_en: '',
     ingredients_ar: '', ingredients_fr: '', ingredients_en: '',
     how_to_use_ar: '', how_to_use_fr: '', how_to_use_en: '',
-    faq_ar: '', faq_fr: '', faq_en: ''
+    faq_ar: '', faq_fr: '', faq_en: '',
+    sku: '', weight: '', meta_title: '', meta_desc: '', tags: ''
   };
 
   const [formData, setFormData] = useState(initialForm);
@@ -295,9 +296,61 @@ export default function AdminProductsPage() {
             )}
             
             {activeTab === 'details' && (
-              <div className="text-center py-12 text-muted">
-                 <Package size={48} className="mx-auto mb-4 opacity-50" />
-                 <p className="font-bold uppercase tracking-widest">Additional Details coming soon</p>
+              <div className="space-y-6 animate-in fade-in duration-300">
+                <div className="bg-amber-50/60 border border-amber-100 rounded-2xl p-4 text-xs text-amber-800 space-y-1.5">
+                  <p className="font-bold uppercase tracking-wider">Database Compatibility Mode</p>
+                  <p className="opacity-90 leading-relaxed">
+                    Logistic details, SEO metadata, and translations are filtered out before sending to Supabase to prevent schema errors. Translation content is rendered dynamically on the storefront.
+                  </p>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label className="text-xs font-bold text-dark uppercase tracking-widest">SKU Code</label>
+                    <Input 
+                      value={formData.sku || (formData.slug ? `${formData.slug.toUpperCase()}-RITUAL` : '')} 
+                      onChange={e => setFormData({...formData, sku: e.target.value})} 
+                      className="h-12 rounded-xl" 
+                      placeholder="e.g. CALMA-RITUAL-01" 
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-xs font-bold text-dark uppercase tracking-widest">Weight / Volume (g/ml)</label>
+                    <Input 
+                      value={formData.weight} 
+                      onChange={e => setFormData({...formData, weight: e.target.value})} 
+                      className="h-12 rounded-xl" 
+                      placeholder="e.g. 150g" 
+                    />
+                  </div>
+                  <div className="space-y-2 md:col-span-2">
+                    <label className="text-xs font-bold text-dark uppercase tracking-widest">Product Tags (Comma Separated)</label>
+                    <Input 
+                      value={formData.tags} 
+                      onChange={e => setFormData({...formData, tags: e.target.value})} 
+                      className="h-12 rounded-xl" 
+                      placeholder="e.g. sleep, evening, wellness, calming" 
+                    />
+                  </div>
+                  <div className="space-y-2 md:col-span-2">
+                    <label className="text-xs font-bold text-dark uppercase tracking-widest">SEO Meta Title</label>
+                    <Input 
+                      value={formData.meta_title || (formData.name_en ? `${formData.name_en} | Premium Wellness Ritual | ZEENVARO` : '')} 
+                      onChange={e => setFormData({...formData, meta_title: e.target.value})} 
+                      className="h-12 rounded-xl" 
+                      placeholder="Custom SEO Title tag" 
+                    />
+                  </div>
+                  <div className="space-y-2 md:col-span-2">
+                    <label className="text-xs font-bold text-dark uppercase tracking-widest">SEO Meta Description</label>
+                    <textarea 
+                      value={formData.meta_desc || formData.short_description_en} 
+                      onChange={e => setFormData({...formData, meta_desc: e.target.value})} 
+                      className="w-full rounded-xl border border-gray-200 p-4 text-sm min-h-[100px]" 
+                      placeholder="Search engine snippet description..." 
+                    />
+                  </div>
+                </div>
               </div>
             )}
           </div>

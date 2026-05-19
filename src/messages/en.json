@@ -38,7 +38,8 @@
     "privacy": "Privacy",
     "terms_short": "Terms",
     "shipping": "Delivery",
-    "save_amount": "Save {amount} {currency}"
+    "save_amount": "Save {amount} {currency}",
+    "track_order": "Track Order"
   },
   "home": {
     "hero": {
@@ -728,5 +729,29 @@
     "cta_explore": "Explore Products",
     "behavior_leave": "Complete your ritual before you leave.",
     "behavior_welcome": "Welcome back — continue your wellness ritual."
+  },
+  "tracking": {
+    "title": "Track Your Ritual",
+    "subtitle": "Enter your order ID, phone number, or tracking number to see live updates.",
+    "placeholder": "Order ID, Phone, or Tracking Number",
+    "search": "Track Order",
+    "status": "Current Status",
+    "timeline": "Delivery Timeline",
+    "company": "Shipping Company",
+    "tracking_number": "Tracking Number",
+    "estimated": "Estimated Delivery",
+    "not_found": "Order not found. Please verify your information.",
+    "whatsapp_support": "Need help? Contact Concierge",
+    "statuses": {
+      "pending": "Pending",
+      "preparing": "Preparing",
+      "confirmed": "Confirmed",
+      "shipped": "Shipped",
+      "out_for_delivery": "Out for Delivery",
+      "delivered": "Delivered",
+      "failed": "Failed Delivery",
+      "returned": "Returned",
+      "cancelled": "Cancelled"
+    }
   }
 }

@@ -5,6 +5,7 @@ import { getOrders, updateOrderStatus } from '@/lib/db';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Modal } from '@/components/ui/Modal';
+import OrderCommunicationPanel from '@/components/admin/OrderCommunicationPanel';
 import { 
   Search, 
   Filter, 
@@ -416,6 +417,11 @@ export default function AdminOrdersPage() {
                </div>
             </div>
             
+            <OrderCommunicationPanel 
+              order={selectedOrder} 
+              onUpdate={loadOrders} 
+            />
+
             <div className="flex justify-end pt-6">
                <Button onClick={() => setIsDetailsOpen(false)} className="h-16 px-12 rounded-2xl text-[11px] font-bold uppercase tracking-widest shadow-xl shadow-primary/10">
                  Complete Review

@@ -38,7 +38,8 @@
     "privacy": "الخصوصية",
     "terms_short": "الشروط",
     "shipping": "الشحن",
-    "save_amount": "وفّر {amount} {currency}"
+    "save_amount": "وفّر {amount} {currency}",
+    "track_order": "تتبع الطلب"
   },
   "home": {
     "hero": {
@@ -728,5 +729,29 @@
     "cta_explore": "اكتشف المنتجات",
     "behavior_leave": "أكمل روتينك قبل المغادرة.",
     "behavior_welcome": "مرحباً بعودتك — واصل روتينك اليومي."
+  },
+  "tracking": {
+    "title": "تتبع طقوسك",
+    "subtitle": "أدخل رقم الطلب أو الهاتف أو رقم التتبع لرؤية التحديثات المباشرة.",
+    "placeholder": "رقم الطلب، الهاتف أو رقم التتبع",
+    "search": "تتبع الطلب",
+    "status": "الحالة الحالية",
+    "timeline": "سجل التسليم",
+    "company": "شركة الشحن",
+    "tracking_number": "رقم التتبع",
+    "estimated": "التسليم المتوقع",
+    "not_found": "لم يتم العثور على الطلب. يرجى التحقق من المعلومات.",
+    "whatsapp_support": "تحتاج مساعدة؟ تواصل مع خدمة العملاء",
+    "statuses": {
+      "pending": "قيد الانتظار",
+      "preparing": "قيد التجهيز",
+      "confirmed": "تم التأكيد",
+      "shipped": "تم الشحن",
+      "out_for_delivery": "في الطريق إليك",
+      "delivered": "تم التوصيل",
+      "failed": "فشل التوصيل",
+      "returned": "تم الإرجاع",
+      "cancelled": "تم الإلغاء"
+    }
   }
 }

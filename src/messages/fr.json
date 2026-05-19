@@ -38,7 +38,8 @@
     "privacy": "Confidentialité",
     "terms_short": "Conditions",
     "shipping": "Livraison",
-    "save_amount": "Économisez {amount} {currency}"
+    "save_amount": "Économisez {amount} {currency}",
+    "track_order": "Suivre la Commande"
   },
   "home": {
     "hero": {
@@ -728,5 +729,29 @@
     "cta_explore": "Explorer les produits",
     "behavior_leave": "Complétez votre rituel avant de partir.",
     "behavior_welcome": "Bon retour — continuez votre rituel bien-être."
+  },
+  "tracking": {
+    "title": "Suivez Votre Rituel",
+    "subtitle": "Entrez votre numéro de commande, téléphone ou numéro de suivi pour voir les mises à jour en direct.",
+    "placeholder": "Numéro de Commande, Téléphone ou Suivi",
+    "search": "Suivre la Commande",
+    "status": "Statut Actuel",
+    "timeline": "Chronologie de Livraison",
+    "company": "Société de Livraison",
+    "tracking_number": "Numéro de Suivi",
+    "estimated": "Livraison Estimée",
+    "not_found": "Commande introuvable. Veuillez vérifier vos informations.",
+    "whatsapp_support": "Besoin d'aide ? Contactez le Concierge",
+    "statuses": {
+      "pending": "En attente",
+      "preparing": "En préparation",
+      "confirmed": "Confirmée",
+      "shipped": "Expédiée",
+      "out_for_delivery": "En cours de livraison",
+      "delivered": "Livrée",
+      "failed": "Échec de livraison",
+      "returned": "Retournée",
+      "cancelled": "Annulée"
+    }
   }
 }

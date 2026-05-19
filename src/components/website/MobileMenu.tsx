@@ -20,6 +20,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
     { name: t('home'), href: '/' },
     { name: t('shop'), href: '/products' },
     { name: t('bundles'), href: '/products' },
+    { name: t('track_order'), href: '/track-order' },
     { name: t('about'), href: '/about' },
     { name: t('contact'), href: '/contact' },
   ];

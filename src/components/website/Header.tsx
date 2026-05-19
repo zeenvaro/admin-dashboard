@@ -26,6 +26,7 @@ export default function Header() {
     { label: t('home'), href: '/' },
     { label: t('shop'), href: '/products' },
     { label: t('bundles'), href: '/products' },
+    { label: t('track_order'), href: '/track-order' },
     { label: t('about'), href: '/about' },
   ];
 
