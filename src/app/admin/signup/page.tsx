@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { Lock, Mail, User, ShieldCheck, ArrowLeft, AlertTriangle, RefreshCw } from 'lucide-react';
-import { supabase } from '@/lib/supabase';
+import { supabase, supabaseUrl } from '@/lib/supabase';
 import { useRouter } from 'next/navigation';
 import { toast } from 'react-hot-toast';
 import Link from 'next/link';
@@ -23,8 +23,7 @@ export default function AdminSignupPage() {
   const router = useRouter();
 
   const checkDatabaseTable = async () => {
-    const isPlaceholder = !process.env.NEXT_PUBLIC_SUPABASE_URL || 
-                          process.env.NEXT_PUBLIC_SUPABASE_URL.includes("placeholder-url-for-build");
+    const isPlaceholder = supabaseUrl.includes("placeholder-url-for-build");
     if (isPlaceholder) {
       setTableReady(false);
       setCheckingTable(false);
@@ -73,8 +72,7 @@ export default function AdminSignupPage() {
     setLoading(true);
     setErrorMsg('');
 
-    const isPlaceholder = !process.env.NEXT_PUBLIC_SUPABASE_URL || 
-                          process.env.NEXT_PUBLIC_SUPABASE_URL.includes("placeholder-url-for-build");
+    const isPlaceholder = supabaseUrl.includes("placeholder-url-for-build");
     if (isPlaceholder) {
       setErrorMsg("Configuration Error: Supabase Environment Variables are missing in Vercel. Please add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to Vercel Settings.");
       toast.error("Vercel configuration missing");
