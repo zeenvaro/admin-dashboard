@@ -1292,8 +1292,17 @@ export async function getAnalytics() {
     const { data: orders, error: ordersError } = await supabase.from('orders').select('*');
     if (ordersError) throw ordersError;
 
-    const { data: orderItems, error: itemsError } = await supabase.from('order_items').select('*, products(name_en, category)');
+    const { data: orderItems, error: itemsError } = await supabase.from('order_items').select('*');
     if (itemsError) throw itemsError;
+
+    // Decoupled fetch to map categories and names manually (avoiding schema FK join errors)
+    const { data: productsList, error: productsError } = await supabase.from('products').select('id, name_en, category');
+    const productMap: Record<string, { name_en: string, category: string }> = {};
+    if (!productsError && productsList) {
+      productsList.forEach(p => {
+        productMap[p.id] = { name_en: p.name_en || 'Unknown Product', category: p.category || 'Wellness' };
+      });
+    }
 
     const { data: customers, error: customersError } = await supabase.from('customers').select('*');
     if (customersError) throw customersError;
@@ -1309,9 +1318,10 @@ export async function getAnalytics() {
 
     (orderItems || []).forEach(item => {
       const pid = item.product_id;
-      const category = (item.products as any)?.category || 'Wellness';
+      const productInfo = productMap[pid];
+      const category = productInfo?.category || 'Wellness';
       if (!productSales[pid]) {
-        productSales[pid] = { count: 0, revenue: 0, name: (item.products as any)?.name_en || 'Unknown Product', category };
+        productSales[pid] = { count: 0, revenue: 0, name: productInfo?.name_en || 'Unknown Product', category };
       }
       productSales[pid].count += item.quantity || 1;
       productSales[pid].revenue += (item.quantity || 1) * (item.price || 0);
