@@ -101,7 +101,7 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     document.cookie = "admin_token=true; path=/; max-age=86400";
     // Mock user for bypass
     const mockUser = { id: 'debug', email: 'debug@zeenvaro.com' };
-    const mockProfile = { id: 'debug', email: 'debug@zeenvaro.com', role: 'super_admin', full_name: 'Debug Admin' };
+    const mockProfile = { id: 'debug', email: 'debug@zeenvaro.com', role: 'super_admin', full_name: 'Debug Admin', status: 'active' };
     setUser(mockUser);
     setProfile(mockProfile);
     setLoading(false);
