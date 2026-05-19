@@ -22,6 +22,13 @@ export default function AdminSignupPage() {
   const router = useRouter();
 
   const checkDatabaseTable = async () => {
+    const isPlaceholder = !process.env.NEXT_PUBLIC_SUPABASE_URL || 
+                          process.env.NEXT_PUBLIC_SUPABASE_URL.includes("placeholder-url-for-build");
+    if (isPlaceholder) {
+      setTableReady(false);
+      setCheckingTable(false);
+      return;
+    }
     setCheckingTable(true);
     try {
       const { error } = await supabase
@@ -56,6 +63,15 @@ export default function AdminSignupPage() {
     e.preventDefault();
     setLoading(true);
     setErrorMsg('');
+
+    const isPlaceholder = !process.env.NEXT_PUBLIC_SUPABASE_URL || 
+                          process.env.NEXT_PUBLIC_SUPABASE_URL.includes("placeholder-url-for-build");
+    if (isPlaceholder) {
+      setErrorMsg("Configuration Error: Supabase Environment Variables are missing in Vercel. Please add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to Vercel Settings.");
+      toast.error("Vercel configuration missing");
+      setLoading(false);
+      return;
+    }
 
     try {
       const cleanEmail = email.trim().toLowerCase();
