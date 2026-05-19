@@ -95,6 +95,14 @@ export default function AdminSignupPage() {
         .eq('email', cleanEmail)
         .maybeSingle();
 
+      if (inviteCheckError) {
+        console.warn("Could not check invited profiles.", inviteCheckError);
+        setErrorMsg(`Database error: ${inviteCheckError.message} (Code: ${inviteCheckError.code || 'UNKNOWN'})`);
+        toast.error(`Database error: ${inviteCheckError.message}`);
+        setLoading(false);
+        return;
+      }
+
       let isInvited = false;
       if (invitedProfile) {
         if (invitedProfile.auth_user_id) {
@@ -115,8 +123,8 @@ export default function AdminSignupPage() {
 
         if (adminCheckError) {
           console.warn("Could not check existing admins. Table might be missing.", adminCheckError);
-          setErrorMsg("Setup required: 'admin_profiles' table is missing from Supabase database.");
-          toast.error("Setup required: 'admin_profiles' table is missing from Supabase database. Please run the SQL schema first.");
+          setErrorMsg(`Database error: ${adminCheckError.message} (Code: ${adminCheckError.code || 'UNKNOWN'})`);
+          toast.error(`Database error: ${adminCheckError.message}`);
           setLoading(false);
           return;
         } else if (existingAdmins && existingAdmins.length > 0) {
