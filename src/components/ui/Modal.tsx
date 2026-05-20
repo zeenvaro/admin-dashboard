@@ -51,20 +51,20 @@ const Modal = ({ isOpen, onClose, title, children, className }: ModalProps) => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             className={cn(
-              'relative w-full max-w-lg bg-background rounded-card shadow-xl overflow-hidden',
+              'relative w-full max-w-lg bg-background rounded-card shadow-xl overflow-hidden max-h-[90vh] flex flex-col',
               className
             )}
           >
-            <div className="flex items-center justify-between p-6 border-b border-black/5">
+            <div className="flex items-center justify-between p-6 border-b border-black/5 shrink-0">
               {title && <h3 className="text-xl font-semibold text-dark">{title}</h3>}
               <button
                 onClick={onClose}
-                className="p-2 hover:bg-black/5 rounded-full transition-colors text-muted hover:text-dark"
+                className="p-2 hover:bg-black/5 rounded-full transition-colors text-muted hover:text-dark shrink-0"
               >
                 <X size={20} />
               </button>
             </div>
-            <div className="p-6">{children}</div>
+            <div className="p-6 overflow-y-auto flex-1">{children}</div>
           </motion.div>
         </div>
       )}
