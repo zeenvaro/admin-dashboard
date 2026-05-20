@@ -769,6 +769,17 @@ export async function getDashboardStats() {
     // If table doesn't exist (PGRST205) or other error, use fallback
     if (ordersError || !orders) {
       console.warn('Supabase orders fetch failed, using mock data:', ordersError);
+      
+      const generatedMockOrders = [...Array(100)].map((_, i) => {
+        const date = new Date();
+        date.setDate(date.getDate() - Math.floor(Math.random() * 30));
+        return {
+          total: Math.floor(Math.random() * 500) + 100,
+          created_at: date.toISOString(),
+          status: Math.random() > 0.15 ? 'delivered' : 'pending'
+        };
+      });
+
       return {
         revenue: 124500,
         ordersCount: 412,
@@ -776,13 +787,13 @@ export async function getDashboardStats() {
         conversionRate: 3.2,
         avgOrder: 302,
         recentSales: [
-          { date: '2024-05-07', amount: 12000 },
-          { date: '2024-05-08', amount: 15000 },
-          { date: '2024-05-09', amount: 11000 },
-          { date: '2024-05-10', amount: 18000 },
-          { date: '2024-05-11', amount: 14000 },
-          { date: '2024-05-12', amount: 19000 },
-          { date: '2024-05-13', amount: 21000 },
+          { date: '2026-05-14', amount: 12000 },
+          { date: '2026-05-15', amount: 15000 },
+          { date: '2026-05-16', amount: 11000 },
+          { date: '2026-05-17', amount: 18000 },
+          { date: '2026-05-18', amount: 14000 },
+          { date: '2026-05-19', amount: 19000 },
+          { date: '2026-05-20', amount: 21000 },
         ],
         recentOrders: MOCK_ORDERS,
         lowStock: MOCK_PRODUCTS.slice(0, 2),
@@ -790,7 +801,8 @@ export async function getDashboardStats() {
           { name: 'CALMA Ritual', quantity: 145 },
           { name: 'IMMUNO Ritual', quantity: 122 },
           { name: 'METABO Ritual', quantity: 98 }
-        ]
+        ],
+        orders: generatedMockOrders
       };
     }
 
@@ -857,7 +869,8 @@ export async function getDashboardStats() {
         { name: 'CALMA Ritual', quantity: 0 },
         { name: 'IMMUNO Ritual', quantity: 0 },
         { name: 'METABO Ritual', quantity: 0 }
-      ]
+      ],
+      orders: orders || []
     };
   } catch (err) {
     console.error('getDashboardStats critical failure, using fallback:', err);
