@@ -1733,4 +1733,58 @@ export async function trackOrderByNumberOrPhone(searchQuery: string) {
   }
 }
 
+export async function uploadProductImage(file: File): Promise<string> {
+  try {
+    const fileExt = file.name.split('.').pop();
+    const fileName = `${Math.random().toString(36).substring(2, 15)}_${Date.now()}.${fileExt}`;
+    const filePath = `products/${fileName}`;
+
+    // Try 'products' bucket
+    const { error } = await supabase.storage
+      .from('products')
+      .upload(filePath, file, {
+        cacheControl: '3600',
+        upsert: true
+      });
+
+    if (error) {
+      console.warn("Upload to 'products' bucket failed, trying 'images' bucket...", error);
+      const { error: errorImg } = await supabase.storage
+        .from('images')
+        .upload(filePath, file, {
+          cacheControl: '3600',
+          upsert: true
+        });
+
+      if (errorImg) {
+        throw errorImg;
+      }
+      
+      const { data: urlData } = supabase.storage
+        .from('images')
+        .getPublicUrl(filePath);
+        
+      return urlData.publicUrl;
+    }
+
+    const { data: urlData } = supabase.storage
+      .from('products')
+      .getPublicUrl(filePath);
+
+    return urlData.publicUrl;
+  } catch (err: any) {
+    console.error('Supabase storage upload failed, converting to Base64:', err);
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        resolve(reader.result as string);
+      };
+      reader.onerror = () => {
+        reject(new Error("Failed to read file for base64 fallback"));
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+}
+
 

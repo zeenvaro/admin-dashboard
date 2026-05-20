@@ -1,12 +1,12 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { getProducts, addProduct, updateProduct, deleteProduct } from '@/lib/db';
+import { getProducts, addProduct, updateProduct, deleteProduct, uploadProductImage } from '@/lib/db';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Modal } from '@/components/ui/Modal';
 import { Input } from '@/components/ui/Input';
-import { Plus, Edit2, Trash2, Package, Search } from 'lucide-react';
+import { Plus, Edit2, Trash2, Package, Search, UploadCloud, X, Loader2, Image as ImageIcon } from 'lucide-react';
 
 import { toast } from 'react-hot-toast';
 
@@ -17,6 +17,7 @@ export default function AdminProductsPage() {
   const [editingProduct, setEditingProduct] = useState<any>(null);
   const [activeTab, setActiveTab] = useState<'basic' | 'ar' | 'fr' | 'en' | 'details'>('basic');
   const [searchQuery, setSearchQuery] = useState('');
+  const [uploading, setUploading] = useState(false);
 
   const initialForm = {
     name_ar: '', name_fr: '', name_en: '',
@@ -32,6 +33,32 @@ export default function AdminProductsPage() {
   };
 
   const [formData, setFormData] = useState(initialForm);
+
+  async function handleImageUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      toast.error('Please select an image file');
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error('Image size must be less than 5MB');
+      return;
+    }
+
+    setUploading(true);
+    try {
+      const imageUrl = await uploadProductImage(file);
+      setFormData(prev => ({ ...prev, image: imageUrl }));
+      toast.success('Image uploaded successfully');
+    } catch (error) {
+      toast.error('Failed to upload image');
+    } finally {
+      setUploading(false);
+    }
+  }
 
   useEffect(() => {
     loadProducts();
@@ -253,9 +280,62 @@ export default function AdminProductsPage() {
                      <option value="archived">Archived</option>
                   </select>
                 </div>
-                <div className="space-y-2 md:col-span-2">
-                  <label className="text-xs font-bold text-dark uppercase tracking-widest">Image URL</label>
-                  <Input value={formData.image} onChange={e => setFormData({...formData, image: e.target.value})} className="h-12 rounded-xl" placeholder="/images/product.jpg" />
+                <div className="space-y-3 md:col-span-2">
+                  <label className="text-xs font-bold text-dark uppercase tracking-widest block">Product Image</label>
+                  
+                  {formData.image ? (
+                    <div className="relative group rounded-2xl overflow-hidden border border-gray-100 shadow-sm aspect-video bg-gray-50 flex items-center justify-center max-h-48">
+                      <img src={formData.image} alt="Product preview" className="w-full h-full object-contain" />
+                      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+                        <button
+                          type="button"
+                          onClick={() => setFormData(prev => ({ ...prev, image: '' }))}
+                          className="p-3 bg-red-600 hover:bg-red-700 text-white rounded-full transition-transform hover:scale-110 shadow-lg"
+                          title="Remove image"
+                        >
+                          <Trash2 size={18} />
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <label className="flex flex-col items-center justify-center border-2 border-dashed border-gray-200 hover:border-primary/50 rounded-2xl p-8 text-center cursor-pointer bg-gray-50/50 hover:bg-gray-50 transition-all group min-h-[160px]">
+                      {uploading ? (
+                        <div className="flex flex-col items-center gap-3">
+                          <Loader2 className="animate-spin text-primary" size={32} />
+                          <p className="text-xs text-muted font-bold tracking-widest uppercase">Uploading photo...</p>
+                        </div>
+                      ) : (
+                        <div className="flex flex-col items-center gap-2">
+                          <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-gray-400 border border-gray-100 shadow-sm group-hover:scale-105 transition-transform">
+                            <UploadCloud size={20} className="text-muted" />
+                          </div>
+                          <div className="space-y-1">
+                            <p className="text-xs font-bold text-dark uppercase tracking-wider">Click or drag image here</p>
+                            <p className="text-[10px] text-muted">Supports PNG, JPG, WEBP up to 5MB</p>
+                          </div>
+                        </div>
+                      )}
+                      <input 
+                        type="file" 
+                        accept="image/*" 
+                        onChange={handleImageUpload} 
+                        className="hidden" 
+                        disabled={uploading}
+                      />
+                    </label>
+                  )}
+                  
+                  <details className="text-[11px] text-muted cursor-pointer select-none">
+                    <summary className="hover:text-dark transition-colors font-bold uppercase tracking-wider">Or enter image URL manually</summary>
+                    <div className="mt-2 pt-1">
+                      <Input 
+                        value={formData.image} 
+                        onChange={e => setFormData({...formData, image: e.target.value})} 
+                        className="h-10 rounded-xl text-xs bg-white border-gray-200" 
+                        placeholder="e.g. https://example.com/product.jpg" 
+                      />
+                    </div>
+                  </details>
                 </div>
               </div>
             )}
