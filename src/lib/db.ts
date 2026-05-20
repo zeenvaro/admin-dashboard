@@ -4,14 +4,13 @@ import { logAdminAction } from './logAdminAction';
 import { addTimelineEvent } from './tracking';
 import { triggerAutomation } from './automations';
 
-// Mock data for fallbacks
-const MOCK_PRODUCTS = [
+
   { id: 'calma', slug: 'calma', name_en: 'CALMA Ritual', name_ar: 'طقوس كالما', name_fr: 'Rituel CALMA', price: 149, compare_price: 189, stock: 50, image: '/images/products/calma-jar-1.png', category: 'Wellness' },
   { id: 'immuno', slug: 'immuno', name_en: 'IMMUNO Ritual', name_ar: 'طقوس إيمونو', name_fr: 'Rituel IMMUNO', price: 149, compare_price: 189, stock: 30, image: '/images/products/immuno-jar.png', category: 'Wellness' },
   { id: 'metabo', slug: 'metabo', name_en: 'METABO Ritual', name_ar: 'طقوس ميتابو', name_fr: 'Rituel METABO', price: 159, compare_price: 199, stock: 15, image: '/images/products/metabo-jar.png', category: 'Energy' },
 ];
 
-const MOCK_ORDERS = [
+
   { 
     id: 'ord123', 
     customer_name: 'Ahmed Alami', 
@@ -547,44 +546,6 @@ export async function initializeShippingData() {
   }
 }
 
-const DEFAULT_PAYMENT_METHODS = [
-  {
-    id: 'cod', slug: 'cod',
-    name_en: 'Cash on Delivery', name_fr: 'Paiement à la Livraison', name_ar: 'الدفع عند الاستلام',
-    description_en: 'Pay with cash when you receive your order.', description_fr: 'Payez en espèces à la livraison.', description_ar: 'ادفع نقداً عند استلام طلبك.',
-    instructions_en: 'Please have the exact amount ready for the delivery person.', instructions_fr: 'Veuillez préparer le montant exact pour le livreur.', instructions_ar: 'يرجى تحضير المبلغ المطلوب عند التسليم.',
-    active: true, display_order: 1, fee: 0
-  },
-  {
-    id: 'cashplus', slug: 'cashplus',
-    name_en: 'Cash Plus', name_fr: 'Cash Plus', name_ar: 'كاش بلوس',
-    description_en: 'Pay at any Cash Plus agency.', description_fr: 'Payez dans une agence Cash Plus.', description_ar: 'ادفع في أي وكالة كاش بلوس.',
-    instructions_en: 'Send the amount to our account and share the receipt on WhatsApp.', instructions_fr: 'Envoyez le montant et partagez le reçu sur WhatsApp.', instructions_ar: 'أرسل المبلغ وشارك الإيصال عبر واتساب.',
-    active: true, display_order: 2, fee: 0
-  },
-  {
-    id: 'wafacash', slug: 'wafacash',
-    name_en: 'Wafacash', name_fr: 'Wafacash', name_ar: 'وفاكاش',
-    description_en: 'Pay at any Wafacash agency.', description_fr: 'Payez dans une agence Wafacash.', description_ar: 'ادفع في أي وكالة وفاكاش.',
-    instructions_en: 'Transfer the amount to our Wafacash account and send us the confirmation on WhatsApp.', instructions_fr: 'Transférez et envoyez-nous la confirmation sur WhatsApp.', instructions_ar: 'قم بالتحويل وأرسل لنا التأكيد عبر واتساب.',
-    active: true, display_order: 3, fee: 0
-  },
-  {
-    id: 'baridcash', slug: 'baridcash',
-    name_en: 'Barid Cash', name_fr: 'Barid Cash', name_ar: 'بريد كاش',
-    description_en: 'Pay at any Barid Cash (La Poste) agency.', description_fr: 'Payez dans une agence Barid Cash.', description_ar: 'ادفع في أي وكالة بريد كاش.',
-    instructions_en: 'Transfer the amount to our Barid Cash account and send confirmation on WhatsApp.', instructions_fr: 'Transférez le montant et confirmez sur WhatsApp.', instructions_ar: 'قم بالتحويل وأرسل التأكيد عبر واتساب.',
-    active: true, display_order: 4, fee: 0
-  },
-  {
-    id: 'card', slug: 'card',
-    name_en: 'Credit / Debit Card', name_fr: 'Carte Bancaire', name_ar: 'بطاقة بنكية',
-    description_en: 'Secure online payment via card.', description_fr: 'Paiement sécurisé par carte.', description_ar: 'دفع آمن عبر البطاقة البنكية.',
-    instructions_en: 'You will be redirected to a secure payment gateway to complete your payment.', instructions_fr: 'Vous serez redirigé vers une passerelle de paiement sécurisée.', instructions_ar: 'سيتم توجيهك إلى بوابة دفع آمنة لإتمام عملية الدفع.',
-    active: true, display_order: 5, fee: 0
-  },
-];
-
 export async function getPaymentMethods() {
   try {
     const { data, error } = await supabase
@@ -593,13 +554,12 @@ export async function getPaymentMethods() {
       .order('display_order', { ascending: true });
     
     if (error || !data || data.length === 0) {
-      console.warn('Supabase payment_methods unavailable, using defaults.');
-      return DEFAULT_PAYMENT_METHODS;
+      return [];
     }
     return data;
   } catch (err) {
-    console.error('getPaymentMethods failed, using defaults:', err);
-    return DEFAULT_PAYMENT_METHODS;
+    console.error('getPaymentMethods failed:', err);
+    return [];
   }
 }
 
@@ -635,184 +595,15 @@ export async function getPaymentSettings() {
   }
 }
 
-
-
-export async function initializePaymentMethods() {
-  const methods = [
-    { 
-      slug: 'cod', 
-      name_en: 'Cash on Delivery', 
-      name_fr: 'Paiement à la Livraison', 
-      name_ar: 'الدفع عند الاستلام',
-      description_en: 'Pay with cash when you receive your order.',
-      description_fr: 'Payez en espèces à la livraison de votre commande.',
-      description_ar: 'ادفع نقداً عند استلام طلبك.',
-      instructions_en: 'Please have the exact amount ready for the delivery person.',
-      instructions_fr: 'Veuillez préparer le montant exact pour le livreur.',
-      instructions_ar: 'يرجى تحضير المبلغ المطلوب عند التسليم.',
-      active: true,
-      display_order: 1,
-      fee: 0
-    },
-    { 
-      slug: 'card', 
-      name_en: 'Credit/Debit Card', 
-      name_fr: 'Carte Bancaire', 
-      name_ar: 'بطاقة بنكية',
-      description_en: 'Secure payment via credit or debit card.',
-      description_fr: 'Paiement sécurisé par carte bancaire.',
-      description_ar: 'دفع آمن عبر البطاقة البنكية.',
-      instructions_en: 'Redirecting to secure payment gateway...',
-      instructions_fr: 'Redirection vers la passerelle de paiement sécurisée...',
-      instructions_ar: 'جاري التحويل إلى بوابة الدفع الآمنة...',
-      active: true,
-      display_order: 2,
-      fee: 0
-    },
-    { 
-      slug: 'paypal', 
-      name_en: 'PayPal', 
-      name_fr: 'PayPal', 
-      name_ar: 'بايبال',
-      description_en: 'Fast and secure payment via PayPal.',
-      description_fr: 'Paiement rapide et sécurisé via PayPal.',
-      description_ar: 'دفع سريع وآمن عبر بايبال.',
-      instructions_en: 'Log in to your PayPal account to complete the payment.',
-      instructions_fr: 'Connectez-vous à votre compte PayPal pour finaliser le paiement.',
-      instructions_ar: 'سجل الدخول إلى حساب بايبال الخاص بك لإكمال الدفع.',
-      active: true,
-      display_order: 3,
-      fee: 0
-    },
-    { 
-      slug: 'cashplus', 
-      name_en: 'Cash Plus', 
-      name_fr: 'Cash Plus', 
-      name_ar: 'كاش بلوس',
-      description_en: 'Pay at any Cash Plus agency.',
-      description_fr: 'Payez dans n\'importe quelle agence Cash Plus.',
-      description_ar: 'ادفع في أي وكالة كاش بلوس.',
-      instructions_en: 'Please send the amount to our account and share the receipt on WhatsApp.',
-      instructions_fr: 'Veuillez envoyer le montant à notre compte et partager le reçu sur WhatsApp.',
-      instructions_ar: 'يرجى إرسال المبلغ إلى حسابنا ومشاركة الإيصال عبر واتساب.',
-      active: true,
-      display_order: 4,
-      fee: 0
-    },
-    { 
-      slug: 'wafacash', 
-      name_en: 'Wafacash', 
-      name_fr: 'Wafacash', 
-      name_ar: 'وفاكاش',
-      description_en: 'Pay at any Wafacash agency.',
-      description_fr: 'Payez dans n\'importe quelle agence Wafacash.',
-      description_ar: 'ادفع في أي وكالة وفاكاش.',
-      instructions_en: 'Transfer the amount to our Wafacash account.',
-      instructions_fr: 'Transférez le montant sur notre compte Wafacash.',
-      instructions_ar: 'قم بتحويل المبلغ إلى حساب وفاكاش الخاص بنا.',
-      active: true,
-      display_order: 5,
-      fee: 0
-    },
-    { 
-      slug: 'baridcash', 
-      name_en: 'Barid Cash', 
-      name_fr: 'Barid Cash', 
-      name_ar: 'بريد كاش',
-      description_en: 'Pay at any Barid Cash agency.',
-      description_fr: 'Payez dans n\'importe quelle agence Barid Cash.',
-      description_ar: 'ادفع في أي وكالة بريد كاش.',
-      instructions_en: 'Transfer the amount to our Barid Cash account.',
-      instructions_fr: 'Transférez le montant sur notre compte Barid Cash.',
-      instructions_ar: 'قم بتحويل المبلغ إلى حساب بريد كاش الخاص بنا.',
-      active: true,
-      display_order: 6,
-      fee: 0
-    },
-    { 
-      slug: 'transfer', 
-      name_en: 'Bank Transfer', 
-      name_fr: 'Virement Bancaire', 
-      name_ar: 'تحويل بنكي',
-      description_en: 'Transfer directly to our bank account.',
-      description_fr: 'Virement direct sur notre compte bancaire.',
-      description_ar: 'تحويل مباشر إلى حسابنا البنكي.',
-      instructions_en: 'Bank: CIH BANK\nRIB: 1234 5678 9012 3456 7890 123\nAccount Holder: ZEENVARO SARL',
-      instructions_fr: 'Banque : CIH BANK\nRIB : 1234 5678 9012 3456 7890 123\nTitulaire : ZEENVARO SARL',
-      instructions_ar: 'البنك: CIH BANK\nرقم الحساب: 1234 5678 9012 3456 7890 123\nاسم الحساب: ZEENVARO SARL',
-      active: true,
-      display_order: 7,
-      fee: 0
-    }
-  ];
-
-  try {
-    const { error } = await supabase
-      .from('payment_methods')
-      .upsert(methods, { onConflict: 'slug' });
-    
-    if (error) throw error;
-
-    logAdminAction({
-      module: 'system',
-      action: 'initialize_payments',
-      description: 'Initialized the fintech payment system with default methods',
-      severity: 'critical'
-    });
-
-    return true;
-  } catch (err) {
-    console.error('initializePaymentMethods failed:', err);
-    throw err;
-  }
-}
-
 export async function getDashboardStats() {
   try {
-    // Check if we should use mock data (e.g. if tables are missing)
     const { data: orders, error: ordersError } = await supabase
       .from('orders')
       .select('total, created_at, status')
       .neq('status', 'cancelled');
 
-    // If table doesn't exist (PGRST205) or other error, use fallback
     if (ordersError || !orders) {
-      console.warn('Supabase orders fetch failed, using mock data:', ordersError);
-      
-      const generatedMockOrders = [...Array(100)].map((_, i) => {
-        const date = new Date();
-        date.setDate(date.getDate() - Math.floor(Math.random() * 30));
-        return {
-          total: Math.floor(Math.random() * 500) + 100,
-          created_at: date.toISOString(),
-          status: Math.random() > 0.15 ? 'delivered' : 'pending'
-        };
-      });
-
-      return {
-        revenue: 124500,
-        ordersCount: 412,
-        customersCount: 385,
-        conversionRate: 3.2,
-        avgOrder: 302,
-        recentSales: [
-          { date: '2026-05-14', amount: 12000 },
-          { date: '2026-05-15', amount: 15000 },
-          { date: '2026-05-16', amount: 11000 },
-          { date: '2026-05-17', amount: 18000 },
-          { date: '2026-05-18', amount: 14000 },
-          { date: '2026-05-19', amount: 19000 },
-          { date: '2026-05-20', amount: 21000 },
-        ],
-        recentOrders: MOCK_ORDERS,
-        lowStock: MOCK_PRODUCTS.slice(0, 2),
-        bestSellers: [
-          { name: 'CALMA Ritual', quantity: 145 },
-          { name: 'IMMUNO Ritual', quantity: 122 },
-          { name: 'METABO Ritual', quantity: 98 }
-        ],
-        orders: generatedMockOrders
-      };
+      throw ordersError;
     }
 
     const totalRevenue = orders?.reduce((acc, order) => acc + (order.total || 0), 0) || 0;
@@ -872,34 +663,19 @@ export async function getDashboardStats() {
       conversionRate: 3.2,
       avgOrder: avgOrderValue,
       recentSales: dailyRevenue,
-      recentOrders: recentOrders || MOCK_ORDERS,
+      recentOrders: recentOrders || [],
       lowStock: lowStock || [],
-      bestSellers: bestSellers.length > 0 ? bestSellers : [
-        { name: 'CALMA Ritual', quantity: 0 },
-        { name: 'IMMUNO Ritual', quantity: 0 },
-        { name: 'METABO Ritual', quantity: 0 }
-      ],
+      bestSellers: bestSellers.length > 0 ? bestSellers : [],
       orders: orders || []
     };
   } catch (err) {
-    console.error('getDashboardStats critical failure, using fallback:', err);
-    return {
-      revenue: 0,
-      ordersCount: 0,
-      customersCount: 0,
-      conversionRate: 0,
-      avgOrder: 0,
-      recentSales: [],
-      recentOrders: MOCK_ORDERS,
-      lowStock: [],
-      bestSellers: []
-    };
+    console.error('getDashboardStats failure:', err);
+    return null;
   }
 }
 
 export async function addProduct(product: any) {
   try {
-    // Filter product payload to only keep columns that exist in the database table
     const allowedKeys = ['id', 'slug', 'name_en', 'name_ar', 'name_fr', 'price', 'compare_price', 'stock', 'image', 'category'];
     const filteredProduct: any = {};
     allowedKeys.forEach(key => {
@@ -908,7 +684,6 @@ export async function addProduct(product: any) {
       }
     });
 
-    // Fallback to slug if ID is not provided
     if (!filteredProduct.id && filteredProduct.slug) {
       filteredProduct.id = filteredProduct.slug;
     }
@@ -936,7 +711,6 @@ export async function addProduct(product: any) {
 
 export async function updateProduct(id: string, product: any) {
   try {
-    // Filter product payload to only keep columns that exist in the database table
     const allowedKeys = ['id', 'slug', 'name_en', 'name_ar', 'name_fr', 'price', 'compare_price', 'stock', 'image', 'category'];
     const filteredProduct: any = {};
     allowedKeys.forEach(key => {
@@ -999,7 +773,6 @@ export async function updateOrderWorkflow(
   changedBy: string = 'system'
 ) {
   try {
-    // 1. Get current order state
     const { data: order, error: fetchError } = await supabase
       .from('orders')
       .select('*')
@@ -1013,34 +786,28 @@ export async function updateOrderWorkflow(
     const nextUpdates: any = { ...updates };
     const notes: string[] = [];
 
-    // 2. Apply cascade rules
-    // Rule A: Payment status becomes paid -> order status confirmed & shipping preparing
+    // Apply cascade rules
     if (updates.payment_status === 'paid' && order.payment_status !== 'paid') {
       nextUpdates.status = 'confirmed';
       nextUpdates.shipping_status = 'preparing';
       notes.push('Payment confirmed: Order confirmed and shipping status set to preparing.');
     }
 
-    // Rule B: Tracking number added -> shipping status shipped
     if (updates.tracking_number && updates.tracking_number !== order.tracking_number && (!updates.shipping_status || updates.shipping_status !== 'shipped')) {
       nextUpdates.shipping_status = 'shipped';
       notes.push(`Tracking number added (${updates.tracking_number}): Shipping status set to shipped.`);
     }
 
-    // Rule C: Shipping status changes to shipped
     if (nextUpdates.shipping_status === 'shipped' && order.shipping_status !== 'shipped') {
-      // Keep or update status if needed
       notes.push('Shipping status set to shipped.');
     }
 
-    // Rule D: Shipping status changes to delivered -> order status delivered & payment_status paid
     if (nextUpdates.shipping_status === 'delivered' && order.shipping_status !== 'delivered') {
       nextUpdates.status = 'delivered';
       nextUpdates.payment_status = 'paid';
       notes.push('Shipping status set to delivered: Order status completed and payment status set to paid.');
     }
 
-    // Default note if empty
     if (notes.length === 0) {
       if (updates.status && updates.status !== order.status) {
         notes.push(`Status updated from ${order.status} to ${updates.status}.`);
@@ -1053,7 +820,6 @@ export async function updateOrderWorkflow(
       }
     }
 
-    // 3. Update orders table
     const { error: updateError } = await supabase
       .from('orders')
       .update(nextUpdates)
@@ -1061,7 +827,6 @@ export async function updateOrderWorkflow(
     
     if (updateError) throw updateError;
 
-    // 4. Log in order_status_history
     try {
       await supabase.from('order_status_history').insert([{
         order_id: id,
@@ -1071,17 +836,15 @@ export async function updateOrderWorkflow(
         note: notes.join(' ')
       }]);
     } catch (historyErr) {
-      console.warn('Logging to order_status_history failed (non-blocking):', historyErr);
+      console.warn('Logging to order_status_history failed:', historyErr);
     }
 
-    // 5. Log timeline event
     try {
       await addTimelineEvent(id, nextUpdates.status || order.status, notes.join(' '));
     } catch (timelineErr) {
-      console.warn('Timeline event logging failed (non-blocking):', timelineErr);
+      console.warn('Timeline event logging failed:', timelineErr);
     }
 
-    // 6. Log admin action
     try {
       logAdminAction({
         module: 'orders',
@@ -1091,54 +854,24 @@ export async function updateOrderWorkflow(
         metadata: { orderId: id, updates: nextUpdates }
       });
     } catch (adminActionErr) {
-      console.warn('Admin action logging failed (non-blocking):', adminActionErr);
+      console.warn('Admin action logging failed:', adminActionErr);
     }
 
-    // 7. Trigger follow-up automation workflows (non-blocking)
     try {
-      // If payment status changed to paid
       if (nextUpdates.payment_status === 'paid' && order.payment_status !== 'paid') {
         triggerAutomation('payment_confirmed', { orderId: id });
       }
-      // If shipping status changed to shipped
       if (nextUpdates.shipping_status === 'shipped' && order.shipping_status !== 'shipped') {
         triggerAutomation('shipping_shipped', { orderId: id });
       }
-      // If shipping status changed to delivered
       if (nextUpdates.shipping_status === 'delivered' && order.shipping_status !== 'delivered') {
         triggerAutomation('shipping_delivered', { orderId: id });
       }
-      // If status changed to preparing/confirmed manually and wasn't sent yet
       if (nextUpdates.status === 'confirmed' && order.status !== 'confirmed') {
         triggerAutomation('payment_confirmed', { orderId: id });
       }
-      // If order cancelled
-      if (nextUpdates.status === 'cancelled' && order.status !== 'cancelled') {
-        await supabase.from('automation_logs').insert([{
-          type: 'status',
-          order_id: id,
-          status: 'success',
-          message: `Order #${id.slice(0, 8)} cancelled. All follow-up reminder automations stopped.`,
-        }]);
-      }
     } catch (waErr) {
       console.error('Triggering follow-up automations failed:', waErr);
-    }
-
-    // 8. Recalculate customer segments if customer exists
-    if (order.customer_email || order.customer_phone) {
-      try {
-        const { data: customer } = await supabase
-          .from('customers')
-          .select('id')
-          .or(`email.eq.${order.customer_email || 'none'},phone.eq.${order.customer_phone || 'none'}`)
-          .single();
-        if (customer) {
-          await supabase.from('customers').update({ id: customer.id }).eq('id', customer.id);
-        }
-      } catch (custErr) {
-        console.warn('Failed to trigger customer segments sync (non-blocking):', custErr);
-      }
     }
 
     return true;
@@ -1168,13 +901,11 @@ export async function getBundles() {
       .select('*, bundle_items(product_id, quantity, products(*))')
       .order('created_at', { ascending: false });
     
-    if (error || !data || data.length === 0) {
-      return MOCK_BUNDLES;
-    }
-    return data;
+    if (error) throw error;
+    return data || [];
   } catch (err) {
-    console.error('getBundles failed, using mocks:', err);
-    return MOCK_BUNDLES;
+    console.error('getBundles failed:', err);
+    return [];
   }
 }
 
@@ -1186,12 +917,10 @@ export async function getBundleBySlug(slug: string) {
       .eq('slug', slug)
       .single();
 
-    if (error || !data) {
-      return MOCK_BUNDLES.find(b => b.slug === slug) || null;
-    }
+    if (error) throw error;
     return data;
   } catch (err) {
-    return MOCK_BUNDLES.find(b => b.slug === slug) || null;
+    return null;
   }
 }
 
@@ -1241,7 +970,6 @@ export async function updateBundle(id: string, bundleData: any, items: any[]) {
       .single();
     if (error) throw error;
 
-    // Delete existing items
     await supabase.from('bundle_items').delete().eq('bundle_id', id);
 
     if (items && items.length > 0) {
@@ -1272,8 +1000,7 @@ export async function deleteBundle(id: string) {
   try {
     const { error } = await supabase
       .from('bundles')
-      .delete()
-      .eq('id', id);
+      .delete().eq('id', id);
     if (error) throw error;
     logAdminAction({
       module: 'bundles',
@@ -1288,8 +1015,6 @@ export async function deleteBundle(id: string) {
     throw err;
   }
 }
-
-
 
 // CUSTOMERS
 export async function getCustomers() {
@@ -1315,13 +1040,11 @@ export async function getReviews(productId?: string) {
     }
     const { data, error } = await query.order('created_at', { ascending: false });
     
-    if (error || !data || data.length === 0) {
-      return MOCK_REVIEWS;
-    }
-    return data;
+    if (error) throw error;
+    return data || [];
   } catch (err) {
-    console.error('getReviews failed, using mocks:', err);
-    return MOCK_REVIEWS;
+    console.error('getReviews failed:', err);
+    return [];
   }
 }
 
@@ -1422,8 +1145,6 @@ export async function deleteBlogPost(id: string) {
   }
 }
 
-
-
 export async function validateCoupon(code: string, orderTotal: number) {
   try {
     const { data: coupon, error } = await supabase
@@ -1467,7 +1188,6 @@ export async function getAnalytics() {
     const { data: orderItems, error: itemsError } = await supabase.from('order_items').select('*');
     if (itemsError) throw itemsError;
 
-    // Decoupled fetch to map categories and names manually (avoiding schema FK join errors)
     const { data: productsList, error: productsError } = await supabase.from('products').select('id, name_en, category');
     const productMap: Record<string, { name_en: string, category: string }> = {};
     if (!productsError && productsList) {
@@ -1479,12 +1199,10 @@ export async function getAnalytics() {
     const { data: customers, error: customersError } = await supabase.from('customers').select('*');
     if (customersError) throw customersError;
 
-    // Sales Analytics
     const validOrders = (orders || []).filter(o => o.status !== 'cancelled');
     const totalRevenue = validOrders.reduce((sum, o) => sum + (o.total || 0), 0);
     const averageOrderValue = validOrders.length > 0 ? totalRevenue / validOrders.length : 0;
 
-    // Product Analytics
     const productSales: Record<string, { count: number, revenue: number, name: string, category: string }> = {};
     const categories: Record<string, number> = {};
 
@@ -1506,15 +1224,7 @@ export async function getAnalytics() {
       .slice(0, 5);
 
     let categoryDistribution = Object.entries(categories).map(([name, value]) => ({ name, value }));
-    if (categoryDistribution.length === 0) {
-      categoryDistribution = [
-        { name: 'Wellness', value: 45 },
-        { name: 'Energy', value: 30 },
-        { name: 'Sleep', value: 25 }
-      ];
-    }
 
-    // Sales Trend (last 7 days)
     const salesTrend: { date: string, revenue: number, orders: number }[] = [];
     const today = new Date();
     for (let i = 6; i >= 0; i--) {
@@ -1533,18 +1243,6 @@ export async function getAnalytics() {
       }
     });
 
-    // Fallback to high-quality premium mock trend data if there are insufficient points
-    const hasEnoughData = validOrders.length >= 3;
-    if (!hasEnoughData) {
-      const mockRevenues = [1200, 1850, 1490, 2400, 2150, 3100, 2800];
-      const mockOrdersCount = [5, 8, 6, 11, 9, 13, 12];
-      salesTrend.forEach((t, index) => {
-        t.revenue = mockRevenues[index];
-        t.orders = mockOrdersCount[index];
-      });
-    }
-
-    // Customer Analytics
     const newCustomers = (customers || []).filter(c => {
       const d = new Date(c.created_at);
       const thirtyDaysAgo = new Date();
@@ -1553,90 +1251,6 @@ export async function getAnalytics() {
     }).length;
 
     const repeatCustomers = (customers || []).filter(c => (c.total_orders || 0) > 1).length;
-
-    // Traffic Analytics
-    const { data: trafficData, error: trafficError } = await supabase.from('store_traffic').select('*');
-    
-    const defaultChannels = [
-      { name: 'Facebook / Meta', source: 'facebook', revenue: 0, orders: 0, visitors: 0 },
-      { name: 'Google', source: 'google', revenue: 0, orders: 0, visitors: 0 },
-      { name: 'TikTok', source: 'tiktok', revenue: 0, orders: 0, visitors: 0 },
-      { name: 'Snapchat', source: 'snapchat', revenue: 0, orders: 0, visitors: 0 },
-      { name: 'X / Twitter', source: 'twitter', revenue: 0, orders: 0, visitors: 0 },
-      { name: 'YouTube', source: 'youtube', revenue: 0, orders: 0, visitors: 0 },
-      { name: 'LinkedIn', source: 'linkedin', revenue: 0, orders: 0, visitors: 0 },
-      { name: 'WhatsApp', source: 'whatsapp', revenue: 0, orders: 0, visitors: 0 },
-      { name: 'Email', source: 'email', revenue: 0, orders: 0, visitors: 0 },
-      { name: 'Organic Search', source: 'organic', revenue: 0, orders: 0, visitors: 0 },
-      { name: 'Referral', source: 'referral', revenue: 0, orders: 0, visitors: 0 },
-      { name: 'Direct', source: 'direct', revenue: 0, orders: 0, visitors: 0 },
-      { name: 'Unknown', source: 'unknown', revenue: 0, orders: 0, visitors: 0 }
-    ];
-
-    const trafficMap: Record<string, typeof defaultChannels[0]> = {};
-    defaultChannels.forEach(c => trafficMap[c.source] = { ...c });
-
-    if (!trafficError && trafficData) {
-      trafficData.forEach(t => {
-        let channel = 'unknown';
-        const s = (t.utm_source || '').toLowerCase();
-        const m = (t.utm_medium || '').toLowerCase();
-        const r = (t.referrer || '').toLowerCase();
-
-        if (s.includes('facebook') || s.includes('fb') || s.includes('ig') || s.includes('instagram')) channel = 'facebook';
-        else if (s.includes('google') || s.includes('gads')) channel = 'google';
-        else if (s.includes('tiktok')) channel = 'tiktok';
-        else if (s.includes('snapchat')) channel = 'snapchat';
-        else if (s.includes('twitter') || s.includes('x')) channel = 'twitter';
-        else if (s.includes('youtube')) channel = 'youtube';
-        else if (s.includes('linkedin')) channel = 'linkedin';
-        else if (s.includes('whatsapp') || m.includes('whatsapp')) channel = 'whatsapp';
-        else if (s.includes('email') || m.includes('email')) channel = 'email';
-        else if (m === 'organic' || r.includes('google.com') || r.includes('bing.com')) channel = 'organic';
-        else if (r) channel = 'referral';
-        else channel = 'direct';
-
-        if (trafficMap[channel]) {
-          trafficMap[channel].visitors += 1;
-        }
-      });
-    }
-
-    validOrders.forEach(o => {
-      let channel = 'unknown';
-      if (o.session_id && trafficData) {
-        const trafficHit = trafficData.find(t => t.session_id === o.session_id);
-        if (trafficHit) {
-          const s = (trafficHit.utm_source || '').toLowerCase();
-          const m = (trafficHit.utm_medium || '').toLowerCase();
-          const r = (trafficHit.referrer || '').toLowerCase();
-
-          if (s.includes('facebook') || s.includes('fb') || s.includes('ig') || s.includes('instagram')) channel = 'facebook';
-          else if (s.includes('google') || s.includes('gads')) channel = 'google';
-          else if (s.includes('tiktok')) channel = 'tiktok';
-          else if (s.includes('snapchat')) channel = 'snapchat';
-          else if (s.includes('twitter') || s.includes('x')) channel = 'twitter';
-          else if (s.includes('youtube')) channel = 'youtube';
-          else if (s.includes('linkedin')) channel = 'linkedin';
-          else if (s.includes('whatsapp') || m.includes('whatsapp')) channel = 'whatsapp';
-          else if (s.includes('email') || m.includes('email')) channel = 'email';
-          else if (m === 'organic' || r.includes('google.com') || r.includes('bing.com')) channel = 'organic';
-          else if (r) channel = 'referral';
-          else channel = 'direct';
-        } else {
-           channel = 'direct';
-        }
-      } else {
-         channel = 'unknown';
-      }
-
-      if (trafficMap[channel]) {
-        trafficMap[channel].orders += 1;
-        trafficMap[channel].revenue += o.total || 0;
-      }
-    });
-
-    const trafficSources = Object.values(trafficMap).sort((a, b) => b.revenue - a.revenue || b.visitors - a.visitors);
 
     return {
       sales: {
@@ -1654,7 +1268,6 @@ export async function getAnalytics() {
         repeatCustomers,
         repeatRate: customers && customers.length > 0 ? (repeatCustomers / customers.length) * 100 : 0
       },
-      trafficSources,
       salesTrend
     };
   } catch (err) {
@@ -1692,41 +1305,10 @@ export async function getCurrentAdminProfile() {
       .eq('auth_user_id', user.id)
       .single();
     
-    if (error) {
-      // If no profile exists, try to initialize it
-      return await initializeCurrentAdminProfile(user);
-    }
+    if (error) return null;
     return data;
   } catch (err) {
     console.error('getCurrentAdminProfile failed:', err);
-    return null;
-  }
-}
-
-async function initializeCurrentAdminProfile(user: any) {
-  try {
-    // Check if any admin exists
-    const { count } = await supabase.from('admin_profiles').select('*', { count: 'exact', head: true });
-    
-    const profile = {
-      auth_user_id: user.id,
-      full_name: user.user_metadata?.full_name || user.email?.split('@')[0] || 'Admin',
-      email: user.email,
-      role: count === 0 ? 'super_admin' : 'viewer', // First user is super_admin
-      status: 'active',
-      last_login: new Date().toISOString()
-    };
-
-    const { data, error } = await supabase
-      .from('admin_profiles')
-      .upsert([profile])
-      .select()
-      .single();
-    
-    if (error) throw error;
-    return data;
-  } catch (err) {
-    console.error('initializeCurrentAdminProfile failed:', err);
     return null;
   }
 }
