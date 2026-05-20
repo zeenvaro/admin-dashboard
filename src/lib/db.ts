@@ -1,4 +1,4 @@
-import { supabase } from './supabase';
+import { supabase, supabaseUrl } from './supabase';
 export { supabase };
 import { logAdminAction } from './logAdminAction';
 import { addTimelineEvent } from './tracking';
@@ -127,11 +127,20 @@ export async function getProducts() {
     if (error || !data || data.length === 0) {
       return MOCK_PRODUCTS;
     }
-    return data;
+    // Convert relative image paths to absolute URLs
+    const products = data.map(p => ({
+      ...p,
+      image: p.image && !p.image.startsWith('http')
+        ? `${supabaseUrl}/storage/v1/object/public/${p.image}`
+        : p.image
+    }));
+    return products;
   } catch (err) {
     return MOCK_PRODUCTS;
   }
 }
+
+import { supabase, supabaseUrl } from './supabase';
 
 export async function getProductBySlug(slug: string) {
   try {
@@ -142,11 +151,23 @@ export async function getProductBySlug(slug: string) {
       .single();
 
     if (error || !data) {
-      return MOCK_PRODUCTS.find(p => p.slug === slug) || null;
+      const fallback = MOCK_PRODUCTS.find(p => p.slug === slug) || null;
+      if (fallback && fallback.image && !fallback.image.startsWith('http')) {
+        fallback.image = `${supabaseUrl}/storage/v1/object/public/${fallback.image}`;
+      }
+      return fallback;
+    }
+    // Ensure product.image is a full URL if stored as a path
+    if (data.image && !data.image.startsWith('http')) {
+      data.image = `${supabaseUrl}/storage/v1/object/public/${data.image}`;
     }
     return data;
   } catch (err) {
-    return MOCK_PRODUCTS.find(p => p.slug === slug) || null;
+    const fallback = MOCK_PRODUCTS.find(p => p.slug === slug) || null;
+    if (fallback && fallback.image && !fallback.image.startsWith('http')) {
+      fallback.image = `${supabaseUrl}/storage/v1/object/public/${fallback.image}`;
+    }
+    return fallback;
   }
 }
 
@@ -1171,7 +1192,23 @@ export async function getBundles() {
     if (error || !data || data.length === 0) {
       return MOCK_BUNDLES;
     }
-    return data;
+    // Ensure absolute URLs for bundle images and nested product images
+    const bundles = data.map(b => ({
+      ...b,
+      image: b.image && !b.image.startsWith('http')
+        ? `${supabaseUrl}/storage/v1/object/public/${b.image}`
+        : b.image,
+      bundle_items: b.bundle_items?.map(item => ({
+        ...item,
+        products: {
+          ...item.products,
+          image: item.products?.image && !item.products.image.startsWith('http')
+            ? `${supabaseUrl}/storage/v1/object/public/${item.products.image}`
+            : item.products?.image
+        }
+      }))
+    }));
+    return bundles;
   } catch (err) {
     console.error('getBundles failed, using mocks:', err);
     return MOCK_BUNDLES;
@@ -1189,7 +1226,23 @@ export async function getBundleBySlug(slug: string) {
     if (error || !data) {
       return MOCK_BUNDLES.find(b => b.slug === slug) || null;
     }
-    return data;
+    // Ensure absolute URLs for bundle image and nested product images
+    const bundle = {
+      ...data,
+      image: data.image && !data.image.startsWith('http')
+        ? `${supabaseUrl}/storage/v1/object/public/${data.image}`
+        : data.image,
+      bundle_items: data.bundle_items?.map(item => ({
+        ...item,
+        products: {
+          ...item.products,
+          image: item.products?.image && !item.products.image.startsWith('http')
+            ? `${supabaseUrl}/storage/v1/object/public/${item.products.image}`
+            : item.products?.image
+        }
+      }))
+    };
+    return bundle;
   } catch (err) {
     return MOCK_BUNDLES.find(b => b.slug === slug) || null;
   }

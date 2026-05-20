@@ -12,13 +12,8 @@ node_modules/
 # Cypress artifacts
 .cypress/
 # Log files
-*.png
-*.svg
-public/**
+
 
 # Vercel generated folder
 .vercel/
 # Large static assets (adjust as needed)
-public/images/
-public/uploads/
-public/static/
