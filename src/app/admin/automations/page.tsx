@@ -566,7 +566,7 @@ export default function AutomationsDashboardPage() {
                 </Card>
 
                 {/* Template Studio Card */}
-                <Card className="p-8 space-y-6">
+                <Card className={`${styles.glassCard} p-8 space-y-6`}>
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-50 pb-4">
                     <div className="flex items-center gap-3">
                       <div className="p-2.5 bg-primary/10 text-primary rounded-xl">
@@ -964,7 +964,7 @@ export default function AutomationsDashboardPage() {
                   { title: 'Package Delivered', desc: 'Triggered when shipping status is set to delivered. Sets status = delivered and payment_status = paid (completing COD orders). Triggers Delivered Follow-up.' },
                   { title: 'Order Cancelled', desc: 'Triggered when status is set to cancelled. Stops all upcoming automated workflow reminders and abandoned cart recovery scripts.' }
                 ].map((rule, idx) => (
-                  <Card key={idx} className="p-6 space-y-2 border-l-4 border-l-primary">
+                  <Card key={idx} className={`${styles.glassCard} p-6 space-y-2 border-l-4 border-l-primary`}>
                     <h3 className="font-heading font-bold text-primary">{rule.title}</h3>
                     <p className="text-xs text-muted leading-relaxed font-medium">{rule.desc}</p>
                   </Card>
@@ -1087,7 +1087,7 @@ export default function AutomationsDashboardPage() {
               </div>
 
               {/* Rules description Card */}
-              <Card className="p-8 space-y-6 self-start">
+              <Card className={`${styles.glassCard} p-8 space-y-6 self-start`}>
                 <h3 className="font-heading font-bold text-primary text-lg border-b border-gray-50 pb-4">Classification Rules</h3>
                 <ul className="space-y-4 text-xs font-medium text-muted leading-relaxed">
                   <li className="flex gap-2">
@@ -1128,7 +1128,7 @@ export default function AutomationsDashboardPage() {
               className="space-y-6"
             >
               {/* Search & Filters */}
-              <Card className="p-6 grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
+              <Card className={`${styles.glassCard} p-6 grid grid-cols-1 md:grid-cols-4 gap-4 items-center`}>
                 <div className="md:col-span-2 relative">
                   <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
                   <Input
