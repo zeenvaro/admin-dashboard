@@ -34,6 +34,7 @@ interface OrderCommunicationPanelProps {
 export default function OrderCommunicationPanel({ order, onUpdate }: OrderCommunicationPanelProps) {
   const [activeTab, setActiveTab] = useState<'shipping' | 'timeline' | 'whatsapp' | 'email' | 'notes'>('shipping');
   const [loading, setLoading] = useState(true);
+  const [sendingMessage, setSendingMessage] = useState<string | null>(null);
   
   // Data
   const [tracking, setTracking] = useState<any>(null);
@@ -131,6 +132,37 @@ export default function OrderCommunicationPanel({ order, onUpdate }: OrderCommun
       if (onUpdate) onUpdate();
     } catch (err) {
       toast.error('Failed to save notes');
+    }
+  };
+
+  const handleSendAPIWhatsApp = async (messageType: string, customMessage?: string) => {
+    setSendingMessage(messageType);
+    try {
+      const response = await fetch('/api/whatsapp/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          orderId: order.id,
+          messageType,
+          customMessage
+        })
+      });
+      const data = await response.json();
+      if (data.success) {
+        toast.success(`WhatsApp ${messageType} notification sent successfully!`);
+        if (messageType === 'custom') {
+          setMessageForm({ ...messageForm, content: '' });
+        }
+        await loadData();
+        if (onUpdate) onUpdate();
+      } else {
+        toast.error(`Failed to send WhatsApp: ${data.error || 'Unknown error'}`);
+      }
+    } catch (err: any) {
+      console.error(err);
+      toast.error('Network error sending WhatsApp');
+    } finally {
+      setSendingMessage(null);
     }
   };
 
@@ -321,67 +353,201 @@ export default function OrderCommunicationPanel({ order, onUpdate }: OrderCommun
         )}
 
         {/* WHATSAPP */}
-        {activeTab === 'whatsapp' && (
-          <div className="grid md:grid-cols-2 gap-8 animate-in fade-in slide-in-from-bottom-2">
-            <div className="space-y-6">
-              <h4 className="text-sm font-bold text-dark flex items-center gap-2">
-                <MessageCircle size={18} className="text-[#25D366]" /> Send WhatsApp
-              </h4>
-              <div className="space-y-4">
-                <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-muted uppercase tracking-widest">Message Template</label>
-                  <select 
-                    value={messageForm.type}
-                    onChange={e => setMessageForm({...messageForm, type: e.target.value})}
-                    className="w-full h-12 px-4 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white text-sm font-medium"
-                  >
-                    <option value="order_confirmation">Order Confirmation</option>
-                    <option value="shipping_update">Shipping Update</option>
-                    <option value="delivery_reminder">Delivery Reminder</option>
-                    <option value="feedback_request">Feedback Request</option>
-                    <option value="custom">Custom Message</option>
-                  </select>
-                </div>
-                <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-muted uppercase tracking-widest">Message Content</label>
-                  <textarea 
-                    value={messageForm.content}
-                    onChange={e => setMessageForm({...messageForm, content: e.target.value})}
-                    rows={5}
-                    className="w-full p-4 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white resize-none text-sm font-medium"
-                    placeholder="Type your WhatsApp message..."
-                  />
-                </div>
-                <Button 
-                  onClick={handleSendWhatsApp}
-                  className="w-full rounded-xl h-12 text-[11px] font-bold uppercase tracking-widest bg-[#25D366] hover:bg-[#1da851] text-white border-none shadow-lg shadow-[#25D366]/20"
-                >
-                  <Send size={16} className="mr-2" /> Open WhatsApp & Log
-                </Button>
-              </div>
-            </div>
+        {activeTab === 'whatsapp' && (() => {
+          const whatsappLogs = logs.filter(l => l.channel === 'whatsapp');
+          const lastWhatsAppLog = whatsappLogs[0];
+          const lastStatus = lastWhatsAppLog ? lastWhatsAppLog.status : 'none';
+          const lastSentAt = lastWhatsAppLog ? new Date(lastWhatsAppLog.sent_at || lastWhatsAppLog.created_at).toLocaleString() : null;
+          const lastType = lastWhatsAppLog ? lastWhatsAppLog.message_type : null;
 
-            <div className="space-y-4">
-              <h4 className="text-sm font-bold text-dark flex items-center gap-2">
-                <History size={16} /> WhatsApp History
-              </h4>
-              <div className="space-y-3 max-h-[400px] overflow-y-auto pr-2">
-                {logs.filter(l => l.channel === 'whatsapp').map((log, i) => (
-                  <div key={i} className="p-4 bg-[#25D366]/5 border border-[#25D366]/20 rounded-2xl space-y-2">
-                    <div className="flex justify-between items-center">
-                      <span className="text-[10px] font-bold uppercase tracking-widest text-[#25D366]">{log.message_type.replace('_', ' ')}</span>
-                      <span className="text-[10px] text-muted">{new Date(log.sent_at).toLocaleString()}</span>
-                    </div>
-                    <p className="text-sm text-dark line-clamp-3">{log.message_content}</p>
+          return (
+            <div className="space-y-8 animate-in fade-in slide-in-from-bottom-2">
+              
+              {/* TOP HEADER STATUS PANEL */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="p-4 bg-gray-50 border border-gray-100 rounded-2xl flex flex-col justify-between">
+                  <span className="text-[10px] font-bold text-muted uppercase tracking-widest">Customer Phone</span>
+                  <span className="text-base font-bold text-dark mt-1">{order.customer_phone || 'N/A'}</span>
+                  <span className="text-[10px] text-muted font-medium mt-1">Normalizes to: {(order.customer_phone || '').replace(/\D/g, '').startsWith('0') ? '+212' + (order.customer_phone || '').replace(/\D/g, '').substring(1) : '+' + (order.customer_phone || '').replace(/\D/g, '')}</span>
+                </div>
+                
+                <div className="p-4 bg-gray-50 border border-gray-100 rounded-2xl flex flex-col justify-between">
+                  <span className="text-[10px] font-bold text-muted uppercase tracking-widest">Last WhatsApp Status</span>
+                  <div className="flex items-center gap-2 mt-1">
+                    {lastStatus === 'sent' && (
+                      <span className="px-2.5 py-1 text-[10px] font-bold bg-green-50 text-green-600 rounded-full border border-green-200/50 uppercase tracking-wider">Sent</span>
+                    )}
+                    {lastStatus === 'delivered' && (
+                      <span className="px-2.5 py-1 text-[10px] font-bold bg-blue-50 text-blue-600 rounded-full border border-blue-200/50 uppercase tracking-wider">Delivered</span>
+                    )}
+                    {lastStatus === 'failed' && (
+                      <span className="px-2.5 py-1 text-[10px] font-bold bg-red-50 text-red-600 rounded-full border border-red-200/50 uppercase tracking-wider">Failed</span>
+                    )}
+                    {lastStatus === 'none' && (
+                      <span className="px-2.5 py-1 text-[10px] font-bold bg-gray-100 text-gray-500 rounded-full border border-gray-200 uppercase tracking-wider">No Message Sent</span>
+                    )}
                   </div>
-                ))}
-                {logs.filter(l => l.channel === 'whatsapp').length === 0 && (
-                  <p className="text-sm text-muted italic">No WhatsApp logs found.</p>
-                )}
+                  <span className="text-[10px] text-muted font-medium mt-1">
+                    {lastSentAt ? `${lastType?.replace('_', ' ').toUpperCase()} • ${lastSentAt}` : 'No events logged yet'}
+                  </span>
+                </div>
+
+                <div className="p-4 bg-gray-50 border border-gray-100 rounded-2xl flex flex-col justify-between">
+                  <span className="text-[10px] font-bold text-muted uppercase tracking-widest">Active Provider</span>
+                  <span className="text-sm font-bold text-dark mt-1 capitalize">{lastWhatsAppLog?.provider || 'WhatsApp API Server'}</span>
+                  <span className="text-[10px] text-muted font-medium mt-1">Auto-configured in settings</span>
+                </div>
               </div>
+
+              {/* ACTION CENTER */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                {/* LEFT COLUMN: TRIGGER BUTTONS & COMPOSER */}
+                <div className="lg:col-span-5 space-y-6">
+                  <div className="bg-white border border-gray-100 p-6 rounded-3xl shadow-sm space-y-6">
+                    <div>
+                      <h4 className="text-xs font-bold text-dark uppercase tracking-widest mb-1">Instant Workflow Dispatch</h4>
+                      <p className="text-[11px] text-muted">Click to automatically generate and send dynamic multilingual transactional messages.</p>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3">
+                      <Button
+                        onClick={() => handleSendAPIWhatsApp('confirmation')}
+                        disabled={sendingMessage !== null}
+                        className="h-11 rounded-xl text-[10px] font-bold uppercase tracking-widest border bg-white text-dark hover:bg-gray-50 hover:text-dark flex items-center justify-center"
+                      >
+                        {sendingMessage === 'confirmation' ? 'Sending...' : 'Resend Confirm'}
+                      </Button>
+                      
+                      <Button
+                        onClick={() => handleSendAPIWhatsApp('preparing')}
+                        disabled={sendingMessage !== null}
+                        className="h-11 rounded-xl text-[10px] font-bold uppercase tracking-widest border bg-white text-dark hover:bg-gray-50 hover:text-dark flex items-center justify-center"
+                      >
+                        {sendingMessage === 'preparing' ? 'Preparing Update' : 'Send Preparing'}
+                      </Button>
+                      
+                      <Button
+                        onClick={() => handleSendAPIWhatsApp('shipped')}
+                        disabled={sendingMessage !== null}
+                        className="h-11 rounded-xl text-[10px] font-bold uppercase tracking-widest border bg-white text-dark hover:bg-gray-50 hover:text-dark flex items-center justify-center"
+                      >
+                        {sendingMessage === 'shipped' ? 'Shipping Update' : 'Send Shipped'}
+                      </Button>
+                      
+                      <Button
+                        onClick={() => handleSendAPIWhatsApp('delivered')}
+                        disabled={sendingMessage !== null}
+                        className="h-11 rounded-xl text-[10px] font-bold uppercase tracking-widest border bg-white text-dark hover:bg-gray-50 hover:text-dark flex items-center justify-center"
+                      >
+                        {sendingMessage === 'delivered' ? 'Delivered Update' : 'Send Delivered'}
+                      </Button>
+                    </div>
+                  </div>
+
+                  <div className="bg-white border border-gray-100 p-6 rounded-3xl shadow-sm space-y-4">
+                    <div>
+                      <h4 className="text-xs font-bold text-dark uppercase tracking-widest mb-1">Custom Message Composer</h4>
+                      <p className="text-[11px] text-muted">Draft a unique message to the customer. Choose your delivery channel below.</p>
+                    </div>
+                    
+                    <textarea
+                      value={messageForm.content}
+                      onChange={e => setMessageForm({ ...messageForm, content: e.target.value })}
+                      rows={4}
+                      className="w-full p-4 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white resize-none text-xs font-semibold focus:ring-2 ring-primary/20"
+                      placeholder="Enter custom message text here..."
+                    />
+
+                    <div className="flex flex-col gap-2">
+                      <Button
+                        onClick={() => handleSendAPIWhatsApp('custom', messageForm.content)}
+                        disabled={sendingMessage !== null || !messageForm.content}
+                        className="w-full rounded-xl h-11 text-[10px] font-bold uppercase tracking-widest bg-dark text-white border-none shadow-md"
+                      >
+                        {sendingMessage === 'custom' ? 'Sending Custom...' : 'Send Custom Message (API)'}
+                      </Button>
+                      
+                      <button
+                        onClick={handleSendWhatsApp}
+                        disabled={!messageForm.content}
+                        className="w-full rounded-xl h-11 text-[10px] font-bold uppercase tracking-widest border border-[#25D366]/30 text-[#25D366] bg-white hover:bg-[#25D366]/5 flex items-center justify-center gap-1 font-semibold transition-all disabled:opacity-50"
+                      >
+                        <MessageCircle size={14} /> Open WhatsApp Web (Manual)
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* RIGHT COLUMN: DETAILED HISTORY TABLE */}
+                <div className="lg:col-span-7 space-y-4">
+                  <div className="bg-white border border-gray-100 rounded-3xl p-6 shadow-sm">
+                    <h4 className="text-xs font-bold text-dark uppercase tracking-widest mb-4 flex items-center gap-2">
+                      <History size={16} /> WhatsApp Notification History
+                    </h4>
+                    
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-left border-collapse">
+                        <thead>
+                          <tr className="border-b border-gray-100">
+                            <th className="pb-3 text-[10px] font-bold text-muted uppercase tracking-widest">Date / Time</th>
+                            <th className="pb-3 text-[10px] font-bold text-muted uppercase tracking-widest">Type</th>
+                            <th className="pb-3 text-[10px] font-bold text-muted uppercase tracking-widest">Provider</th>
+                            <th className="pb-3 text-[10px] font-bold text-muted uppercase tracking-widest">Status</th>
+                            <th className="pb-3 text-[10px] font-bold text-muted uppercase tracking-widest">API Ref</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {whatsappLogs.map((log, index) => (
+                            <tr key={log.id || index} className="border-b border-gray-50/50 hover:bg-gray-50/50 transition-colors">
+                              <td className="py-3 text-[11px] font-medium text-dark whitespace-nowrap">
+                                {new Date(log.sent_at || log.created_at).toLocaleString(undefined, { dateStyle: 'short', timeStyle: 'short' })}
+                              </td>
+                              <td className="py-3 text-[11px] font-bold capitalize text-dark">
+                                <span className="inline-block px-2 py-0.5 bg-gray-100 rounded text-[9px] tracking-wide">
+                                  {log.message_type}
+                                </span>
+                              </td>
+                              <td className="py-3 text-[11px] font-medium text-muted capitalize">
+                                {log.provider}
+                              </td>
+                              <td className="py-3 text-[11px]">
+                                {log.status === 'sent' && (
+                                  <span className="text-green-600 font-bold text-[9px] uppercase tracking-wider bg-green-50 px-2 py-0.5 rounded border border-green-200/50">Sent</span>
+                                )}
+                                {log.status === 'delivered' && (
+                                  <span className="text-blue-600 font-bold text-[9px] uppercase tracking-wider bg-blue-50 px-2 py-0.5 rounded border border-blue-200/50">Delivered</span>
+                                )}
+                                {log.status === 'failed' && (
+                                  <span className="text-red-600 font-bold text-[9px] uppercase tracking-wider bg-red-50 px-2 py-0.5 rounded border border-red-200/50">Failed</span>
+                                )}
+                                {log.status === 'pending' && (
+                                  <span className="text-yellow-600 font-bold text-[9px] uppercase tracking-wider bg-yellow-50 px-2 py-0.5 rounded border border-yellow-200/50">Pending</span>
+                                )}
+                              </td>
+                              <td className="py-3 text-[11px] text-muted font-mono whitespace-nowrap">
+                                {log.response_id ? (log.response_id.startsWith('mock') ? 'Mock API' : log.response_id.slice(0, 10) + '...') : 'N/A'}
+                              </td>
+                            </tr>
+                          ))}
+                          {whatsappLogs.length === 0 && (
+                            <tr>
+                              <td colSpan={5} className="py-8 text-center text-xs text-muted italic">
+                                No WhatsApp transactions recorded for this order.
+                              </td>
+                            </tr>
+                          )}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
             </div>
-          </div>
-        )}
+          );
+        })()}
 
         {/* EMAIL */}
         {activeTab === 'email' && (

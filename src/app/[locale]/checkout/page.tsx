@@ -170,10 +170,25 @@ export default function CheckoutPage() {
         payment_method: formData.paymentMethod.toUpperCase(),
         status: 'pending',
         session_id: sessionStorage.getItem('znv_session_id') || undefined,
-        visitor_id: localStorage.getItem('znv_visitor_id') || undefined
+        visitor_id: localStorage.getItem('znv_visitor_id') || undefined,
+        locale: locale
       };
 
       const result = await createOrder(orderData, cart, discountAmount > 0 ? couponCode : undefined);
+      
+      // Trigger WhatsApp confirmation workflow (non-blocking)
+      try {
+        fetch('/api/whatsapp/send', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            orderId: result.id,
+            messageType: 'confirmation'
+          })
+        }).catch(waErr => console.error('Non-blocking WhatsApp confirmation background catch:', waErr));
+      } catch (waErr) {
+        console.error('Non-blocking WhatsApp confirmation trigger failed:', waErr);
+      }
       
       // Store order info in session/local for thank you page if needed
       localStorage.setItem('last_order_id', result.id || 'order-preview');

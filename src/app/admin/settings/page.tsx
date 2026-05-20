@@ -419,6 +419,20 @@ export default function AdminSettingsPage() {
                 </div>
                 <ArrowRight size={16} className="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all" />
               </Link>
+
+              <Link 
+                href="/admin/settings/whatsapp"
+                className="flex items-center justify-between p-4 bg-white/10 hover:bg-white/20 rounded-2xl transition-all group"
+              >
+                <div className="flex items-center gap-3">
+                  <Share2 size={18} className="text-accent" />
+                  <div className="text-left">
+                    <p className="text-xs font-bold uppercase tracking-widest leading-none">WhatsApp Automation</p>
+                    <p className="text-[10px] text-white/60 mt-1">Configure APIs and templates</p>
+                  </div>
+                </div>
+                <ArrowRight size={16} className="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all" />
+              </Link>
             </div>
           </Card>
 

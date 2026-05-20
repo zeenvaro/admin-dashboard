@@ -1009,6 +1009,27 @@ export async function updateOrderStatus(id: string, status: string) {
     } catch (e) {
       console.warn('Auto-timeline event failed (non-blocking):', e);
     }
+    
+    // Auto-trigger WhatsApp flows when status changes to preparing, shipped, or delivered (non-blocking)
+    if (['preparing', 'shipped', 'delivered'].includes(status)) {
+      try {
+        const siteUrl = typeof window !== 'undefined'
+          ? window.location.origin
+          : process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000');
+          
+        fetch(`${siteUrl}/api/whatsapp/send`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            orderId: id,
+            messageType: status
+          })
+        }).catch(waErr => console.error('Auto-WhatsApp status notification background trigger failed:', waErr));
+      } catch (waErr) {
+        console.error('Auto-WhatsApp status notification exception:', waErr);
+      }
+    }
+
     return data[0];
   } catch (err) {
     console.error('updateOrderStatus failed:', err);

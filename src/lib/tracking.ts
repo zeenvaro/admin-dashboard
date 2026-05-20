@@ -161,7 +161,7 @@ export async function trackOrderByQuery(query: string) {
   try {
     const { data, error } = await supabase
       .from('orders')
-      .select('*, shipping_tracking(*)')
+      .select('*, shipping_tracking(*), order_timeline(*)')
       .or(`id.eq."${query}",customer_phone.eq."${query}"`)
       .order('created_at', { ascending: false })
       .limit(1)
@@ -171,12 +171,15 @@ export async function trackOrderByQuery(query: string) {
       // If no result by id or phone, let's try tracking number in shipping_tracking
       const { data: stData, error: stError } = await supabase
         .from('shipping_tracking')
-        .select('*, orders(*)')
+        .select('*, orders(*, order_timeline(*))')
         .eq('tracking_number', query)
         .single();
         
       if (stData && stData.orders) {
-        return { ...stData.orders, shipping_tracking: stData };
+        // Sort order_timeline by created_at descending
+        const timeline = stData.orders.order_timeline || [];
+        timeline.sort((a: any, b: any) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+        return { ...stData.orders, shipping_tracking: stData, order_timeline: timeline };
       }
       return null;
     }
@@ -185,6 +188,10 @@ export async function trackOrderByQuery(query: string) {
       // If it's an array for shipping_tracking, take the first
       if (Array.isArray(data.shipping_tracking) && data.shipping_tracking.length > 0) {
         data.shipping_tracking = data.shipping_tracking[0];
+      }
+      // Sort order_timeline by created_at descending
+      if (data.order_timeline) {
+        data.order_timeline.sort((a: any, b: any) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
       }
       return data;
     }

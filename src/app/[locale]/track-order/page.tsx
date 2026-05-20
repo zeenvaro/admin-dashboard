@@ -8,10 +8,12 @@ import { Search, MapPin, Truck, CheckCircle, Package, Calendar, Clock, AlertCirc
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
+import { useAppSettings } from '@/context/SettingsContext';
 
 export default function TrackOrderPage() {
   const t = useTranslations('tracking');
   const tCommon = useTranslations('common');
+  const settings = useAppSettings();
   
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(false);
@@ -202,10 +204,50 @@ export default function TrackOrderPage() {
                 </Card>
               </div>
 
+              {/* Detailed Logistics Timeline */}
+              {order.order_timeline && order.order_timeline.length > 0 && (
+                <Card className="p-8 border-none shadow-xl shadow-[#0F3D2E]/5 rounded-[32px] bg-white space-y-6">
+                  <h3 className="text-lg font-bold text-[#0F3D2E] flex items-center gap-2">
+                    <Clock className="text-[#C7A86B]" size={20} />
+                    {t('timeline')}
+                  </h3>
+                  
+                  <div className="space-y-6 relative before:absolute before:inset-0 before:left-3.5 before:-translate-x-px before:h-full before:w-0.5 before:bg-[#E8E2DC]">
+                    {order.order_timeline.map((event: any, i: number) => (
+                      <div key={event.id || i} className="relative flex items-start pl-8 group">
+                        {/* Dot indicator */}
+                        <div className="absolute left-0 mt-1.5 w-7 flex items-center justify-center">
+                          <div className={`w-3.5 h-3.5 rounded-full border-2 border-white transition-all duration-300 ${
+                            i === 0 ? 'bg-[#C7A86B] ring-4 ring-[#C7A86B]/20 scale-110' : 'bg-[#E8E2DC]'
+                          }`} />
+                        </div>
+                        
+                        {/* Event content */}
+                        <div className="space-y-1">
+                          <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+                            <span className="font-bold text-[#0F3D2E] text-sm capitalize">
+                              {t(`statuses.${event.status.toLowerCase()}`) || event.status}
+                            </span>
+                            <span className="text-[10px] font-semibold text-[#0F3D2E]/40 font-mono">
+                              {new Date(event.created_at).toLocaleString()}
+                            </span>
+                          </div>
+                          {event.description && (
+                            <p className="text-xs text-[#0F3D2E]/60 leading-relaxed max-w-xl mt-0.5">
+                              {event.description}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </Card>
+              )}
+
               {/* WhatsApp Help Button */}
               <div className="text-center pt-4">
                 <a 
-                  href={`https://wa.me/212600000000?text=${encodeURIComponent(t('whatsapp_template').replace('#{order_id}', order.id.slice(0,8).toUpperCase()))}`}
+                  href={`https://wa.me/${(settings?.whatsapp_number || '212600000000').replace(/\D/g, '')}?text=${encodeURIComponent(t('whatsapp_template').replace('#{order_id}', order.id.slice(0,8).toUpperCase()))}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-6 py-3 bg-[#25D366]/10 text-[#0F3D2E] hover:bg-[#25D366] hover:text-white transition-all rounded-full text-sm font-bold tracking-wide"
