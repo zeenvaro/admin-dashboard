@@ -1,6 +1,8 @@
 import { supabase } from './supabase';
+export { supabase };
 import { logAdminAction } from './logAdminAction';
 import { addTimelineEvent } from './tracking';
+import { triggerAutomation } from './automations';
 
 // Mock data for fallbacks
 const MOCK_PRODUCTS = [
@@ -245,6 +247,13 @@ export async function createOrder(orderData: any, items: any[], couponCode?: str
       await addTimelineEvent(order.id, 'pending', 'Order placed successfully');
     } catch (e) {
       console.warn('Timeline init failed (non-blocking):', e);
+    }
+
+    // Auto-trigger unified checkout automation rule (non-blocking)
+    try {
+      triggerAutomation('checkout', { orderId: order.id });
+    } catch (e) {
+      console.warn('Checkout automation failed (non-blocking):', e);
     }
 
     return order;
@@ -977,60 +986,174 @@ export async function deleteProduct(id: string) {
   }
 }
 
-export async function updateOrderStatus(id: string, status: string) {
+export async function updateOrderWorkflow(
+  id: string, 
+  updates: {
+    status?: string;
+    payment_status?: string;
+    shipping_status?: string;
+    tracking_number?: string;
+    shipping_company?: string;
+    tracking_url?: string;
+  }, 
+  changedBy: string = 'system'
+) {
   try {
-    const { data, error } = await supabase
+    // 1. Get current order state
+    const { data: order, error: fetchError } = await supabase
       .from('orders')
-      .update({ status })
+      .select('*')
       .eq('id', id)
-      .select();
-    if (error) throw error;
-    logAdminAction({
-      module: 'orders',
-      action: 'status_update',
-      description: `Updated order #${id.slice(0, 8)} status to ${status}`,
-      severity: status === 'cancelled' || status === 'refunded' ? 'warning' : 'info',
-      metadata: { orderId: id, status }
-    });
-    // Auto-record a timeline event for every status change
-    try {
-      const descriptions: Record<string, string> = {
-        pending: 'Order received and awaiting processing',
-        confirmed: 'Order confirmed by our team',
-        preparing: 'Your ritual is being prepared for shipment',
-        shipped: 'Order has been handed to the carrier',
-        out_for_delivery: 'Your ritual is out for delivery',
-        delivered: 'Order delivered successfully',
-        cancelled: 'Order cancelled',
-        refunded: 'Order refunded',
-        paid: 'Payment confirmed'
-      };
-      await addTimelineEvent(id, status, descriptions[status] || `Status updated to ${status}`);
-    } catch (e) {
-      console.warn('Auto-timeline event failed (non-blocking):', e);
-    }
+      .single();
     
-    // Auto-trigger WhatsApp flows when status changes to preparing, shipped, or delivered (non-blocking)
-    if (['preparing', 'shipped', 'delivered'].includes(status)) {
-      try {
-        const siteUrl = typeof window !== 'undefined'
-          ? window.location.origin
-          : process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000');
-          
-        fetch(`${siteUrl}/api/whatsapp/send`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            orderId: id,
-            messageType: status
-          })
-        }).catch(waErr => console.error('Auto-WhatsApp status notification background trigger failed:', waErr));
-      } catch (waErr) {
-        console.error('Auto-WhatsApp status notification exception:', waErr);
+    if (fetchError || !order) {
+      throw new Error(`Order not found: ${id}`);
+    }
+
+    const nextUpdates: any = { ...updates };
+    const notes: string[] = [];
+
+    // 2. Apply cascade rules
+    // Rule A: Payment status becomes paid -> order status confirmed & shipping preparing
+    if (updates.payment_status === 'paid' && order.payment_status !== 'paid') {
+      nextUpdates.status = 'confirmed';
+      nextUpdates.shipping_status = 'preparing';
+      notes.push('Payment confirmed: Order confirmed and shipping status set to preparing.');
+    }
+
+    // Rule B: Tracking number added -> shipping status shipped
+    if (updates.tracking_number && updates.tracking_number !== order.tracking_number && (!updates.shipping_status || updates.shipping_status !== 'shipped')) {
+      nextUpdates.shipping_status = 'shipped';
+      notes.push(`Tracking number added (${updates.tracking_number}): Shipping status set to shipped.`);
+    }
+
+    // Rule C: Shipping status changes to shipped
+    if (nextUpdates.shipping_status === 'shipped' && order.shipping_status !== 'shipped') {
+      // Keep or update status if needed
+      notes.push('Shipping status set to shipped.');
+    }
+
+    // Rule D: Shipping status changes to delivered -> order status delivered & payment_status paid
+    if (nextUpdates.shipping_status === 'delivered' && order.shipping_status !== 'delivered') {
+      nextUpdates.status = 'delivered';
+      nextUpdates.payment_status = 'paid';
+      notes.push('Shipping status set to delivered: Order status completed and payment status set to paid.');
+    }
+
+    // Default note if empty
+    if (notes.length === 0) {
+      if (updates.status && updates.status !== order.status) {
+        notes.push(`Status updated from ${order.status} to ${updates.status}.`);
+      }
+      if (updates.shipping_status && updates.shipping_status !== order.shipping_status) {
+        notes.push(`Shipping status updated from ${order.shipping_status} to ${updates.shipping_status}.`);
+      }
+      if (updates.payment_status && updates.payment_status !== order.payment_status) {
+        notes.push(`Payment status updated from ${order.payment_status} to ${updates.payment_status}.`);
       }
     }
 
-    return data[0];
+    // 3. Update orders table
+    const { error: updateError } = await supabase
+      .from('orders')
+      .update(nextUpdates)
+      .eq('id', id);
+    
+    if (updateError) throw updateError;
+
+    // 4. Log in order_status_history
+    try {
+      await supabase.from('order_status_history').insert([{
+        order_id: id,
+        previous_status: order.status,
+        new_status: nextUpdates.status || order.status,
+        changed_by: changedBy,
+        note: notes.join(' ')
+      }]);
+    } catch (historyErr) {
+      console.warn('Logging to order_status_history failed (non-blocking):', historyErr);
+    }
+
+    // 5. Log timeline event
+    try {
+      await addTimelineEvent(id, nextUpdates.status || order.status, notes.join(' '));
+    } catch (timelineErr) {
+      console.warn('Timeline event logging failed (non-blocking):', timelineErr);
+    }
+
+    // 6. Log admin action
+    try {
+      logAdminAction({
+        module: 'orders',
+        action: 'status_update',
+        description: `Workflow update on order #${id.slice(0, 8)}: ${notes.join(' ')}`,
+        severity: nextUpdates.status === 'cancelled' ? 'warning' : 'info',
+        metadata: { orderId: id, updates: nextUpdates }
+      });
+    } catch (adminActionErr) {
+      console.warn('Admin action logging failed (non-blocking):', adminActionErr);
+    }
+
+    // 7. Trigger follow-up automation workflows (non-blocking)
+    try {
+      // If payment status changed to paid
+      if (nextUpdates.payment_status === 'paid' && order.payment_status !== 'paid') {
+        triggerAutomation('payment_confirmed', { orderId: id });
+      }
+      // If shipping status changed to shipped
+      if (nextUpdates.shipping_status === 'shipped' && order.shipping_status !== 'shipped') {
+        triggerAutomation('shipping_shipped', { orderId: id });
+      }
+      // If shipping status changed to delivered
+      if (nextUpdates.shipping_status === 'delivered' && order.shipping_status !== 'delivered') {
+        triggerAutomation('shipping_delivered', { orderId: id });
+      }
+      // If status changed to preparing/confirmed manually and wasn't sent yet
+      if (nextUpdates.status === 'confirmed' && order.status !== 'confirmed') {
+        triggerAutomation('payment_confirmed', { orderId: id });
+      }
+      // If order cancelled
+      if (nextUpdates.status === 'cancelled' && order.status !== 'cancelled') {
+        await supabase.from('automation_logs').insert([{
+          type: 'status',
+          order_id: id,
+          status: 'success',
+          message: `Order #${id.slice(0, 8)} cancelled. All follow-up reminder automations stopped.`,
+        }]);
+      }
+    } catch (waErr) {
+      console.error('Triggering follow-up automations failed:', waErr);
+    }
+
+    // 8. Recalculate customer segments if customer exists
+    if (order.customer_email || order.customer_phone) {
+      try {
+        const { data: customer } = await supabase
+          .from('customers')
+          .select('id')
+          .or(`email.eq.${order.customer_email || 'none'},phone.eq.${order.customer_phone || 'none'}`)
+          .single();
+        if (customer) {
+          await supabase.from('customers').update({ id: customer.id }).eq('id', customer.id);
+        }
+      } catch (custErr) {
+        console.warn('Failed to trigger customer segments sync (non-blocking):', custErr);
+      }
+    }
+
+    return true;
+  } catch (err) {
+    console.error('updateOrderWorkflow failed:', err);
+    throw err;
+  }
+}
+
+export async function updateOrderStatus(id: string, status: string) {
+  try {
+    const success = await updateOrderWorkflow(id, { status }, 'admin');
+    if (!success) throw new Error('Workflow update failed');
+    const { data } = await supabase.from('orders').select('*').eq('id', id).single();
+    return data;
   } catch (err) {
     console.error('updateOrderStatus failed:', err);
     throw err;
@@ -1173,7 +1296,7 @@ export async function getCustomers() {
   try {
     const { data, error } = await supabase
       .from('customers')
-      .select('*')
+      .select('*, customer_segments(segment)')
       .order('last_order_date', { ascending: false });
     if (error) throw error;
     return data || [];
@@ -1724,24 +1847,8 @@ export async function updateOrderShipping(
   adminProfileId?: string
 ) {
   try {
-    const { error: orderError } = await supabase
-      .from('orders')
-      .update(shippingData)
-      .eq('id', orderId);
-    
-    if (orderError) throw orderError;
-
-    // Track the history
-    await supabase
-      .from('shipping_status_history')
-      .insert([{
-        order_id: orderId,
-        new_status: shippingData.shipping_status,
-        changed_by: adminProfileId || null,
-        note: `Shipping updated to ${shippingData.shipping_status} via Admin Dashboard`
-      }]);
-
-    return true;
+    const success = await updateOrderWorkflow(orderId, shippingData, adminProfileId || 'admin');
+    return success;
   } catch (err) {
     console.error('Failed to update order shipping:', err);
     return false;
