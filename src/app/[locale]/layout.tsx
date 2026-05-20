@@ -10,6 +10,7 @@ import { ContentProvider } from '@/context/ContentContext';
 import { SettingsProvider } from '@/context/SettingsContext';
 import Script from 'next/script';
 import Tracking from '@/components/Tracking';
+import TrafficTracker from '@/components/website/TrafficTracker';
 import { playfair, cormorant, inter, ibmPlexArabic } from "../fonts";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -53,6 +54,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider locale={locale} messages={messages}>
           <SettingsProvider>
             <Tracking />
+            <TrafficTracker />
             <ContentProvider>
               <CartProvider>
                 <WebsiteLayout>

@@ -11,7 +11,8 @@ import {
   Activity, 
   Target, 
   Layers,
-  Sparkles
+  Sparkles,
+  Globe
 } from 'lucide-react';
 import { 
   ResponsiveContainer, 
@@ -293,6 +294,59 @@ export default function AdminAnalyticsPage() {
           </Card>
         </div>
       </div>
+
+      {/* Traffic Sources */}
+      <Card className="p-8 border-none shadow-[0_8px_30px_rgb(0,0,0,0.02)] bg-white rounded-[40px]">
+        <div className="flex items-center justify-between mb-8">
+          <div>
+            <h2 className="text-xl font-bold text-dark flex items-center gap-3">
+              <span className="p-2 bg-purple-50 text-purple-600 rounded-xl"><Globe size={20} /></span>
+              Traffic Sources
+            </h2>
+            <p className="text-xs text-muted mt-1">Breakdown of visitors, orders, and revenue by acquisition channel.</p>
+          </div>
+        </div>
+        
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="border-b border-gray-100">
+                <th className="pb-4 text-xs font-bold text-muted uppercase tracking-widest">Source / Channel</th>
+                <th className="pb-4 text-xs font-bold text-muted uppercase tracking-widest text-right">Visitors</th>
+                <th className="pb-4 text-xs font-bold text-muted uppercase tracking-widest text-right">Orders</th>
+                <th className="pb-4 text-xs font-bold text-muted uppercase tracking-widest text-right">Revenue</th>
+                <th className="pb-4 text-xs font-bold text-muted uppercase tracking-widest text-right">Conv. Rate</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-50">
+              {data.trafficSources && data.trafficSources.filter((t: any) => t.visitors > 0 || t.orders > 0).length > 0 ? (
+                data.trafficSources.filter((t: any) => t.visitors > 0 || t.orders > 0).map((source: any, i: number) => {
+                  const convRate = source.visitors > 0 ? ((source.orders / source.visitors) * 100).toFixed(1) : '0.0';
+                  return (
+                    <tr key={i} className="hover:bg-gray-50/50 transition-colors">
+                      <td className="py-4 font-bold text-dark flex items-center gap-3">
+                        <div className="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center text-xs text-muted">
+                          {source.name.charAt(0)}
+                        </div>
+                        {source.name}
+                      </td>
+                      <td className="py-4 text-right font-medium text-gray-600">{source.visitors}</td>
+                      <td className="py-4 text-right font-medium text-gray-600">{source.orders}</td>
+                      <td className="py-4 text-right font-bold text-primary">{source.revenue.toFixed(2)} MAD</td>
+                      <td className="py-4 text-right font-medium text-emerald-600">{convRate}%</td>
+                    </tr>
+                  );
+                })
+              ) : (
+                <tr>
+                  <td colSpan={5} className="py-12 text-center text-muted font-bold tracking-widest">No traffic data recorded yet.</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </Card>
+
     </div>
   );
 }

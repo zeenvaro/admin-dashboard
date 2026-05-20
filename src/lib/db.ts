@@ -1397,6 +1397,90 @@ export async function getAnalytics() {
 
     const repeatCustomers = (customers || []).filter(c => (c.total_orders || 0) > 1).length;
 
+    // Traffic Analytics
+    const { data: trafficData, error: trafficError } = await supabase.from('store_traffic').select('*');
+    
+    const defaultChannels = [
+      { name: 'Facebook / Meta', source: 'facebook', revenue: 0, orders: 0, visitors: 0 },
+      { name: 'Google', source: 'google', revenue: 0, orders: 0, visitors: 0 },
+      { name: 'TikTok', source: 'tiktok', revenue: 0, orders: 0, visitors: 0 },
+      { name: 'Snapchat', source: 'snapchat', revenue: 0, orders: 0, visitors: 0 },
+      { name: 'X / Twitter', source: 'twitter', revenue: 0, orders: 0, visitors: 0 },
+      { name: 'YouTube', source: 'youtube', revenue: 0, orders: 0, visitors: 0 },
+      { name: 'LinkedIn', source: 'linkedin', revenue: 0, orders: 0, visitors: 0 },
+      { name: 'WhatsApp', source: 'whatsapp', revenue: 0, orders: 0, visitors: 0 },
+      { name: 'Email', source: 'email', revenue: 0, orders: 0, visitors: 0 },
+      { name: 'Organic Search', source: 'organic', revenue: 0, orders: 0, visitors: 0 },
+      { name: 'Referral', source: 'referral', revenue: 0, orders: 0, visitors: 0 },
+      { name: 'Direct', source: 'direct', revenue: 0, orders: 0, visitors: 0 },
+      { name: 'Unknown', source: 'unknown', revenue: 0, orders: 0, visitors: 0 }
+    ];
+
+    const trafficMap: Record<string, typeof defaultChannels[0]> = {};
+    defaultChannels.forEach(c => trafficMap[c.source] = { ...c });
+
+    if (!trafficError && trafficData) {
+      trafficData.forEach(t => {
+        let channel = 'unknown';
+        const s = (t.utm_source || '').toLowerCase();
+        const m = (t.utm_medium || '').toLowerCase();
+        const r = (t.referrer || '').toLowerCase();
+
+        if (s.includes('facebook') || s.includes('fb') || s.includes('ig') || s.includes('instagram')) channel = 'facebook';
+        else if (s.includes('google') || s.includes('gads')) channel = 'google';
+        else if (s.includes('tiktok')) channel = 'tiktok';
+        else if (s.includes('snapchat')) channel = 'snapchat';
+        else if (s.includes('twitter') || s.includes('x')) channel = 'twitter';
+        else if (s.includes('youtube')) channel = 'youtube';
+        else if (s.includes('linkedin')) channel = 'linkedin';
+        else if (s.includes('whatsapp') || m.includes('whatsapp')) channel = 'whatsapp';
+        else if (s.includes('email') || m.includes('email')) channel = 'email';
+        else if (m === 'organic' || r.includes('google.com') || r.includes('bing.com')) channel = 'organic';
+        else if (r) channel = 'referral';
+        else channel = 'direct';
+
+        if (trafficMap[channel]) {
+          trafficMap[channel].visitors += 1;
+        }
+      });
+    }
+
+    validOrders.forEach(o => {
+      let channel = 'unknown';
+      if (o.session_id && trafficData) {
+        const trafficHit = trafficData.find(t => t.session_id === o.session_id);
+        if (trafficHit) {
+          const s = (trafficHit.utm_source || '').toLowerCase();
+          const m = (trafficHit.utm_medium || '').toLowerCase();
+          const r = (trafficHit.referrer || '').toLowerCase();
+
+          if (s.includes('facebook') || s.includes('fb') || s.includes('ig') || s.includes('instagram')) channel = 'facebook';
+          else if (s.includes('google') || s.includes('gads')) channel = 'google';
+          else if (s.includes('tiktok')) channel = 'tiktok';
+          else if (s.includes('snapchat')) channel = 'snapchat';
+          else if (s.includes('twitter') || s.includes('x')) channel = 'twitter';
+          else if (s.includes('youtube')) channel = 'youtube';
+          else if (s.includes('linkedin')) channel = 'linkedin';
+          else if (s.includes('whatsapp') || m.includes('whatsapp')) channel = 'whatsapp';
+          else if (s.includes('email') || m.includes('email')) channel = 'email';
+          else if (m === 'organic' || r.includes('google.com') || r.includes('bing.com')) channel = 'organic';
+          else if (r) channel = 'referral';
+          else channel = 'direct';
+        } else {
+           channel = 'direct';
+        }
+      } else {
+         channel = 'unknown';
+      }
+
+      if (trafficMap[channel]) {
+        trafficMap[channel].orders += 1;
+        trafficMap[channel].revenue += o.total || 0;
+      }
+    });
+
+    const trafficSources = Object.values(trafficMap).sort((a, b) => b.revenue - a.revenue || b.visitors - a.visitors);
+
     return {
       sales: {
         totalRevenue,
@@ -1408,11 +1492,12 @@ export async function getAnalytics() {
         categoryDistribution
       },
       customers: {
-        totalCustomers: (customers || []).length,
+        totalCustomers: customers?.length || 0,
         newCustomers,
         repeatCustomers,
-        repeatRate: (customers || []).length > 0 ? (repeatCustomers / (customers || []).length) * 100 : 0
+        repeatRate: customers && customers.length > 0 ? (repeatCustomers / customers.length) * 100 : 0
       },
+      trafficSources,
       salesTrend
     };
   } catch (err) {
@@ -1571,3 +1656,15 @@ export async function deleteAdminUser(id: string) {
     throw err;
   }
 }
+
+export async function trackTraffic(trafficData: any) {
+  try {
+    const { error } = await supabase.from('store_traffic').insert([trafficData]);
+    if (error) throw error;
+    return true;
+  } catch (err) {
+    console.error('trackTraffic failed:', err);
+    return false;
+  }
+}
+

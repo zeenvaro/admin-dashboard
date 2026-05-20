@@ -168,7 +168,9 @@ export default function CheckoutPage() {
         delivery_time: selectedCity?.estimated_delivery_time || settings.delivery_time_default || '24h-72h',
         free_shipping_applied: shipping === 0,
         payment_method: formData.paymentMethod.toUpperCase(),
-        status: 'pending'
+        status: 'pending',
+        session_id: sessionStorage.getItem('znv_session_id') || undefined,
+        visitor_id: localStorage.getItem('znv_visitor_id') || undefined
       };
 
       const result = await createOrder(orderData, cart, discountAmount > 0 ? couponCode : undefined);
