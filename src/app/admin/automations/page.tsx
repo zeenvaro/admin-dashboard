@@ -18,6 +18,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 // Defined types
 type TabName = 'whatsapp' | 'email' | 'status' | 'segments' | 'logs';
 
+import styles from './automations.module.css';
+
 export default function AutomationsDashboardPage() {
   const { hasPermission } = useAdmin();
   const [activeTab, setActiveTab] = useState<TabName>('whatsapp');
@@ -420,7 +422,7 @@ export default function AutomationsDashboardPage() {
         <Button 
           onClick={handleSaveSettings} 
           disabled={saving}
-          className="bg-primary hover:bg-primary-dark text-white rounded-2xl px-6 py-3 font-bold text-xs uppercase tracking-widest flex items-center gap-2 self-start md:self-auto"
+          className={`bg-primary hover:bg-primary-dark text-white rounded-2xl px-6 py-3 font-bold text-xs uppercase tracking-widest flex items-center gap-2 self-start md:self-auto ${styles.glowButton}`}
         >
           {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
           {saving ? 'Saving...' : 'Save All Configurations'}
@@ -464,7 +466,7 @@ export default function AutomationsDashboardPage() {
             >
               {/* WhatsApp Config Card */}
               <div className="xl:col-span-2 space-y-8">
-                <Card className="p-8 space-y-6">
+                <Card className={`${styles.glassCard} p-8 space-y-6`}>
                   <div className="flex items-center justify-between border-b border-gray-50 pb-4">
                     <div className="flex items-center gap-3">
                       <div className="p-2.5 bg-emerald-50 text-emerald-600 rounded-xl">
@@ -726,7 +728,7 @@ export default function AutomationsDashboardPage() {
             >
               {/* Email Config Card */}
               <div className="xl:col-span-2 space-y-8">
-                <Card className="p-8 space-y-6">
+                <Card className={`${styles.glassCard} p-8 space-y-6`}>
                   <div className="flex items-center justify-between border-b border-gray-50 pb-4">
                     <div className="flex items-center gap-3">
                       <div className="p-2.5 bg-blue-50 text-blue-600 rounded-xl">
@@ -805,7 +807,7 @@ export default function AutomationsDashboardPage() {
                 </Card>
 
                 {/* Email Templates Card */}
-                <Card className="p-8 space-y-6">
+                <Card className={`${styles.glassCard} p-8 space-y-6`}>
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-50 pb-4">
                     <div className="flex items-center gap-3">
                       <div className="p-2.5 bg-primary/10 text-primary rounded-xl">
@@ -970,7 +972,7 @@ export default function AutomationsDashboardPage() {
               </div>
 
               {/* Status Change History Table */}
-              <Card className="p-8 space-y-6">
+              <Card className={`${styles.glassCard} p-8 space-y-6`}>
                 <div className="flex items-center gap-3 border-b border-gray-50 pb-4">
                   <div className="p-2.5 bg-primary/10 text-primary rounded-xl">
                     <ClipboardList size={22} />
@@ -1047,7 +1049,7 @@ export default function AutomationsDashboardPage() {
             >
               {/* Distribution Stats */}
               <div className="xl:col-span-2 space-y-8">
-                <Card className="p-8 space-y-6">
+                <Card className={`${styles.glassCard} p-8 space-y-6`}>
                   <div className="flex items-center gap-3 border-b border-gray-50 pb-4">
                     <div className="p-2.5 bg-primary/10 text-primary rounded-xl">
                       <Users size={22} />
@@ -1166,7 +1168,7 @@ export default function AutomationsDashboardPage() {
               </Card>
 
               {/* Logs Table */}
-              <Card className="p-8 space-y-6">
+              <Card className={`${styles.glassCard} p-8 space-y-6`}>
                 <div className="flex items-center justify-between border-b border-gray-50 pb-4">
                   <h3 className="font-heading text-lg font-bold text-primary">Execution Audit Log</h3>
                   <button 
