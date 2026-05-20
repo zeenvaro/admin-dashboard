@@ -1,5 +1,5 @@
 {
-  "name": "admin-dashboard-zenvaro",
+  "version": 2,
   "framework": "nextjs",
   "regions": ["cdg1"],
   "cleanUrls": true
