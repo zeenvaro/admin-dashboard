@@ -742,6 +742,7 @@
     "estimated": "Estimated Delivery",
     "not_found": "Order not found. Please verify your information.",
     "whatsapp_support": "Need help? Contact Concierge",
+    "whatsapp_template": "Hello, I would like to track my ZEENVARO order #{order_id}",
     "statuses": {
       "pending": "Pending",
       "preparing": "Preparing",

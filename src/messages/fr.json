@@ -742,6 +742,7 @@
     "estimated": "Livraison Estimée",
     "not_found": "Commande introuvable. Veuillez vérifier vos informations.",
     "whatsapp_support": "Besoin d'aide ? Contactez le Concierge",
+    "whatsapp_template": "Bonjour, je souhaite suivre ma commande ZEENVARO #{order_id}",
     "statuses": {
       "pending": "En attente",
       "preparing": "En préparation",

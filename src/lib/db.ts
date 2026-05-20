@@ -1668,3 +1668,69 @@ export async function trackTraffic(trafficData: any) {
   }
 }
 
+export async function getShippingCompanies() {
+  try {
+    const { data, error } = await supabase.from('shipping_companies').select('*').eq('active', true).order('name');
+    if (error) throw error;
+    return data || [];
+  } catch (err) {
+    console.error('Failed to get shipping companies:', err);
+    return [];
+  }
+}
+
+export async function updateOrderShipping(
+  orderId: string, 
+  shippingData: {
+    shipping_company?: string;
+    tracking_number?: string;
+    shipping_status: string;
+    tracking_url?: string;
+  },
+  adminProfileId?: string
+) {
+  try {
+    const { error: orderError } = await supabase
+      .from('orders')
+      .update(shippingData)
+      .eq('id', orderId);
+    
+    if (orderError) throw orderError;
+
+    // Track the history
+    await supabase
+      .from('shipping_status_history')
+      .insert([{
+        order_id: orderId,
+        new_status: shippingData.shipping_status,
+        changed_by: adminProfileId || null,
+        note: `Shipping updated to ${shippingData.shipping_status} via Admin Dashboard`
+      }]);
+
+    return true;
+  } catch (err) {
+    console.error('Failed to update order shipping:', err);
+    return false;
+  }
+}
+
+export async function trackOrderByNumberOrPhone(searchQuery: string) {
+  try {
+    const cleanQuery = searchQuery.trim();
+    const { data: orders, error } = await supabase
+      .from('orders')
+      .select('*')
+      .or(`id.ilike.%${cleanQuery}%,customer_phone.ilike.%${cleanQuery}%`)
+      .order('created_at', { ascending: false })
+      .limit(1);
+
+    if (error || !orders || orders.length === 0) return null;
+    
+    return orders[0];
+  } catch (err) {
+    console.error('Failed to track order:', err);
+    return null;
+  }
+}
+
+

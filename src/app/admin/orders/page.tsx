@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState, useMemo } from 'react';
-import { getOrders, updateOrderStatus } from '@/lib/db';
+import { getOrders, updateOrderStatus, getShippingCompanies, updateOrderShipping } from '@/lib/db';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Modal } from '@/components/ui/Modal';
@@ -46,10 +46,25 @@ export default function AdminOrdersPage() {
   const [statusFilter, setStatusFilter] = useState('all');
   const [paymentFilter, setPaymentFilter] = useState('all');
   const [dateFilter, setDateFilter] = useState('all');
+  
+  // Shipping State
+  const [shippingCompanies, setShippingCompanies] = useState<any[]>([]);
+  const [shippingForm, setShippingForm] = useState({
+    shipping_company: '',
+    tracking_number: '',
+    shipping_status: 'preparing'
+  });
+  const [savingShipping, setSavingShipping] = useState(false);
 
   useEffect(() => {
     loadOrders();
+    loadShippingCompanies();
   }, []);
+
+  async function loadShippingCompanies() {
+    const companies = await getShippingCompanies();
+    setShippingCompanies(companies);
+  }
 
   async function loadOrders() {
     setLoading(true);
@@ -254,14 +269,29 @@ export default function AdminOrdersPage() {
                       {order.total} <span className="text-[10px] text-muted">MAD</span>
                     </td>
                     <td className="px-6 py-5 bg-gray-50/30 group-hover:bg-gray-50 border-y border-transparent group-hover:border-gray-100">
-                      <span className={`px-4 py-2 rounded-xl text-[9px] font-bold uppercase tracking-[0.15em] shadow-sm ${getStatusStyle(order.status)}`}>
-                        {order.status}
-                      </span>
+                      <div className="flex flex-col gap-2 items-start">
+                        <span className={`px-4 py-2 rounded-xl text-[9px] font-bold uppercase tracking-[0.15em] shadow-sm ${getStatusStyle(order.status)}`}>
+                          {order.status}
+                        </span>
+                        {order.shipping_status && order.shipping_status !== 'preparing' && (
+                          <span className="px-3 py-1 rounded-md text-[8px] font-bold uppercase tracking-widest bg-[#0F3D2E]/10 text-[#0F3D2E] border border-[#0F3D2E]/20 flex items-center gap-1">
+                            <Truck size={10} /> {order.shipping_status}
+                          </span>
+                        )}
+                      </div>
                     </td>
                     <td className="px-6 py-5 last:rounded-r-[24px] bg-gray-50/30 group-hover:bg-gray-50 border-y border-r border-transparent group-hover:border-gray-100 text-right rtl:text-left">
                       <div className="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-all duration-300">
                         <button 
-                          onClick={() => { setSelectedOrder(order); setIsDetailsOpen(true); }}
+                          onClick={() => { 
+                            setSelectedOrder(order); 
+                            setShippingForm({
+                              shipping_company: order.shipping_company || '',
+                              tracking_number: order.tracking_number || '',
+                              shipping_status: order.shipping_status || 'preparing'
+                            });
+                            setIsDetailsOpen(true); 
+                          }}
                           className="p-3 bg-white hover:bg-primary hover:text-white text-primary rounded-xl transition-all shadow-sm border border-gray-100"
                         >
                           <Eye size={18} />
@@ -414,6 +444,90 @@ export default function AdminOrdersPage() {
                       {btn.label}
                     </button>
                   ))}
+               </div>
+            </div>
+            <div className="space-y-6">
+               <h3 className="text-[10px] font-bold text-muted uppercase tracking-[0.3em] flex items-center gap-2">
+                 <Truck size={14} className="text-accent" /> Shipping & Fulfillment
+               </h3>
+               <div className="p-8 bg-gray-50/50 rounded-[32px] space-y-6 border border-gray-100">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-bold uppercase tracking-widest text-muted">Shipping Company</label>
+                      <select 
+                        value={shippingForm.shipping_company}
+                        onChange={(e) => setShippingForm({...shippingForm, shipping_company: e.target.value})}
+                        className="w-full h-12 px-4 rounded-xl border border-gray-200 focus:border-primary focus:ring-1 focus:ring-primary text-sm font-medium outline-none bg-white"
+                      >
+                        <option value="">Select Company</option>
+                        {shippingCompanies.map(c => (
+                          <option key={c.id} value={c.name}>{c.name}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-bold uppercase tracking-widest text-muted">Tracking Number</label>
+                      <input 
+                        type="text"
+                        value={shippingForm.tracking_number}
+                        onChange={(e) => setShippingForm({...shippingForm, tracking_number: e.target.value})}
+                        placeholder="e.g. AM123456789"
+                        className="w-full h-12 px-4 rounded-xl border border-gray-200 focus:border-primary focus:ring-1 focus:ring-primary text-sm font-medium outline-none"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-bold uppercase tracking-widest text-muted">Shipping Status</label>
+                      <select 
+                        value={shippingForm.shipping_status}
+                        onChange={(e) => setShippingForm({...shippingForm, shipping_status: e.target.value})}
+                        className="w-full h-12 px-4 rounded-xl border border-gray-200 focus:border-primary focus:ring-1 focus:ring-primary text-sm font-medium outline-none bg-white"
+                      >
+                        <option value="preparing">Preparing</option>
+                        <option value="shipped">Shipped</option>
+                        <option value="out_for_delivery">Out for Delivery</option>
+                        <option value="delivered">Delivered</option>
+                        <option value="returned">Returned</option>
+                        <option value="cancelled">Cancelled</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div className="flex justify-between items-center pt-4 border-t border-gray-100">
+                    <div className="text-xs text-muted flex flex-col gap-1">
+                      {selectedOrder.tracking_url ? (
+                        <a href={selectedOrder.tracking_url} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-bold flex items-center gap-1"><Truck size={12}/> Track Shipment</a>
+                      ) : (
+                        <span>No tracking URL generated</span>
+                      )}
+                      <a href={`/en/track-order?q=${selectedOrder.id}`} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline font-bold flex items-center gap-1"><Eye size={12}/> Customer View</a>
+                    </div>
+                    <Button 
+                      onClick={async () => {
+                        setSavingShipping(true);
+                        try {
+                          const company = shippingCompanies.find(c => c.name === shippingForm.shipping_company);
+                          const url = company?.tracking_url_template && shippingForm.tracking_number
+                            ? company.tracking_url_template.replace('{tracking_number}', shippingForm.tracking_number) 
+                            : '';
+                          
+                          await updateOrderShipping(selectedOrder.id, {
+                            ...shippingForm,
+                            tracking_url: url
+                          });
+                          toast.success('Shipping details updated successfully');
+                          loadOrders();
+                          setSelectedOrder({...selectedOrder, ...shippingForm, tracking_url: url});
+                        } catch (err) {
+                          toast.error('Failed to update shipping');
+                        } finally {
+                          setSavingShipping(false);
+                        }
+                      }}
+                      disabled={savingShipping}
+                      className="px-8 rounded-xl h-12 text-[10px] font-bold uppercase tracking-widest"
+                    >
+                      {savingShipping ? 'Saving...' : 'Save Shipping Details'}
+                    </Button>
+                  </div>
                </div>
             </div>
             

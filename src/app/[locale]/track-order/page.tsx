@@ -119,6 +119,11 @@ export default function TrackOrderPage() {
                       {order.shipping_tracking.tracking_number && (
                         <p className="text-xs text-[#0F3D2E]/70 mt-0.5">{order.shipping_tracking.tracking_number}</p>
                       )}
+                      {order.shipping_tracking.tracking_url && (
+                        <a href={order.shipping_tracking.tracking_url} target="_blank" rel="noopener noreferrer" className="text-xs font-bold text-[#C7A86B] hover:text-[#0F3D2E] underline mt-2 block transition-colors">
+                           {t('tracking_number')}
+                        </a>
+                      )}
                     </div>
                   )}
                 </div>
@@ -200,7 +205,7 @@ export default function TrackOrderPage() {
               {/* WhatsApp Help Button */}
               <div className="text-center pt-4">
                 <a 
-                  href={`https://wa.me/212600000000?text=Hello, I need help with my order ${order.id}`}
+                  href={`https://wa.me/212600000000?text=${encodeURIComponent(t('whatsapp_template').replace('#{order_id}', order.id.slice(0,8).toUpperCase()))}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-6 py-3 bg-[#25D366]/10 text-[#0F3D2E] hover:bg-[#25D366] hover:text-white transition-all rounded-full text-sm font-bold tracking-wide"
