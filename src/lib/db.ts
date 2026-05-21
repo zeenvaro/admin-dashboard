@@ -140,7 +140,7 @@ export async function getProducts() {
   }
 }
 
-import { supabase, supabaseUrl } from './supabase';
+
 
 export async function getProductBySlug(slug: string) {
   try {

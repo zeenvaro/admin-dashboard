@@ -25,7 +25,7 @@ const menuItems = [
   { icon: CreditCard, label: 'Payments', href: '/admin/payments', module: 'payments' },
   { icon: ShieldCheck, label: 'Admin Users', href: '/admin/users', module: 'users' },
   { icon: Activity, label: 'System Logs', href: '/admin/system/logs', module: 'users' },
-  { icon: Cpu, label: 'Automations', href: '/admin/automations', module: 'settings' },
+
   { icon: Settings, label: 'Settings', href: '/admin/settings', module: 'settings' },
 ];
 
