@@ -62,7 +62,7 @@ export default function OrderCommunicationPanel({ order, onUpdate }: OrderCommun
 
   useEffect(() => {
     if (order?.id) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
+       
       loadData();
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setInternalNotes(order.internal_notes || '');

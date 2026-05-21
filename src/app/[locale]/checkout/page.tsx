@@ -176,8 +176,19 @@ export default function CheckoutPage() {
 
       const result = await createOrder(orderData, cart, discountAmount > 0 ? couponCode : undefined);
       
-      // Checkout automations (WhatsApp & Email) are now automatically handled server-side inside createOrder.
-      
+      // Trigger WhatsApp confirmation workflow (non-blocking)
+      try {
+        fetch('/api/whatsapp/send', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            orderId: result.id,
+            messageType: 'confirmation'
+          })
+        }).catch(waErr => console.error('Non-blocking WhatsApp confirmation background catch:', waErr));
+      } catch (waErr) {
+        console.error('Non-blocking WhatsApp confirmation trigger failed:', waErr);
+      }
       
       // Store order info in session/local for thank you page if needed
       localStorage.setItem('last_order_id', result.id || 'order-preview');

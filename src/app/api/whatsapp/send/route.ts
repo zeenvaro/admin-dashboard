@@ -4,13 +4,16 @@ import { createClient } from '@supabase/supabase-js';
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://iiztqlmblfnxhdxgfryk.supabase.co";
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "sb_publishable_FfgDimD-4ZpsNwRbwUw1Wg_wZtgRXOn";
 
+// Server-side supabase client
 const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
 function normalizePhone(phone: string): string {
   let cleaned = (phone || '').replace(/\D/g, '');
+  // If it starts with 0, convert to Moroccan prefix 212
   if (cleaned.startsWith('0')) {
     cleaned = '212' + cleaned.substring(1);
   }
+  // If it does not start with 212 and is 9 digits, add 212
   if (!cleaned.startsWith('212') && cleaned.length === 9) {
     cleaned = '212' + cleaned;
   }
@@ -20,63 +23,33 @@ function normalizePhone(phone: string): string {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { orderId, messageType, customMessage, cartContext } = body;
+    const { orderId, messageType, customMessage } = body;
 
     if (!orderId || !messageType) {
       return NextResponse.json({ success: false, error: 'Missing orderId or messageType' }, { status: 400 });
     }
 
-    let customerName = '';
-    let customerPhoneRaw = '';
-    let locale = 'ar';
-    let orderNum = '';
-    let orderTotal = '';
-    let shippingCompany = '';
-    let trackingNumber = '';
-    let trackingUrl = '';
-    let recoveryUrl = '';
-    let order = null;
+    // 1. Fetch Order and Shipping details
+    const { data: order, error: orderError } = await supabase
+      .from('orders')
+      .select('*, shipping_tracking(*)')
+      .eq('id', orderId)
+      .single();
 
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000');
-
-    // 1. Fetch Order and Shipping details OR load Cart Context
-    if (orderId === 'ABANDONED-CART-MOCK' && cartContext) {
-      customerName = cartContext.name;
-      customerPhoneRaw = cartContext.phone;
-      locale = cartContext.locale || 'ar';
-      recoveryUrl = `${siteUrl}/checkout?recovery=${cartContext.cartId || 'cart'}`;
-      orderNum = 'RECOVERY';
-    } else {
-      const { data: orderData, error: orderError } = await supabase
-        .from('orders')
-        .select('*, shipping_tracking(*)')
-        .eq('id', orderId)
-        .single();
-
-      if (orderError || !orderData) {
-        console.error('Order fetch error:', orderError);
-        return NextResponse.json({ success: false, error: `Order not found: ${orderId}` }, { status: 404 });
-      }
-
-      order = orderData;
-      customerName = order.customer_name;
-      customerPhoneRaw = order.customer_phone;
-      locale = order.locale || 'ar';
-      orderNum = order.id ? order.id.slice(0, 8).toUpperCase() : '';
-      orderTotal = order.total || '';
-      shippingCompany = order.shipping_company || order.shipping_tracking?.shipping_company || 'Amana';
-      trackingNumber = order.tracking_number || order.shipping_tracking?.tracking_number || '';
-      trackingUrl = order.tracking_url || order.shipping_tracking?.tracking_url || `${siteUrl}/track-order?q=${orderId}`;
+    if (orderError || !order) {
+      console.error('Order fetch error:', orderError);
+      return NextResponse.json({ success: false, error: `Order not found: ${orderId}` }, { status: 404 });
     }
-
-    if (!customerPhoneRaw) {
-      return NextResponse.json({ success: true, message: 'WhatsApp skipped: Customer has no registered phone.' });
-    }
-
-    const customerPhone = normalizePhone(customerPhoneRaw);
 
     // 2. Fetch System Settings from Supabase
-    const { data: settingsData } = await supabase.from('settings').select('*');
+    const { data: settingsData, error: settingsError } = await supabase
+      .from('settings')
+      .select('*');
+
+    if (settingsError) {
+      console.warn('Could not read settings from db:', settingsError);
+    }
+
     const settings = settingsData?.reduce((acc: any, curr: any) => {
       acc[curr.key] = curr.value;
       return acc;
@@ -87,7 +60,7 @@ export async function POST(req: NextRequest) {
 
     // Verify toggle for this message type
     const toggleKey = `whatsapp_toggle_${messageType}`;
-    const isToggleEnabled = settings[toggleKey] !== 'false';
+    const isToggleEnabled = settings[toggleKey] !== 'false'; // defaults to true if missing
 
     if (!isToggleEnabled) {
       return NextResponse.json({ 
@@ -96,29 +69,15 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // 3. Format Message content based on templates
+    // 3. Format Message content based on locale and type
+    const locale = order.locale || 'fr'; // default to French
     let formattedMessage = '';
 
     if (messageType === 'custom') {
       formattedMessage = customMessage || '';
     } else {
-      // Query templates table first
-      const { data: templateData } = await supabase
-        .from('whatsapp_templates')
-        .select('*')
-        .eq('type', messageType)
-        .single();
-
-      let template = '';
-      if (templateData) {
-        if (locale === 'ar') {
-          template = templateData.content_ar || '';
-        } else if (locale === 'fr') {
-          template = templateData.content_fr || '';
-        } else {
-          template = templateData.content_en || '';
-        }
-      }
+      const templateKey = `whatsapp_template_${messageType}_${locale}`;
+      let template = settings[templateKey];
 
       // Standard fallback templates in case database templates are empty
       if (!template) {
@@ -128,12 +87,6 @@ export async function POST(req: NextRequest) {
             : locale === 'fr'
             ? 'Bonjour {customer_name} 👋\n\nVotre commande ZEENVARO a été confirmée ✅\n\nNuméro de commande :\n#{order_number}\n\nMontant :\n{order_total} MAD\n\nNous allons préparer votre commande rapidement 🌿\n\nMerci pour votre confiance.'
             : 'Hello {customer_name} 👋\n\nYour ZEENVARO order has been confirmed ✅\n\nOrder number:\n#{order_number}\n\nAmount:\n{order_total} MAD\n\nWe will prepare your order shortly 🌿\n\nThank you for trusting ZEENVARO.';
-        } else if (messageType === 'reminder') {
-          template = locale === 'ar'
-            ? 'مرحباً {customer_name} 👋\n\nنود تذكيرك بأن دفعة طلبك #{order_number} بقيمة {order_total} MAD ما زالت قيد الانتظار. يرجى تأكيد الدفع لإرسال طلبيتك. 🌿'
-            : locale === 'fr'
-            ? 'Bonjour {customer_name} 👋\n\nNous vous rappelons que le paiement de votre commande #{order_number} ({order_total} MAD) est toujours en attente. Veuillez finaliser votre règlement pour expédier votre colis. 🌿'
-            : 'Hello {customer_name} 👋\n\nThis is a friendly reminder that the payment for order #{order_number} ({order_total} MAD) is still pending. Please finalize your payment to proceed with shipping. 🌿';
         } else if (messageType === 'preparing') {
           template = locale === 'ar'
             ? 'مرحباً {customer_name} 👋\n\nطلبك #{order_number} قيد التحضير الآن! 🌿\n\nالمبلغ: {order_total} MAD\nسنخبرك فور شحن الطلب. ✨'
@@ -152,25 +105,20 @@ export async function POST(req: NextRequest) {
             : locale === 'fr'
             ? 'Bonjour {customer_name} 👋\n\nVotre commande #{order_number} a été livrée avec succès ! 🎉\n\nMerci pour votre confiance en ZEENVARO.\nN\'hésitez pas à laisser un avis sur nos produits ! 🌿'
             : 'Hello {customer_name} 👋\n\nYour order #{order_number} has been successfully delivered! 🎉\n\nThank you for trusting ZEENVARO.\nWe would love to hear your feedback and review! 🌿';
-        } else if (messageType === 'recovery') {
-          template = locale === 'ar'
-            ? 'مرحباً {customer_name} 👋\n\nلقد تركت بعض المنتجات الرائعة في سلتك بـ ZEENVARO 🌿\n\nأكمل طلبك الآن عبر هذا الرابط:\n{recovery_url}'
-            : locale === 'fr'
-            ? 'Bonjour {customer_name} 👋\n\nVous avez laissé de superbes articles dans votre panier chez ZEENVARO 🌿\n\nFinalisez votre commande dès maintenant via ce lien :\n{recovery_url}'
-            : 'Hello {customer_name} 👋\n\nYou left some wonderful items in your ZEENVARO cart 🌿\n\nComplete your order now using this link:\n{recovery_url}';
         }
       }
 
       // Replace placeholders
       formattedMessage = template
-        .replace(/{customer_name}/g, customerName)
-        .replace(/{order_number}/g, orderNum)
-        .replace(/{order_total}/g, orderTotal)
-        .replace(/{shipping_company}/g, shippingCompany)
-        .replace(/{tracking_number}/g, trackingNumber)
-        .replace(/{tracking_url}/g, trackingUrl)
-        .replace(/{recovery_url}/g, recoveryUrl);
+        .replace(/{customer_name}/g, order.customer_name || '')
+        .replace(/{order_number}/g, order.id ? order.id.slice(0, 8).toUpperCase() : '')
+        .replace(/{order_total}/g, order.total || '')
+        .replace(/{shipping_company}/g, order.shipping_tracking?.shipping_company || 'Amana')
+        .replace(/{tracking_number}/g, order.shipping_tracking?.tracking_number || '')
+        .replace(/{tracking_url}/g, order.shipping_tracking?.tracking_url || `${supabaseUrl.replace('supabase.co', 'vercel.app')}/track-order?q=${order.id}`);
     }
+
+    const customerPhone = normalizePhone(order.customer_phone || '');
 
     let sendStatus = 'sent';
     let responseId = `mock-${Date.now()}`;
@@ -214,7 +162,7 @@ export async function POST(req: NextRequest) {
         } else if (provider === 'twilio') {
           const accountSid = settings.twilio_account_sid || process.env.TWILIO_ACCOUNT_SID;
           const authToken = settings.twilio_auth_token || process.env.TWILIO_AUTH_TOKEN;
-          const twilioPhone = settings.twilio_from_number || '+14155238886';
+          const twilioPhone = settings.twilio_from_number || '+14155238886'; // Twilio sandbox number default
 
           if (!accountSid || !authToken) {
             throw new Error('Missing Twilio credentials in settings or env');
@@ -262,64 +210,44 @@ export async function POST(req: NextRequest) {
         responseId = `fail-${Date.now()}`;
       }
     } else {
+      // Mock Send: Outputs to standard server logs to confirm flawless generation
       console.log(`[MOCK WHATSAPP SEND] to ${customerPhone} (Type: ${messageType})`);
       console.log(`Content:\n${formattedMessage}`);
     }
 
-    // 5. Save logs to public.whatsapp_logs in Supabase
-    try {
-      const { error: logError } = await supabase.from('whatsapp_logs').insert([{
-        order_id: orderId === 'ABANDONED-CART-MOCK' ? null : orderId,
-        customer_phone: customerPhone,
-        message_type: messageType,
-        message_content: formattedMessage,
-        provider: provider,
-        status: sendStatus,
-        response_id: responseId,
-        sent_at: new Date().toISOString()
-      }]);
+    // 5. Save logs to public.whatsapp_logs in Supabase (supporting both created_at and sent_at columns)
+    const { error: logError } = await supabase.from('whatsapp_logs').insert([{
+      order_id: orderId,
+      customer_phone: customerPhone,
+      message_type: messageType,
+      message_content: formattedMessage,
+      provider: provider,
+      status: sendStatus,
+      response_id: responseId,
+      sent_at: new Date().toISOString()
+    }]);
 
-      if (logError) {
-        console.error('Failed to save whatsapp_log record:', logError);
-      }
-    } catch (e) {
-      console.warn('Logging to whatsapp_logs table skipped:', e);
+    if (logError) {
+      console.error('Failed to save whatsapp_log record:', logError);
     }
 
-    // 6. Record log to the unified automation_logs table
-    try {
-      await supabase.from('automation_logs').insert([{
-        type: 'whatsapp',
-        order_id: orderId === 'ABANDONED-CART-MOCK' ? null : orderId,
-        customer_id: order?.customer_id || null,
-        status: sendStatus,
-        message: `WhatsApp (${messageType}) message sent to ${customerPhone} via ${provider}.`,
-        error: apiError
-      }]);
-    } catch (e) {
-      console.warn('Logging to automation_logs skipped:', e);
-    }
+    // 6. Record event on order timeline
+    const timelineDescriptions: Record<string, string> = {
+      confirmation: `Order confirmation WhatsApp sent to ${customerPhone} (${sendStatus})`,
+      preparing: `Ritual preparation notification WhatsApp sent to ${customerPhone} (${sendStatus})`,
+      shipped: `Shipping tracking details WhatsApp sent to ${customerPhone} (${sendStatus})`,
+      delivered: `Delivered thank-you message WhatsApp sent to ${customerPhone} (${sendStatus})`,
+      custom: `Custom WhatsApp message sent to ${customerPhone} (${sendStatus})`
+    };
 
-    // 7. Record event on order timeline
-    if (orderId !== 'ABANDONED-CART-MOCK') {
-      const timelineDescriptions: Record<string, string> = {
-        confirmation: `Order confirmation WhatsApp sent to ${customerPhone} (${sendStatus})`,
-        reminder: `Payment reminder WhatsApp sent to ${customerPhone} (${sendStatus})`,
-        preparing: `Ritual preparation notification WhatsApp sent to ${customerPhone} (${sendStatus})`,
-        shipped: `Shipping tracking details WhatsApp sent to ${customerPhone} (${sendStatus})`,
-        delivered: `Delivered thank-you message WhatsApp sent to ${customerPhone} (${sendStatus})`,
-        custom: `Custom WhatsApp message sent to ${customerPhone} (${sendStatus})`
-      };
+    const { error: timelineError } = await supabase.from('order_timeline').insert([{
+      order_id: orderId,
+      status: order.status,
+      description: timelineDescriptions[messageType] || `WhatsApp message sent: ${messageType}`
+    }]);
 
-      try {
-        await supabase.from('order_timeline').insert([{
-          order_id: orderId,
-          status: order?.status || 'pending',
-          description: timelineDescriptions[messageType] || `WhatsApp message sent: ${messageType}`
-        }]);
-      } catch (timelineError) {
-        console.warn('Failed to insert order timeline event:', timelineError);
-      }
+    if (timelineError) {
+      console.warn('Failed to insert order timeline event:', timelineError);
     }
 
     if (sendStatus === 'failed') {

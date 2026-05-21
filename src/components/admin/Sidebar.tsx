@@ -6,7 +6,7 @@ import { useAdmin } from '@/context/AdminContext';
 import { 
   LayoutDashboard, ShoppingBag, ShoppingCart, Users, Package, Settings, LogOut, 
   FileText, Star, Sparkles, TrendingUp, Layout, 
-  Truck, CreditCard, ShieldCheck, Activity, Cpu
+  Truck, CreditCard, ShieldCheck, Activity
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -25,7 +25,6 @@ const menuItems = [
   { icon: CreditCard, label: 'Payments', href: '/admin/payments', module: 'payments' },
   { icon: ShieldCheck, label: 'Admin Users', href: '/admin/users', module: 'users' },
   { icon: Activity, label: 'System Logs', href: '/admin/system/logs', module: 'users' },
-
   { icon: Settings, label: 'Settings', href: '/admin/settings', module: 'settings' },
 ];
 
